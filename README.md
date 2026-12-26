@@ -1,20 +1,19 @@
-# Harbin + Shenzhen, January 2027
+# Harbin to Shenzhen, January 2027
 
-Flight planner for four travelers (Seattle, New York, Sydney ×2). It combines every quoted fare with every other and ranks the trips that work.
+Flight planner for four travelers (Seattle, New York, Sydney ×2). Each traveler has their own schedule. New York is never alone: Seattle or Sydney is in the same city every night and on the same domestic flights. Seattle and Sydney can stay longer and add cities.
 
 - `index.html`, `harbin-flights-2027.html`: the site, one self-contained file under two names
 - `harbin-flights-2027.zip`: the same site, ready to deploy
-- `reconciled-data.json`: fares, shared legs, airport transfers and notes. Edit this to update prices.
-- `src/`: page template and route engine
+- `reconciled-data.json`: tickets, domestic hops, airport transfers and notes. Edit this to update prices.
+- `src/engine.js`: the rules, ranking and Google Flights links
+- `src/page.html`: page template
 
-After changing the data or `src/`:
+After changing the data or `src/` (Node 22 or later, on any system):
 
 ```bash
 node scripts/build.mjs
 ```
 
 ```bash
-node --test test/*.mjs
+node --test test/engine.test.mjs
 ```
-
-Times marked "about" or "clock to confirm" were not captured with the fare. Check them on the booking link.
