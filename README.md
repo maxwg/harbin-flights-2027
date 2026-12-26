@@ -4,7 +4,7 @@ Flight planner for four travelers (Seattle, New York, Sydney ×2). Each traveler
 
 - `index.html`, `harbin-flights-2027.html`: the site, one self-contained file under two names
 - `harbin-flights-2027.zip`: the same site, ready to deploy
-- `reconciled-data.json`: tickets, domestic hops, airport transfers and notes. Edit this to update prices.
+- `reconciled-data.json`: tickets (round trips and pairs of one-ways), domestic hops, airport transfers and notes. Edit this to update prices.
 - `src/engine.js`: the rules, ranking and Google Flights links
 - `src/page.html`: page template
 

@@ -58,6 +58,7 @@ button,select{font:inherit;color:inherit;min-height:44px}:focus-visible{outline:
 .who{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;margin-top:36px}.who article{border-top:3px solid var(--ink);padding-top:14px;display:grid;gap:14px;align-content:start}
 .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.row b{font-size:22px;font-weight:700}
 .leg{display:grid;gap:1px;padding-inline-start:14px;border-inline-start:4px solid var(--c)}.leg strong{font-weight:650}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair .btn{padding:0 8px;text-align:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--ink);background:none;color:inherit;text-decoration:none;font-weight:650;cursor:pointer}.btn:hover{background:var(--ink);color:var(--bg)}
 .go{background:var(--act);border-color:var(--act);color:var(--on)}
 select{width:100%;padding:0 34px 0 12px;border:1.5px solid var(--line);border-radius:6px;appearance:none;text-overflow:ellipsis;background:var(--bg) linear-gradient(45deg,transparent 50%,currentColor 50%) no-repeat right 18px center/6px 6px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-position:right 18px center,right 12px center;background-size:6px 6px}
@@ -181,8 +182,8 @@ function makePicks() {
   const k = [...by.keys()].sort(); days = [];
   for (let d = day(k[0]); d <= day(k[k.length - 1]); d++) days.push([iso(d), by.get(iso(d))]);
   const lowPto = Math.min(...days.filter(d => d[1]).map(d => d[1].pto));
-  picksList = [['Our pick', top({ together: 6, south: 4, southMax: 4, leg: 22 }) || top({}), r => `${half(r.n.south)} in Shenzhen and Guangzhou`], ['Lowest cost', top({ rate: .01, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01 }), r => `${r.pto} PTO days for New York`],
-    ['Fastest from the US', top({ rate: 250 }), r => `New York ${hm(r.n.hrs)} in total`], ['Fewest PTO days', top({ pto: lowPto }), r => `${r.pto} for New York`],
+  picksList = [['Our pick', top({ together: 6, south: 4, southMax: 4, leg: 22, pto: 7 }) || top({}), r => `${half(r.n.south)} in Shenzhen and Guangzhou`], ['Lowest cost', top({ rate: .01, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01 }), r => `${r.pto} PTO days for New York`],
+    ['Fastest from the US', top({ rate: 250 }), r => `New York ${hm(r.n.hrs)} in total`], ['Fewest PTO days', top({ pto: lowPto, wPto: 400 }), r => `${r.pto} for New York, ${r.ptoS} for Seattle`],
     ['Most time together', top({ wTog: 1e4 }), r => nn(r.together)]].filter((p, i, a) => p[1] && a.findIndex(q => q[1] && q[1].id === p[1].id) === i);
   return picksList[0][1];
 }
@@ -236,12 +237,12 @@ function trip() {
   const card = p => {
     const L = p.t.legs, n = L.length, f = swaps(r, p.who, full, { ...DEFAULTS, rate: o.show, together: o.together, more: o.more }), i = f.findIndex(x => x.id === r.id);
     const more = f.filter((_, j) => j !== i).slice(0, 14);
-    const opt = (x, on) => { const q = x.all.find(z => z.who === p.who), c = x.cash - r.cash; return `<option value="${x.id}"${on ? ' selected' : ''}>${on ? `Change ticket (${more.length} other${more.length > 1 ? 's' : ''})</option>` : `${c > 0 ? '+' : ''}${c ? usd(c) : 'Same price'}: ${span(...dates(q))}, home from ${CITY[q.t.exit]}, ${staysText(q, x.n)}, ${hm(q.hrs)}</option>`}`; };
+    const opt = (x, on) => { const q = x.all.find(z => z.who === p.who), c = x.cash - r.cash; return `<option value="${x.id}"${on ? ' selected' : ''}>${on ? `Change ticket (${more.length} other${more.length > 1 ? 's' : ''})</option>` : `${c > 0 ? '+' : ''}${c ? usd(c) : 'Same price'}: ${span(...dates(q))}, home from ${CITY[q.t.exit]}, ${staysText(q, x.n)}, ${hm(q.hrs)}${q.t.split ? ', two one-ways' : ''}</option>`}`; };
     return `<article><div><div class="row"><h3>${WHO[p.who]}</h3><b>${usd(p.t.price)}</b></div><p class="sm dim">${span(...dates(p))}${p.pax > 1 ? `, ${usd(p.t.price / p.pax)} each` : ''}</p></div>
       <p><strong>${staysText(p, r.n)}</strong><br><span class="sm dim">${hm(p.hrs)} travel${p.pax > 1 ? ' each' : `, ${p.pto} PTO days`}</span></p>
       ${n === 3 ? legLine(L[0], `To ${CITY[p.t.stop]}`, p.t.stop) : ''}${legLine(L[n - 2], `To ${CITY[p.t.enter]}`, p.t.enter)}${legLine(L[n - 1], `Home from ${CITY[p.t.exit]}`, p.t.exit)}
       ${more.length ? `<select class="swap" id="swap-${p.who}" aria-label="Other tickets for ${WHO[p.who]}">${opt(r, true)}${more.map(x => opt(x)).join('')}</select>` : ''}
-      <a class="btn go" href="${esc(ticketUrl(p.t))}" target="_blank" rel="noopener">Check on Google Flights</a></article>`;
+      ${p.t.split ? `<p class="sm dim">Two one-way tickets, booked separately: ${p.t.split.map((c, j) => `${usd(c)} ${j ? 'home' : 'out'}`).join(', ')}.${p.t.bags ? ' ' + esc(p.t.bags) : ''}</p><div class="pair">${L.map((l, j) => `<a class="btn go" href="${esc(legUrl(l, p.pax))}" target="_blank" rel="noopener">Check flight ${j ? 'home' : 'out'}</a>`).join('')}</div>` : `<a class="btn go" href="${esc(ticketUrl(p.t))}" target="_blank" rel="noopener">Check on Google Flights</a>`}</article>`;
   };
   const hops = new Map();
   for (const p of r.all) for (const l of [p.k, p.m]) if (l) { const h = hops.get(l.id) || { l, who: [], pax: 0 }; h.who.push(WHO[p.who]); h.pax += p.pax; hops.set(l.id, h); }
@@ -277,7 +278,7 @@ $('rows').onclick = e => { const b = e.target.closest('[data-i]'); if (b) choose
 $('trip').onchange = e => { if (e.target.matches('.swap')) { const i = e.target.id; choose(fromId(e.target.value)); $(i)?.focus({ preventScroll: true }); } };
 $('trip').onclick = async e => {
   if (e.target.id !== 'copy') return;
-  const r = cur, line = p => `${WHO[p.who]}: ${usd(p.t.price)}, ${span(...dates(p))}, ${staysText(p, r.n)}. ${p.t.legs.map(l => `${path(l)} ${when(l.dep)}`).join('; ')}`;
+  const r = cur, line = p => `${WHO[p.who]}: ${usd(p.t.price)}, ${span(...dates(p))}, ${staysText(p, r.n)}. ${p.t.legs.map(l => `${path(l)} ${when(l.dep)}`).join('; ')}${p.t.split ? '. Two one-way tickets' : ''}`;
   const hop = [...new Set(r.all.flatMap(p => [p.k, p.m]).filter(Boolean))].map(l => `${CITY[l.from]} to ${CITY[l.to]}: ${l.rail ? 'train' : path(l)}, ${when(l.dep)}, ${usd(l.pp)} each`);
   const txt = [`${usd(r.cash)} for four, ${span(iso(r.start), iso(r.end))}, ${nn(r.together)} all together.`, ...r.all.map(line), ...hop, `Fares checked ${db.meta.updatedLabel}.`, location.href].join('\n');
   try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Copy blocked by browser'; }

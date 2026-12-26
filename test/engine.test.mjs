@@ -75,6 +75,12 @@ test('each traveller can fly home from a different airport, Macau included', () 
   assert.ok(m.length > 0);
   for (const r of m) assert.ok(r.all.some(p => p.t.exit === 'MFM'), r.id);
 });
+test('pairs of one-way tickets add up and use two flights', () => {
+  const split = db.tickets.filter(t => t.split);
+  assert.ok(split.length > 0);
+  for (const t of split) { assert.equal(t.legs.length, 2, t.id); assert.equal(t.split.length, 2, t.id); assert.equal(t.split[0] + t.split[1], t.price, t.id); }
+  assert.equal(new Set(db.tickets.map(t => t.id)).size, db.tickets.length);
+});
 test('ticket swaps keep both rules', () => {
   const r = routes[0];
   for (const w of ['NYC', 'SEA', 'SYD']) for (const x of E.swaps(r, w, full, E.DEFAULTS)) assert.ok(E.covered(x.n, x.s, x.y) && x.together >= 2);

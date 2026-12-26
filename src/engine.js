@@ -119,17 +119,18 @@ function rank(plans, o) {
   const w = p => p.cash * o.wCash + o.rate * p.hrs * p.pax + (p.who === 'SYD' ? 0 : o.wPto * p.pto) + (p.who === 'NYC' ? o.wSouth * Math.abs(p.south - 4) : 0) + o.wNight * stayed(p) * p.pax;
   const CITIES = ['HRB', 'SZX', 'PEK', 'PVG', 'ICN'].flatMap(c => [c, c + '+']); const num = new Map(), code = k => { if (!num.has(k)) num.set(k, num.size); return num.get(k); };
   // Only the cheapest plan matters among those with the same nights, domestic flights and exit.
-  const prep = l => {
+  // New York's exit only matters when filtering for that city.
+  const prep = (l, exits) => {
     const best = new Map();
     for (const p of l) {
-      const m = CITIES.map(c => p.mask[c] || 0), key = m.join() + p.m.id + (p.k ? p.k.id : '') + (p.t.exit === 'SZX' ? '' : p.t.exit) + p.dates, v = w(p), old = best.get(key);
+      const m = CITIES.map(c => p.mask[c] || 0), key = m.join() + p.m.id + (p.k ? p.k.id : '') + (exits.includes(p.t.exit) ? p.t.exit : '') + p.dates, v = w(p), old = best.get(key);
       if (!old || v < old.v) best.set(key, { p, v, m, len: stayed(p) });
     }
     return [...best.values()].sort((a, b) => a.v - b.v);
   };
-  const N = prep(plans.NYC.filter(p => p.pto <= o.pto && nights(p, 'HRB') >= o.min && p.south >= o.south - .5 && p.south <= o.southMax + .5 && p.longest <= o.leg && (!o.from || iso(p.start) >= o.from) && (!o.to || iso(p.start) <= o.to)));
+  const N = prep(plans.NYC.filter(p => p.pto <= o.pto && nights(p, 'HRB') >= o.min && p.south >= o.south - .5 && p.south <= o.southMax + .5 && p.longest <= o.leg && (!o.from || iso(p.start) >= o.from) && (!o.to || iso(p.start) <= o.to)), [o.extra]);
   for (const n of N) { n.hrb = nights(n.p, 'HRB'); n.szx = nights(n.p, 'SZX'); }
-  const S = prep(plans.SEA.filter(p => p.longest <= o.leg)), Y = prep(plans.SYD), found = new Map();
+  const S = prep(plans.SEA.filter(p => p.longest <= o.leg), ['HKG', 'MFM']), Y = prep(plans.SYD, ['HKG', 'MFM']), found = new Map();
   // One result per set of New York dates and extra cities. Sorted lists and a floor per result keep this quick.
   let top = Infinity;
   for (const n of N) {
