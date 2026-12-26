@@ -1,6 +1,6 @@
 # Harbin to Shenzhen, early 2027
 
-Flight planner for four travelers (Seattle, New York, Sydney ×2). Each traveler has their own schedule. New York is never alone: Seattle or Sydney is in the same city every night and on the same domestic flights. Seattle and Sydney can stay longer and add cities. Trips cover late January and mid to late February, favor short journeys, and show how likely Harbin’s ice park is to be open.
+Flight planner for four travelers (Seattle, New York, Sydney ×2). Each traveler has their own schedule. New York is never alone: Seattle or Sydney is in the same city every night and on the same domestic flights. Seattle and Sydney can stay longer and add cities. Trips leave between mid January and early February and favor short journeys. Everyone is out of Harbin by February 11, before the earliest known closing date of the ice park in ten winters (`LAST_ICE` in `src/engine.js`). The site compares every departure day by cost, travel time and PTO, in US or Australian dollars.
 
 - `index.html`, `harbin-flights-2027.html`: the site, one self-contained file under two names
 - `harbin-flights-2027.zip`: the same site, ready to deploy
