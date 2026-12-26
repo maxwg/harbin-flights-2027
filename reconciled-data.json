@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "v17",
+  "version": "v18",
   "quotedAt": "2026-12-26",
   "currency": "USD",
   "aud": 1.5336,
@@ -8,7 +8,7 @@
   "cny": "2027-02-06",
   "updated": "2026-12-26T12:00:00-08:00",
   "updatedLabel": "Dec 26, 2026",
-  "method": "Cost covers every ticket, the domestic flights or trains, and trains to the departure airport. Hotels are not included. Best overall is cost, plus $50 for each hour of each person’s travel (or the rate you choose), plus $100 for each PTO day for New York and Seattle, less $50 for each night all four are together. Seattle and New York journeys over 26 hours each way, and Sydney journeys over 20, are left out. New York always shares its city, every night, and its domestic flight with Seattle or Sydney. Leaving through Guangzhou adds about 1.5 hours and $15 a person over Shenzhen’s own airport; through Hong Kong, about 1 hour and $24. PTO counts US weekdays away. Domestic fares are the price per person when booking four seats from Harbin, or two seats to Harbin. Fares are Google Flights prices in US dollars from Dec 25 and 26 and change often. Australian dollars use US$1 = A$1.53, the rate on Dec 26."
+  "method": "Cost covers every ticket, the domestic flights or trains, and trains to the departure airport. Hotels are not included. Best overall is cost, plus $50 for each hour of each person’s travel (or the rate you choose), plus $100 for each PTO day for New York and Seattle, less $50 for each night all four are together. Seattle and New York journeys over 26 hours each way, and Sydney journeys over 20, are left out. New York always shares its city, every night, and its domestic flight with Seattle or Sydney. Shenzhen and Guangzhou count as one stop. A day there is 12 daytime hours (9 am to 9 pm), after landing and before leaving for the airport, and best overall adds $150 for each day New York’s stay differs from four. Trains between the two cost about $11 a person each way. Flying home from Hong Kong adds about 1 hour and $24. PTO counts US weekdays away. Domestic fares are the price per person when booking four seats from Harbin, or two seats to Harbin. Fares are Google Flights prices in US dollars from Dec 25 and 26 and change often. Australian dollars use US$1 = A$1.53, the rate on Dec 26."
  },
  "exits": {
   "SZX": {
@@ -17,16 +17,20 @@
    "name": "Shenzhen"
   },
   "CAN": {
-   "hrs": 1.5,
-   "usd": 15,
-   "name": "Guangzhou",
-   "estimated": true
+   "hrs": 0,
+   "usd": 0,
+   "name": "Guangzhou"
   },
   "HKG": {
    "hrs": 1,
    "usd": 24,
    "name": "Hong Kong",
    "estimated": true
+  },
+  "train": {
+   "hrs": 0.75,
+   "usd": 11,
+   "name": "Shenzhen to Guangzhou train"
   }
  },
  "tickets": [
@@ -28614,6 +28618,25 @@
    "quoted": "2026-12-25"
   },
   {
+   "id": "0120JD5166",
+   "from": "HRB",
+   "to": "CAN",
+   "price": 740,
+   "pax": 4,
+   "pp": 185,
+   "segs": [
+    [
+     "HRB",
+     "CAN",
+     "JD5166"
+    ]
+   ],
+   "dep": "2027-01-20T19:15",
+   "arr": "2027-01-20T23:55",
+   "min": 280,
+   "quoted": "2026-12-26"
+  },
+  {
    "id": "0121HO2376",
    "from": "HRB",
    "to": "SZX",
@@ -29749,10 +29772,10 @@
    "text": "The planner counts it, and Presidents’ Day (Feb 15), as days off. Leaving at or after 5 pm, or landing before 9 am, costs no leave that day."
   },
   {
-   "title": "Guangzhou airport is not next door",
-   "text": "The 30-minute train goes to the city, not the airport. Direct trains link the Shenzhen and Guangzhou airports in roughly 60 to 90 minutes.",
-   "url": "https://www.sz.gov.cn/en_szgov/news/notices/content/post_12985148.html",
-   "link": "Shenzhen government notice"
+   "title": "Seeing Shenzhen and Guangzhou",
+   "text": "The two count as one stop. Trains from Shenzhen North to Guangzhou South take 30 to 50 minutes and cost about $11, so you can sleep in both or take day trips. Land in one and fly home from the other where you can, to save a train. Guangzhou airport is well outside the city, so allow about 3 hours before a flight.",
+   "url": "https://www.chinahighlights.com/china-trains/guangzhou-shenzhen-train.htm",
+   "link": "Train times and prices"
   },
   {
    "title": "Bags on the domestic flight",

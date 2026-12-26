@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const E = new Function(read('src/engine.js') + ';return {buildPlans,trim,rank,swaps,covered,together,shown,ptoDays,wordBase,LAST_ICE,ticketUrl,legUrl,night,day,iso,bits,DEFAULTS}')();
+const E = new Function(read('src/engine.js') + ';return {buildPlans,trim,rank,swaps,covered,together,shown,ptoDays,southDays,wordBase,LAST_ICE,ticketUrl,legUrl,night,day,iso,bits,DEFAULTS}')();
 const db = JSON.parse(read('reconciled-data.json')), full = E.buildPlans(db);
 const plans = Object.fromEntries(Object.entries(full).map(([k, v]) => [k, E.trim(v)]));
 const routes = E.rank(plans, { ...E.DEFAULTS, pto: 9, limit: 1e6 });
@@ -18,6 +18,15 @@ test('PTO counts local weekdays, honours evening departures and holidays', () =>
 test('flights after midnight belong to the night before', () => {
   assert.equal(E.night('2027-01-31T02:25'), E.night('2027-01-30T22:00'));
   assert.equal(E.night('2027-01-31T06:00') - E.night('2027-01-31T02:25'), 1);
+});
+test('Shenzhen and Guangzhou are one stop, measured in daytime', () => {
+  assert.equal(E.southDays('2027-01-29T23:45', '2027-02-02T23:30', 0), 3 + 11.5 / 12);
+  assert.equal(E.southDays('2027-01-29T23:45', '2027-02-02T11:00', 1), 3);
+  assert.equal(E.southDays('2027-01-29T07:30', '2027-01-31T00:00', 0), 2);
+  for (const p of Object.values(full).flat()) assert.ok(p.stays.every(s => s[0] !== 'CAN'), p.id);
+  const near = E.rank(plans, { ...E.DEFAULTS, south: 4, southMax: 4, limit: 1e6 });
+  assert.ok(near.length > 20);
+  for (const r of near) assert.ok(r.n.south >= 3.5 && r.n.south <= 4.5, r.id);
 });
 test('nobody is in Harbin after the ice park cutoff', () => {
   for (const p of Object.values(full).flat()) for (const [c, , b] of p.stays) if (c === 'HRB') assert.ok(E.iso(b - 1) <= E.LAST_ICE, p.id);
@@ -38,7 +47,7 @@ test('every traveller plan is physically possible and adds up', () => {
     const [inn, home] = p.t.legs.slice(-2), chain = [inn, p.k, p.m, home].filter(Boolean);
     for (let i = 1; i < chain.length; i++) assert.ok(chain[i - 1].arr < chain[i].dep, p.id);
     for (const s of p.stays) assert.ok(s[2] > s[1], p.id);
-    const x = db.exits[p.t.exit].usd + (p.m.to === 'CAN' ? db.exits.CAN.usd : 0);
+    const x = db.exits[p.t.exit].usd + db.exits.train.usd * (p.m.to === p.t.exit ? 2 : 1);
     assert.equal(p.cash, p.t.price + p.pax * (p.m.pp + (p.k?.pp || 0) + x), p.id);
   }
 });
@@ -56,7 +65,7 @@ test('filters hold and cash sort is ordered', () => {
   const o = { ...E.DEFAULTS, limit: 1e6 };
   for (const r of E.rank(plans, { ...o, extra: 'both' })) assert.ok(r.extraS.length && r.extraY.length);
   for (const r of E.rank(plans, { ...o, from: '2027-01-22', to: '2027-01-24' })) assert.ok(E.iso(r.n.start) >= '2027-01-22' && E.iso(r.n.start) <= '2027-01-24');
-  const cash = E.rank(plans, { ...o, rate: 0, wTog: 0, wPto: 0 });
+  const cash = E.rank(plans, { ...o, rate: 0, wTog: 0, wPto: 0, wSouth: 0 });
   cash.forEach((r, i) => i && assert.ok(cash[i - 1].cash <= r.cash));
 });
 test('ticket swaps keep both rules', () => {

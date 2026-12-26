@@ -26,6 +26,17 @@ function ptoDays(dep, arr) {
   return n;
 }
 
+// Shenzhen and Guangzhou are 30 to 50 minutes apart by train and count as one stop, stored as 'SZX'.
+// Days there are daytime hours (09:00 to 21:00) between landing and leaving for the airport, in 12-hour days.
+function southDays(arr, dep, away) {
+  const a = mins(arr) + 90, b = mins(dep) - 180 - away * 60;
+  let n = 0;
+  for (let d = day(arr); d <= day(dep); d++) n += Math.max(0, Math.min(b, d * 1440 + 1260) - Math.max(a, d * 1440 + 540));
+  return n / 720;
+}
+// Trains to see both cities: one if you land in one and leave from the other, otherwise there and back.
+const cityTrains = (land, exit) => land !== exit ? 1 : 2;
+
 // One traveller: ticket, optional hop to Harbin, then the flight south.
 function plan(t, k, m, exits) {
   const inn = t.legs[t.legs.length - 2], home = t.legs[t.legs.length - 1], stays = [];
@@ -41,16 +52,16 @@ function plan(t, k, m, exits) {
   if (stays.some(s => s[2] <= s[1])) return null;
   const hrb = stays.find(s => s[0] === 'HRB');
   if (hrb[2] - 1 > day(LAST_ICE)) return null;
-  const x = exits[t.exit], extra = m.to === 'CAN' ? exits.CAN : { hrs: 0, usd: 0 }, mask = {};
+  const x = exits[t.exit], mask = {};
   for (const [c, a, b] of stays) addNights(mask, c, a, b);
-  const hop = m.pp + (k ? k.pp : 0), ground = x.usd + extra.usd;
+  const hop = m.pp + (k ? k.pp : 0), ground = x.usd + exits.train.usd * cityTrains(m.to, t.exit);
   const first = t.legs[0];
   return {
     id: [t.id, k && k.id, m.id].filter(Boolean).join('~'), t, k, m, stays, mask, who: t.who, pax: t.pax,
     cash: t.price + (hop + ground) * t.pax, ground: ground * t.pax,
-    hrs: t.legs.reduce((a, l) => a + l.min, 0) / 60 + m.min / 60 + (k ? k.min / 60 : 0) + x.hrs + extra.hrs,
+    hrs: t.legs.reduce((a, l) => a + l.min, 0) / 60 + m.min / 60 + (k ? k.min / 60 : 0) + x.hrs + exits.train.hrs * (cityTrains(m.to, t.exit) - 1),
     pto: ptoDays(first.dep, home.arr), longest: Math.max(...t.legs.map(l => l.min)) / 60, start: day(first.dep), end: day(home.arr),
-    in: stays[0][1], out: night(home.dep), dates: first.dep.slice(5, 10) + '/' + home.dep.slice(5, 10),
+    south: southDays(m.arr, home.dep, x.hrs), in: stays[0][1], out: night(home.dep), dates: first.dep.slice(5, 10) + '/' + home.dep.slice(5, 10),
   };
 }
 
@@ -79,10 +90,10 @@ const covered = (n, s, y) => {
 };
 const together = (n, s, y) => { let c = 0; for (const k in n.mask) c += bits(n.mask[k] & (s.mask[k] || 0) & (y.mask[k] || 0)); return c; };
 
-// After New York leaves, anyone flying out of Hong Kong or Guangzhou spends the extra nights there.
+// After New York leaves, anyone flying out of Hong Kong spends the extra nights there.
 function shown(p, n) {
   const out = p.stays.map(s => [...s]), z = out[out.length - 1];
-  if (p.who !== 'NYC' && p.t.exit !== 'SZX' && z[2] > n.out && z[1] < n.out) { out.push([p.t.exit, n.out, z[2]]); z[2] = n.out; }
+  if (p.who !== 'NYC' && p.t.exit === 'HKG' && z[2] > n.out && z[1] < n.out) { out.push([p.t.exit, n.out, z[2]]); z[2] = n.out; }
   return out;
 }
 const extras = (p, n) => shown(p, n).map(s => s[0]).filter(c => c !== 'HRB' && c !== 'SZX');
@@ -105,7 +116,7 @@ const stayed = p => p.stays.reduce((a, s) => a + s[2] - s[1], 0);
 function rank(plans, o) {
   const nights = (p, c) => bits(p.mask[c] || 0) + bits(p.mask[c + '+'] || 0);
   // Cost of one traveller's plan: cash, hours and US leave.
-  const w = p => p.cash * o.wCash + o.rate * p.hrs * p.pax + (p.who === 'SYD' ? 0 : o.wPto * p.pto);
+  const w = p => p.cash * o.wCash + o.rate * p.hrs * p.pax + (p.who === 'SYD' ? 0 : o.wPto * p.pto) + (p.who === 'NYC' ? o.wSouth * Math.abs(p.south - 4) : 0);
   const CITIES = ['HRB', 'SZX', 'PEK', 'PVG', 'ICN'].flatMap(c => [c, c + '+']), C = CITIES.length, num = new Map(), code = k => { if (!num.has(k)) num.set(k, num.size); return num.get(k); };
   // Only the cheapest plan matters among those with the same nights, domestic flights and exit.
   const prep = l => {
@@ -116,7 +127,7 @@ function rank(plans, o) {
     }
     return [...best.values()].sort((a, b) => a.v - b.v);
   };
-  const N = prep(plans.NYC.filter(p => p.pto <= o.pto && nights(p, 'HRB') >= o.min && nights(p, 'SZX') >= o.min && p.longest <= o.leg && (!o.from || iso(p.start) >= o.from) && (!o.to || iso(p.start) <= o.to)));
+  const N = prep(plans.NYC.filter(p => p.pto <= o.pto && nights(p, 'HRB') >= o.min && p.south >= o.south - .5 && p.south <= o.southMax + .5 && p.longest <= o.leg && (!o.from || iso(p.start) >= o.from) && (!o.to || iso(p.start) <= o.to)));
   for (const n of N) { n.hrb = nights(n.p, 'HRB'); n.szx = nights(n.p, 'SZX'); }
   const S = prep(plans.SEA.filter(p => p.longest <= o.leg)), Y = prep(plans.SYD), found = new Map();
   // One result per set of New York dates and extra cities. Sorted lists and a floor per result keep this quick.
@@ -165,7 +176,7 @@ function swaps(r, who, plans, o) {
   return out.sort((a, b) => score(a, o) - score(b, o)).filter(x => { const k = x[{ NYC: 'n', SEA: 's', SYD: 'y' }[who]].t.id; return !seen.has(k) && seen.add(k); });
 }
 
-const DEFAULTS = { rate: 50, wCash: 1, pto: 8, min: 2, together: 2, more: 3, wTog: 50, wPto: 100, extra: 'any', from: '', to: '', leg: 26 };
+const DEFAULTS = { rate: 50, wCash: 1, pto: 8, min: 2, together: 2, more: 3, wTog: 50, wPto: 100, wSouth: 150, south: 3, southMax: 9, extra: 'any', from: '', to: '', leg: 26 };
 
 // Google Flights search for exactly these dates and airports (the tfs parameter is a small protobuf).
 function flightsUrl(legs, pax) {
