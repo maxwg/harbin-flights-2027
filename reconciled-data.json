@@ -1,13 +1,13 @@
 {
  "meta": {
-  "version": "v15",
-  "quotedAt": "2026-12-25",
+  "version": "v16",
+  "quotedAt": "2026-12-26",
   "currency": "USD",
   "source": "Google Flights",
   "cny": "2027-02-06",
-  "updated": "2026-12-25T23:30:00-08:00",
-  "updatedLabel": "Dec 25, 2026, 11:30 pm PT",
-  "method": "Cash covers every ticket, the domestic flights or trains, and trains to the departure airport. Hotels are not included, so longer stays cost more than shown. Best value adds $20 for each hour of each person’s travel, or the rate you choose. New York always shares its city, every night, and its domestic flight with Seattle or Sydney. Leaving through Guangzhou adds about 1.5 hours and $15 a person over Shenzhen’s own airport; through Hong Kong, about 1 hour and $24. PTO counts US weekdays away, skipping MLK Day (Jan 18). Domestic fares are the price per person when booking four seats from Harbin, or two seats to Harbin. Fares are Google Flights prices in US dollars and change often."
+  "updated": "2026-12-26T10:24:00-08:00",
+  "updatedLabel": "Dec 26, 2026",
+  "method": "Cash covers every ticket, the domestic flights or trains, and trains to the departure airport. Hotels are not included, so longer stays cost more than shown. Trips are ranked by cash plus $50 for each hour of each person’s travel (or the rate you choose), less $50 for each night all four are together. Seattle and New York journeys over 26 hours each way, and Sydney journeys over 20, are left out. New York always shares its city, every night, and its domestic flight with Seattle or Sydney. Leaving through Guangzhou adds about 1.5 hours and $15 a person over Shenzhen’s own airport; through Hong Kong, about 1 hour and $24. PTO counts US weekdays away, skipping MLK Day and Presidents’ Day. Domestic fares are the price per person when booking four seats from Harbin, or two seats to Harbin. February fares were checked on Dec 26; some January fares are from Dec 25. Fares are Google Flights prices in US dollars and change often."
  },
  "exits": {
   "SZX": {
@@ -31,216 +31,6 @@
  "tickets": [
   {
    "id": "N1",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1365,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "DFW",
-       "AA760"
-      ],
-      [
-       "DFW",
-       "PVG",
-       "AA127"
-      ],
-      [
-       "PVG",
-       "HRB",
-       "CZ6252"
-      ]
-     ],
-     "dep": "2027-01-15T06:32",
-     "arr": "2027-01-16T23:20",
-     "min": 1668
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "PEK",
-       "CA1308"
-      ],
-      [
-       "PEK",
-       "YVR",
-       "AC30"
-      ],
-      [
-       "YVR",
-       "EWR",
-       "AC548"
-      ]
-     ],
-     "dep": "2027-01-24T10:30",
-     "arr": "2027-01-25T16:49",
-     "min": 2599
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N2",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1365,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "DFW",
-       "AA760"
-      ],
-      [
-       "DFW",
-       "PVG",
-       "AA127"
-      ],
-      [
-       "PVG",
-       "HRB",
-       "CZ6252"
-      ]
-     ],
-     "dep": "2027-01-15T06:32",
-     "arr": "2027-01-16T23:20",
-     "min": 1668
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "PEK",
-       "CA1352"
-      ],
-      [
-       "PEK",
-       "YVR",
-       "AC30"
-      ],
-      [
-       "YVR",
-       "EWR",
-       "AC548"
-      ]
-     ],
-     "dep": "2027-01-24T12:45",
-     "arr": "2027-01-25T16:49",
-     "min": 2464
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N3",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1472,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "DFW",
-       "AA760"
-      ],
-      [
-       "DFW",
-       "PVG",
-       "AA127"
-      ],
-      [
-       "PVG",
-       "HRB",
-       "CZ6252"
-      ]
-     ],
-     "dep": "2027-01-15T06:32",
-     "arr": "2027-01-16T23:20",
-     "min": 1668
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "CI910"
-      ],
-      [
-       "TPE",
-       "JFK",
-       "CI12"
-      ]
-     ],
-     "dep": "2027-01-24T14:05",
-     "arr": "2027-01-24T19:20",
-     "min": 1095
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N4",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1051,
-   "enter": "PEK",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE82"
-      ],
-      [
-       "ICN",
-       "PEK",
-       "KE863"
-      ]
-     ],
-     "dep": "2027-01-15T12:00",
-     "arr": "2027-01-16T22:15",
-     "min": 1275
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "PEK",
-       "CA1352"
-      ],
-      [
-       "PEK",
-       "YVR",
-       "AC30"
-      ],
-      [
-       "YVR",
-       "EWR",
-       "AC548"
-      ]
-     ],
-     "dep": "2027-01-24T12:45",
-     "arr": "2027-01-25T16:49",
-     "min": 2464
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N5",
    "who": "NYC",
    "pax": 1,
    "price": 1158,
@@ -285,57 +75,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N6",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1254,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE82"
-      ],
-      [
-       "ICN",
-       "PEK",
-       "KE863"
-      ]
-     ],
-     "dep": "2027-01-15T12:00",
-     "arr": "2027-01-16T22:15",
-     "min": 1275
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "CI920"
-      ],
-      [
-       "TPE",
-       "LAX",
-       "CI8"
-      ],
-      [
-       "LAX",
-       "EWR",
-       "AS288"
-      ]
-     ],
-     "dep": "2027-01-24T20:05",
-     "arr": "2027-01-25T16:06",
-     "min": 1981
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N7",
+   "id": "N2",
    "who": "NYC",
    "pax": 1,
    "price": 1326,
@@ -380,907 +120,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N8",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1212,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-15T18:15",
-     "arr": "2027-01-17T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "PEK",
-       "CA1308"
-      ],
-      [
-       "PEK",
-       "YVR",
-       "AC30"
-      ],
-      [
-       "YVR",
-       "EWR",
-       "AC548"
-      ]
-     ],
-     "dep": "2027-01-24T10:30",
-     "arr": "2027-01-25T16:49",
-     "min": 2599
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N9",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1212,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-15T18:15",
-     "arr": "2027-01-17T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "PEK",
-       "CA1352"
-      ],
-      [
-       "PEK",
-       "YVR",
-       "AC30"
-      ],
-      [
-       "YVR",
-       "EWR",
-       "AC548"
-      ]
-     ],
-     "dep": "2027-01-24T12:45",
-     "arr": "2027-01-25T16:49",
-     "min": 2464
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N10",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1319,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-15T18:15",
-     "arr": "2027-01-17T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "CI910"
-      ],
-      [
-       "TPE",
-       "JFK",
-       "CI12"
-      ]
-     ],
-     "dep": "2027-01-24T14:05",
-     "arr": "2027-01-24T19:20",
-     "min": 1095
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N11",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1415,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-15T18:15",
-     "arr": "2027-01-17T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "CI920"
-      ],
-      [
-       "TPE",
-       "LAX",
-       "CI8"
-      ],
-      [
-       "LAX",
-       "EWR",
-       "AS288"
-      ]
-     ],
-     "dep": "2027-01-24T20:05",
-     "arr": "2027-01-25T16:06",
-     "min": 1981
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N12",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1487,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-15T18:15",
-     "arr": "2027-01-17T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "TPE",
-       "BR708"
-      ],
-      [
-       "TPE",
-       "JFK",
-       "BR32"
-      ]
-     ],
-     "dep": "2027-01-24T11:25",
-     "arr": "2027-01-24T21:05",
-     "min": 1360
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N13",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1384,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "LAX",
-       "UA2692"
-      ],
-      [
-       "LAX",
-       "PVG",
-       "UA198"
-      ],
-      [
-       "PVG",
-       "HRB",
-       "MU5619"
-      ]
-     ],
-     "dep": "2027-01-16T08:25",
-     "arr": "2027-01-18T00:35",
-     "min": 1630
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "NRT",
-       "NH812"
-      ],
-      [
-       "NRT",
-       "EWR",
-       "UA78"
-      ]
-     ],
-     "dep": "2027-01-24T10:00",
-     "arr": "2027-01-24T15:55",
-     "min": 1135
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N14",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1391,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "LAX",
-       "UA2692"
-      ],
-      [
-       "LAX",
-       "PVG",
-       "UA198"
-      ],
-      [
-       "PVG",
-       "HRB",
-       "MU5619"
-      ]
-     ],
-     "dep": "2027-01-16T08:25",
-     "arr": "2027-01-18T00:35",
-     "min": 1630
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "LAX",
-       "UA153"
-      ],
-      [
-       "LAX",
-       "EWR",
-       "UA2127"
-      ]
-     ],
-     "dep": "2027-01-24T11:25",
-     "arr": "2027-01-24T18:35",
-     "min": 1210
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N15",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1170,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-16T18:15",
-     "arr": "2027-01-18T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "PEK",
-       "CA1308"
-      ],
-      [
-       "PEK",
-       "YVR",
-       "AC30"
-      ],
-      [
-       "YVR",
-       "EWR",
-       "AC548"
-      ]
-     ],
-     "dep": "2027-01-24T10:30",
-     "arr": "2027-01-25T16:49",
-     "min": 2599
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N16",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1170,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-16T18:15",
-     "arr": "2027-01-18T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "PEK",
-       "CA1352"
-      ],
-      [
-       "PEK",
-       "YVR",
-       "AC30"
-      ],
-      [
-       "YVR",
-       "EWR",
-       "AC548"
-      ]
-     ],
-     "dep": "2027-01-24T12:45",
-     "arr": "2027-01-25T16:49",
-     "min": 2464
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N17",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1277,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-16T18:15",
-     "arr": "2027-01-18T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "CI910"
-      ],
-      [
-       "TPE",
-       "JFK",
-       "CI12"
-      ]
-     ],
-     "dep": "2027-01-24T14:05",
-     "arr": "2027-01-24T19:20",
-     "min": 1095
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N18",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1373,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-16T18:15",
-     "arr": "2027-01-18T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "CI920"
-      ],
-      [
-       "TPE",
-       "LAX",
-       "CI8"
-      ],
-      [
-       "LAX",
-       "EWR",
-       "AS288"
-      ]
-     ],
-     "dep": "2027-01-24T20:05",
-     "arr": "2027-01-25T16:06",
-     "min": 1981
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N19",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1445,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-16T18:15",
-     "arr": "2027-01-18T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "TPE",
-       "BR708"
-      ],
-      [
-       "TPE",
-       "JFK",
-       "BR32"
-      ]
-     ],
-     "dep": "2027-01-24T11:25",
-     "arr": "2027-01-24T21:05",
-     "min": 1360
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N20",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1045,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-21T10:30",
-     "arr": "2027-01-23T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "ICN",
-       "KE868"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE87"
-      ]
-     ],
-     "dep": "2027-01-31T13:20",
-     "arr": "2027-01-31T21:00",
-     "min": 1240
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N21",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1108,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-21T10:30",
-     "arr": "2027-01-23T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "ICN",
-       "KE838"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE81"
-      ]
-     ],
-     "dep": "2027-01-31T02:25",
-     "arr": "2027-01-31T10:00",
-     "min": 1235
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N22",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1108,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-21T10:30",
-     "arr": "2027-01-23T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "ICN",
-       "KE836"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE87"
-      ]
-     ],
-     "dep": "2027-01-31T12:40",
-     "arr": "2027-01-31T21:00",
-     "min": 1280
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N23",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1208,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-21T10:30",
-     "arr": "2027-01-23T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "ICN",
-       "KE868"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE85"
-      ]
-     ],
-     "dep": "2027-01-31T13:20",
-     "arr": "2027-01-31T19:40",
-     "min": 1160
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N24",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1229,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-21T10:30",
-     "arr": "2027-01-23T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "ICN",
-       "KE2002"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE87"
-      ]
-     ],
-     "dep": "2027-01-31T12:35",
-     "arr": "2027-01-31T21:00",
-     "min": 1285
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N25",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1343,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-21T10:30",
-     "arr": "2027-01-23T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "CI910"
-      ],
-      [
-       "TPE",
-       "JFK",
-       "CI12"
-      ]
-     ],
-     "dep": "2027-01-31T14:05",
-     "arr": "2027-01-31T19:20",
-     "min": 1095
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N26",
+   "id": "N3",
    "who": "NYC",
    "pax": 1,
    "price": 1245,
@@ -1325,7 +165,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N27",
+   "id": "N4",
    "who": "NYC",
    "pax": 1,
    "price": 1295,
@@ -1370,52 +210,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N28",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1308,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE86"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-21T23:00",
-     "arr": "2027-01-23T13:35",
-     "min": 1535
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "ICN",
-       "KE838"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE81"
-      ]
-     ],
-     "dep": "2027-01-31T02:25",
-     "arr": "2027-01-31T10:00",
-     "min": 1235
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N29",
+   "id": "N5",
    "who": "NYC",
    "pax": 1,
    "price": 1308,
@@ -1457,10 +252,10 @@
      "min": 1280
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
-   "id": "N30",
+   "id": "N6",
    "who": "NYC",
    "pax": 1,
    "price": 1358,
@@ -1505,7 +300,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N31",
+   "id": "N7",
    "who": "NYC",
    "pax": 1,
    "price": 1358,
@@ -1547,10 +342,10 @@
      "min": 1280
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
-   "id": "N32",
+   "id": "N8",
    "who": "NYC",
    "pax": 1,
    "price": 1408,
@@ -1595,7 +390,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N33",
+   "id": "N9",
    "who": "NYC",
    "pax": 1,
    "price": 1408,
@@ -1640,7 +435,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N34",
+   "id": "N10",
    "who": "NYC",
    "pax": 1,
    "price": 1429,
@@ -1682,10 +477,10 @@
      "min": 1215
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
-   "id": "N35",
+   "id": "N11",
    "who": "NYC",
    "pax": 1,
    "price": 1429,
@@ -1727,10 +522,10 @@
      "min": 1285
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
-   "id": "N36",
+   "id": "N12",
    "who": "NYC",
    "pax": 1,
    "price": 1473,
@@ -1772,10 +567,10 @@
      "min": 1095
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
-   "id": "N37",
+   "id": "N13",
    "who": "NYC",
    "pax": 1,
    "price": 1473,
@@ -1817,103 +612,13 @@
      "min": 1095
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
-   "id": "N38",
+   "id": "N14",
    "who": "NYC",
    "pax": 1,
-   "price": 1095,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-22T10:30",
-     "arr": "2027-01-24T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "ICN",
-       "KE868"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE87"
-      ]
-     ],
-     "dep": "2027-01-31T13:20",
-     "arr": "2027-01-31T21:00",
-     "min": 1240
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N39",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1145,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-22T10:30",
-     "arr": "2027-01-24T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "ICN",
-       "KE868"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE87"
-      ]
-     ],
-     "dep": "2027-01-30T13:20",
-     "arr": "2027-01-30T21:00",
-     "min": 1240
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N40",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1158,
+   "price": 1508,
    "enter": "HRB",
    "exit": "SZX",
    "legs": [
@@ -1922,7 +627,7 @@
       [
        "JFK",
        "ICN",
-       "KE84"
+       "KE86"
       ],
       [
        "ICN",
@@ -1930,9 +635,9 @@
        "KE197"
       ]
      ],
-     "dep": "2027-01-22T10:30",
-     "arr": "2027-01-24T13:35",
-     "min": 2285
+     "dep": "2027-01-21T23:00",
+     "arr": "2027-01-23T13:35",
+     "min": 1535
     },
     {
      "segs": [
@@ -1952,13 +657,13 @@
      "min": 1235
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
-   "id": "N41",
+   "id": "N15",
    "who": "NYC",
    "pax": 1,
-   "price": 1158,
+   "price": 1558,
    "enter": "HRB",
    "exit": "SZX",
    "legs": [
@@ -1967,7 +672,7 @@
       [
        "JFK",
        "ICN",
-       "KE84"
+       "KE86"
       ],
       [
        "ICN",
@@ -1975,54 +680,9 @@
        "KE197"
       ]
      ],
-     "dep": "2027-01-22T10:30",
-     "arr": "2027-01-24T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "ICN",
-       "KE836"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE87"
-      ]
-     ],
-     "dep": "2027-01-31T12:40",
-     "arr": "2027-01-31T21:00",
-     "min": 1280
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N42",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1208,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-22T10:30",
-     "arr": "2027-01-24T13:35",
-     "min": 2285
+     "dep": "2027-01-21T23:00",
+     "arr": "2027-01-23T13:35",
+     "min": 1535
     },
     {
      "segs": [
@@ -2034,153 +694,18 @@
       [
        "ICN",
        "JFK",
-       "KE83"
+       "KE81"
       ]
      ],
      "dep": "2027-01-30T02:25",
-     "arr": "2027-01-30T09:00",
-     "min": 1175
+     "arr": "2027-01-30T10:00",
+     "min": 1235
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
-   "id": "N43",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1208,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-22T10:30",
-     "arr": "2027-01-24T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "ICN",
-       "KE836"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE87"
-      ]
-     ],
-     "dep": "2027-01-30T12:40",
-     "arr": "2027-01-30T21:00",
-     "min": 1280
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N44",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1258,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-22T10:30",
-     "arr": "2027-01-24T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "ICN",
-       "KE868"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE85"
-      ]
-     ],
-     "dep": "2027-01-31T13:20",
-     "arr": "2027-01-31T19:40",
-     "min": 1160
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N45",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1258,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-22T10:30",
-     "arr": "2027-01-24T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "ICN",
-       "KE870"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE83"
-      ]
-     ],
-     "dep": "2027-01-30T01:15",
-     "arr": "2027-01-30T09:00",
-     "min": 1245
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N46",
+   "id": "N16",
    "who": "NYC",
    "pax": 1,
    "price": 1024,
@@ -2225,7 +750,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N47",
+   "id": "N17",
    "who": "NYC",
    "pax": 1,
    "price": 1158,
@@ -2270,7 +795,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N48",
+   "id": "N18",
    "who": "NYC",
    "pax": 1,
    "price": 1188,
@@ -2315,7 +840,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N49",
+   "id": "N19",
    "who": "NYC",
    "pax": 1,
    "price": 1209,
@@ -2360,497 +885,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N50",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1229,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-22T18:15",
-     "arr": "2027-01-24T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "CI910"
-      ],
-      [
-       "TPE",
-       "JFK",
-       "CI12"
-      ]
-     ],
-     "dep": "2027-01-31T14:05",
-     "arr": "2027-01-31T19:20",
-     "min": 1095
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N51",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1229,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-22T18:15",
-     "arr": "2027-01-24T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "CI910"
-      ],
-      [
-       "TPE",
-       "JFK",
-       "CI12"
-      ]
-     ],
-     "dep": "2027-01-30T14:05",
-     "arr": "2027-01-30T19:20",
-     "min": 1095
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N52",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1229,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-22T18:15",
-     "arr": "2027-01-24T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "CI924"
-      ],
-      [
-       "TPE",
-       "JFK",
-       "CI12"
-      ]
-     ],
-     "dep": "2027-01-30T21:10",
-     "arr": "2027-01-31T19:20",
-     "min": 2110
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N53",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1325,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-22T18:15",
-     "arr": "2027-01-24T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "CI920"
-      ],
-      [
-       "TPE",
-       "LAX",
-       "CI8"
-      ],
-      [
-       "LAX",
-       "EWR",
-       "AS288"
-      ]
-     ],
-     "dep": "2027-01-31T20:05",
-     "arr": "2027-02-01T16:06",
-     "min": 1981
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N54",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1095,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-23T10:30",
-     "arr": "2027-01-25T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "ICN",
-       "KE868"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE87"
-      ]
-     ],
-     "dep": "2027-01-31T13:20",
-     "arr": "2027-01-31T21:00",
-     "min": 1240
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N55",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1158,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-23T10:30",
-     "arr": "2027-01-25T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "ICN",
-       "KE838"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE81"
-      ]
-     ],
-     "dep": "2027-01-31T02:25",
-     "arr": "2027-01-31T10:00",
-     "min": 1235
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N56",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1158,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-23T10:30",
-     "arr": "2027-01-25T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "ICN",
-       "KE836"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE87"
-      ]
-     ],
-     "dep": "2027-01-31T12:40",
-     "arr": "2027-01-31T21:00",
-     "min": 1280
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N57",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1258,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "ICN",
-       "KE84"
-      ],
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-23T10:30",
-     "arr": "2027-01-25T13:35",
-     "min": 2285
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "ICN",
-       "KE868"
-      ],
-      [
-       "ICN",
-       "JFK",
-       "KE85"
-      ]
-     ],
-     "dep": "2027-01-31T13:20",
-     "arr": "2027-01-31T19:40",
-     "min": 1160
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N58",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1277,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-23T18:15",
-     "arr": "2027-01-25T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "CI910"
-      ],
-      [
-       "TPE",
-       "JFK",
-       "CI12"
-      ]
-     ],
-     "dep": "2027-01-31T14:05",
-     "arr": "2027-01-31T19:20",
-     "min": 1095
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N59",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1373,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "EWR",
-       "YVR",
-       "AC549"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-23T18:15",
-     "arr": "2027-01-25T22:25",
-     "min": 2350
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "CI920"
-      ],
-      [
-       "TPE",
-       "LAX",
-       "CI8"
-      ],
-      [
-       "LAX",
-       "EWR",
-       "AS288"
-      ]
-     ],
-     "dep": "2027-01-31T20:05",
-     "arr": "2027-02-01T16:06",
-     "min": 1981
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "N60",
+   "id": "N20",
    "who": "NYC",
    "pax": 1,
    "price": 1295,
@@ -2895,7 +930,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N61",
+   "id": "N21",
    "who": "NYC",
    "pax": 1,
    "price": 1345,
@@ -2940,7 +975,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N62",
+   "id": "N22",
    "who": "NYC",
    "pax": 1,
    "price": 1358,
@@ -2985,7 +1020,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N63",
+   "id": "N23",
    "who": "NYC",
    "pax": 1,
    "price": 1358,
@@ -3030,7 +1065,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N64",
+   "id": "N24",
    "who": "NYC",
    "pax": 1,
    "price": 1408,
@@ -3075,7 +1110,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N65",
+   "id": "N25",
    "who": "NYC",
    "pax": 1,
    "price": 1408,
@@ -3120,7 +1155,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N66",
+   "id": "N26",
    "who": "NYC",
    "pax": 1,
    "price": 1458,
@@ -3165,7 +1200,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N67",
+   "id": "N27",
    "who": "NYC",
    "pax": 1,
    "price": 1458,
@@ -3210,7 +1245,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N68",
+   "id": "N28",
    "who": "NYC",
    "pax": 1,
    "price": 1479,
@@ -3255,7 +1290,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N69",
+   "id": "N29",
    "who": "NYC",
    "pax": 1,
    "price": 1479,
@@ -3300,7 +1335,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N70",
+   "id": "N30",
    "who": "NYC",
    "pax": 1,
    "price": 1538,
@@ -3345,7 +1380,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "N71",
+   "id": "N31",
    "who": "NYC",
    "pax": 1,
    "price": 1538,
@@ -3388,6 +1423,1546 @@
     }
    ],
    "quoted": "2026-12-25"
+  },
+  {
+   "id": "N32",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1308,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-09T00:30",
+     "arr": "2027-02-10T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE87"
+      ]
+     ],
+     "dep": "2027-02-21T12:40",
+     "arr": "2027-02-21T21:00",
+     "min": 1280
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N33",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1329,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-09T00:30",
+     "arr": "2027-02-10T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "ICN",
+       "KE2012"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE83"
+      ]
+     ],
+     "dep": "2027-02-20T00:55",
+     "arr": "2027-02-20T09:00",
+     "min": 1265
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N34",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1358,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-09T00:30",
+     "arr": "2027-02-10T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE83"
+      ]
+     ],
+     "dep": "2027-02-20T02:25",
+     "arr": "2027-02-20T09:00",
+     "min": 1175
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N35",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1419,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-09T00:30",
+     "arr": "2027-02-10T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "ATL",
+       "KE33"
+      ],
+      [
+       "ATL",
+       "EWR",
+       "DL2401"
+      ]
+     ],
+     "dep": "2027-02-20T02:25",
+     "arr": "2027-02-20T12:35",
+     "min": 1390
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N36",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1473,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-09T00:30",
+     "arr": "2027-02-10T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "CI910"
+      ],
+      [
+       "TPE",
+       "JFK",
+       "CI12"
+      ]
+     ],
+     "dep": "2027-02-20T14:05",
+     "arr": "2027-02-20T19:20",
+     "min": 1095
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N37",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1508,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-09T00:30",
+     "arr": "2027-02-10T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE81"
+      ]
+     ],
+     "dep": "2027-02-21T02:25",
+     "arr": "2027-02-21T10:00",
+     "min": 1235
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N38",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1308,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-11T00:30",
+     "arr": "2027-02-12T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE87"
+      ]
+     ],
+     "dep": "2027-02-21T12:40",
+     "arr": "2027-02-21T21:00",
+     "min": 1280
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N39",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1329,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-11T00:30",
+     "arr": "2027-02-12T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "ICN",
+       "KE2012"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE83"
+      ]
+     ],
+     "dep": "2027-02-20T00:55",
+     "arr": "2027-02-20T09:00",
+     "min": 1265
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N40",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1358,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-11T00:30",
+     "arr": "2027-02-12T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE83"
+      ]
+     ],
+     "dep": "2027-02-20T02:25",
+     "arr": "2027-02-20T09:00",
+     "min": 1175
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N41",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1419,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-11T00:30",
+     "arr": "2027-02-12T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "ATL",
+       "KE33"
+      ],
+      [
+       "ATL",
+       "EWR",
+       "DL2401"
+      ]
+     ],
+     "dep": "2027-02-20T02:25",
+     "arr": "2027-02-20T12:35",
+     "min": 1390
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N42",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1473,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-11T00:30",
+     "arr": "2027-02-12T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "CI910"
+      ],
+      [
+       "TPE",
+       "JFK",
+       "CI12"
+      ]
+     ],
+     "dep": "2027-02-20T14:05",
+     "arr": "2027-02-20T19:20",
+     "min": 1095
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N43",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1473,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-11T00:30",
+     "arr": "2027-02-12T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "CI910"
+      ],
+      [
+       "TPE",
+       "JFK",
+       "CI12"
+      ]
+     ],
+     "dep": "2027-02-21T14:05",
+     "arr": "2027-02-21T19:20",
+     "min": 1095
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N44",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1508,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-11T00:30",
+     "arr": "2027-02-12T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE81"
+      ]
+     ],
+     "dep": "2027-02-21T02:25",
+     "arr": "2027-02-21T10:00",
+     "min": 1235
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N45",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1571,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-11T00:30",
+     "arr": "2027-02-12T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "YVR",
+       "AC8"
+      ],
+      [
+       "YVR",
+       "EWR",
+       "AC548"
+      ]
+     ],
+     "dep": "2027-02-21T10:45",
+     "arr": "2027-02-21T16:49",
+     "min": 1144
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N46",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1308,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-14T00:30",
+     "arr": "2027-02-15T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE87"
+      ]
+     ],
+     "dep": "2027-02-21T12:40",
+     "arr": "2027-02-21T21:00",
+     "min": 1280
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N47",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1308,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-14T00:30",
+     "arr": "2027-02-15T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE83"
+      ]
+     ],
+     "dep": "2027-02-23T02:25",
+     "arr": "2027-02-23T09:00",
+     "min": 1175
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N48",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1308,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-14T00:30",
+     "arr": "2027-02-15T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE85"
+      ]
+     ],
+     "dep": "2027-02-23T12:40",
+     "arr": "2027-02-23T19:40",
+     "min": 1200
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N49",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1508,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-14T00:30",
+     "arr": "2027-02-15T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE81"
+      ]
+     ],
+     "dep": "2027-02-21T02:25",
+     "arr": "2027-02-21T10:00",
+     "min": 1235
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N50",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1158,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:30",
+     "arr": "2027-02-17T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE83"
+      ]
+     ],
+     "dep": "2027-02-26T02:25",
+     "arr": "2027-02-26T09:00",
+     "min": 1175
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N51",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1158,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:30",
+     "arr": "2027-02-17T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE85"
+      ]
+     ],
+     "dep": "2027-02-26T12:40",
+     "arr": "2027-02-26T19:40",
+     "min": 1200
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N52",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1158,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:30",
+     "arr": "2027-02-17T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE83"
+      ]
+     ],
+     "dep": "2027-02-27T02:25",
+     "arr": "2027-02-27T09:00",
+     "min": 1175
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N53",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1158,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:30",
+     "arr": "2027-02-17T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE85"
+      ]
+     ],
+     "dep": "2027-02-27T12:40",
+     "arr": "2027-02-27T19:40",
+     "min": 1200
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N54",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1229,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:30",
+     "arr": "2027-02-17T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "ICN",
+       "KE2004"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE87"
+      ]
+     ],
+     "dep": "2027-02-27T13:45",
+     "arr": "2027-02-27T21:00",
+     "min": 1215
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N55",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1229,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:30",
+     "arr": "2027-02-17T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "ICN",
+       "KE2004"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE85"
+      ]
+     ],
+     "dep": "2027-02-26T13:45",
+     "arr": "2027-02-26T19:40",
+     "min": 1135
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N56",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1229,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:30",
+     "arr": "2027-02-17T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "ICN",
+       "KE2012"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE83"
+      ]
+     ],
+     "dep": "2027-02-26T00:55",
+     "arr": "2027-02-26T09:00",
+     "min": 1265
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N57",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1343,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:30",
+     "arr": "2027-02-17T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "CI910"
+      ],
+      [
+       "TPE",
+       "JFK",
+       "CI12"
+      ]
+     ],
+     "dep": "2027-02-27T14:05",
+     "arr": "2027-02-27T19:20",
+     "min": 1095
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N58",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1158,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:30",
+     "arr": "2027-02-18T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE83"
+      ]
+     ],
+     "dep": "2027-02-26T02:25",
+     "arr": "2027-02-26T09:00",
+     "min": 1175
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N59",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1158,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:30",
+     "arr": "2027-02-18T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE85"
+      ]
+     ],
+     "dep": "2027-02-26T12:40",
+     "arr": "2027-02-26T19:40",
+     "min": 1200
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N60",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1158,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:30",
+     "arr": "2027-02-18T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE83"
+      ]
+     ],
+     "dep": "2027-02-27T02:25",
+     "arr": "2027-02-27T09:00",
+     "min": 1175
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N61",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1158,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:30",
+     "arr": "2027-02-18T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE85"
+      ]
+     ],
+     "dep": "2027-02-27T12:40",
+     "arr": "2027-02-27T19:40",
+     "min": 1200
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N62",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1229,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:30",
+     "arr": "2027-02-18T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "ICN",
+       "KE2004"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE85"
+      ]
+     ],
+     "dep": "2027-02-26T13:45",
+     "arr": "2027-02-26T19:40",
+     "min": 1135
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N63",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1229,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:30",
+     "arr": "2027-02-18T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "ICN",
+       "KE2012"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE83"
+      ]
+     ],
+     "dep": "2027-02-26T00:55",
+     "arr": "2027-02-26T09:00",
+     "min": 1265
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N64",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1229,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:30",
+     "arr": "2027-02-18T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "ICN",
+       "KE2004"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE87"
+      ]
+     ],
+     "dep": "2027-02-27T13:45",
+     "arr": "2027-02-27T21:00",
+     "min": 1215
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "N65",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1343,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE88"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:30",
+     "arr": "2027-02-18T13:35",
+     "min": 1445
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "CI910"
+      ],
+      [
+       "TPE",
+       "JFK",
+       "CI12"
+      ]
+     ],
+     "dep": "2027-02-27T14:05",
+     "arr": "2027-02-27T19:20",
+     "min": 1095
+    }
+   ],
+   "quoted": "2026-12-26"
   },
   {
    "id": "S1",
@@ -3668,69 +3243,6 @@
    "id": "S7",
    "who": "SEA",
    "pax": 1,
-   "price": 1165,
-   "enter": "HRB",
-   "stop": "ICN",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SEA",
-       "HKG",
-       "CX833"
-      ],
-      [
-       "HKG",
-       "ICN",
-       "CX426"
-      ]
-     ],
-     "dep": "2027-01-13T10:25",
-     "arr": "2027-01-15T00:40",
-     "min": 1275
-    },
-    {
-     "segs": [
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-16T12:20",
-     "arr": "2027-01-16T13:35",
-     "min": 135
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "PEK",
-       "CA1308"
-      ],
-      [
-       "PEK",
-       "YVR",
-       "AC30"
-      ],
-      [
-       "YVR",
-       "SEA",
-       "AC8810"
-      ]
-     ],
-     "dep": "2027-01-24T10:30",
-     "arr": "2027-01-24T21:57",
-     "min": 1647
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "S8",
-   "who": "SEA",
-   "pax": 1,
    "price": 1189,
    "enter": "HRB",
    "stop": "ICN",
@@ -3786,65 +3298,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S9",
-   "who": "SEA",
-   "pax": 1,
-   "price": 1189,
-   "enter": "HRB",
-   "stop": "ICN",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SEA",
-       "HKG",
-       "CX833"
-      ],
-      [
-       "HKG",
-       "ICN",
-       "CX426"
-      ]
-     ],
-     "dep": "2027-01-13T10:25",
-     "arr": "2027-01-15T00:40",
-     "min": 1275
-    },
-    {
-     "segs": [
-      [
-       "ICN",
-       "HRB",
-       "KE197"
-      ]
-     ],
-     "dep": "2027-01-16T12:20",
-     "arr": "2027-01-16T13:35",
-     "min": 135
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "JX236"
-      ],
-      [
-       "TPE",
-       "SEA",
-       "JX32"
-      ]
-     ],
-     "dep": "2027-01-24T19:45",
-     "arr": "2027-01-25T15:05",
-     "min": 2120
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "S10",
+   "id": "S8",
    "who": "SEA",
    "pax": 1,
    "price": 808,
@@ -3884,7 +3338,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S11",
+   "id": "S9",
    "who": "SEA",
    "pax": 1,
    "price": 819,
@@ -3924,7 +3378,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S12",
+   "id": "S10",
    "who": "SEA",
    "pax": 1,
    "price": 869,
@@ -3964,7 +3418,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S13",
+   "id": "S11",
    "who": "SEA",
    "pax": 1,
    "price": 877,
@@ -4009,7 +3463,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S14",
+   "id": "S12",
    "who": "SEA",
    "pax": 1,
    "price": 877,
@@ -4054,7 +3508,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S15",
+   "id": "S13",
    "who": "SEA",
    "pax": 1,
    "price": 901,
@@ -4094,162 +3548,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S16",
-   "who": "SEA",
-   "pax": 1,
-   "price": 981,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SEA",
-       "CKG",
-       "HU446"
-      ],
-      [
-       "CKG",
-       "HAK",
-       "HU446"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-14T10:05",
-     "arr": "2027-01-16T11:55",
-     "min": 2030
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "JX234"
-      ],
-      [
-       "TPE",
-       "SEA",
-       "JX32"
-      ]
-     ],
-     "dep": "2027-01-24T11:55",
-     "arr": "2027-01-24T15:05",
-     "min": 1150
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "S17",
-   "who": "SEA",
-   "pax": 1,
-   "price": 981,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SEA",
-       "CKG",
-       "HU446"
-      ],
-      [
-       "CKG",
-       "HAK",
-       "HU446"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-14T10:05",
-     "arr": "2027-01-16T11:55",
-     "min": 2030
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "JX236"
-      ],
-      [
-       "TPE",
-       "SEA",
-       "JX32"
-      ]
-     ],
-     "dep": "2027-01-24T19:45",
-     "arr": "2027-01-25T15:05",
-     "min": 2120
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "S18",
-   "who": "SEA",
-   "pax": 1,
-   "price": 1025,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SEA",
-       "YVR",
-       "AC8803"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-14T10:10",
-     "arr": "2027-01-15T22:25",
-     "min": 1215
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "PEK",
-       "CA1308"
-      ],
-      [
-       "PEK",
-       "YVR",
-       "AC30"
-      ],
-      [
-       "YVR",
-       "SEA",
-       "AC8810"
-      ]
-     ],
-     "dep": "2027-01-24T10:30",
-     "arr": "2027-01-24T21:57",
-     "min": 1647
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "S19",
+   "id": "S14",
    "who": "SEA",
    "pax": 1,
    "price": 1025,
@@ -4304,62 +3603,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S20",
-   "who": "SEA",
-   "pax": 1,
-   "price": 1025,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SEA",
-       "YVR",
-       "AC8803"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-14T10:10",
-     "arr": "2027-01-15T22:25",
-     "min": 1215
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "PEK",
-       "CA1308"
-      ],
-      [
-       "PEK",
-       "YVR",
-       "AC30"
-      ],
-      [
-       "YVR",
-       "SEA",
-       "AC8810"
-      ]
-     ],
-     "dep": "2027-01-26T10:30",
-     "arr": "2027-01-26T21:57",
-     "min": 1647
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "S21",
+   "id": "S15",
    "who": "SEA",
    "pax": 1,
    "price": 1025,
@@ -4414,7 +3658,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S22",
+   "id": "S16",
    "who": "SEA",
    "pax": 1,
    "price": 1055,
@@ -4464,7 +3708,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S23",
+   "id": "S17",
    "who": "SEA",
    "pax": 1,
    "price": 1165,
@@ -4509,7 +3753,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S24",
+   "id": "S18",
    "who": "SEA",
    "pax": 1,
    "price": 1258,
@@ -4554,7 +3798,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S25",
+   "id": "S19",
    "who": "SEA",
    "pax": 1,
    "price": 1285,
@@ -4599,7 +3843,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S26",
+   "id": "S20",
    "who": "SEA",
    "pax": 1,
    "price": 1291,
@@ -4644,7 +3888,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S27",
+   "id": "S21",
    "who": "SEA",
    "pax": 1,
    "price": 1308,
@@ -4689,62 +3933,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S28",
-   "who": "SEA",
-   "pax": 1,
-   "price": 1025,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SEA",
-       "YVR",
-       "AC8803"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-16T10:10",
-     "arr": "2027-01-17T22:25",
-     "min": 1215
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "PEK",
-       "CA1308"
-      ],
-      [
-       "PEK",
-       "YVR",
-       "AC30"
-      ],
-      [
-       "YVR",
-       "SEA",
-       "AC8810"
-      ]
-     ],
-     "dep": "2027-01-24T10:30",
-     "arr": "2027-01-24T21:57",
-     "min": 1647
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "S29",
+   "id": "S22",
    "who": "SEA",
    "pax": 1,
    "price": 1025,
@@ -4799,7 +3988,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S30",
+   "id": "S23",
    "who": "SEA",
    "pax": 1,
    "price": 910,
@@ -4844,7 +4033,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S31",
+   "id": "S24",
    "who": "SEA",
    "pax": 1,
    "price": 1012,
@@ -4889,57 +4078,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S32",
-   "who": "SEA",
-   "pax": 1,
-   "price": 1031,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SEA",
-       "PEK",
-       "HU496"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "HU7129"
-      ]
-     ],
-     "dep": "2027-01-16T10:20",
-     "arr": "2027-01-18T00:30",
-     "min": 1330
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "PEK",
-       "CA1308"
-      ],
-      [
-       "PEK",
-       "YVR",
-       "AC30"
-      ],
-      [
-       "YVR",
-       "SEA",
-       "AC8810"
-      ]
-     ],
-     "dep": "2027-01-26T10:30",
-     "arr": "2027-01-26T21:57",
-     "min": 1647
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "S33",
+   "id": "S25",
    "who": "SEA",
    "pax": 1,
    "price": 1031,
@@ -4989,7 +4128,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S34",
+   "id": "S26",
    "who": "SEA",
    "pax": 1,
    "price": 857,
@@ -5034,7 +4173,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S35",
+   "id": "S27",
    "who": "SEA",
    "pax": 1,
    "price": 863,
@@ -5079,7 +4218,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S36",
+   "id": "S28",
    "who": "SEA",
    "pax": 1,
    "price": 892,
@@ -5129,7 +4268,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S37",
+   "id": "S29",
    "who": "SEA",
    "pax": 1,
    "price": 973,
@@ -5169,7 +4308,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S38",
+   "id": "S30",
    "who": "SEA",
    "pax": 1,
    "price": 976,
@@ -5214,7 +4353,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S39",
+   "id": "S31",
    "who": "SEA",
    "pax": 1,
    "price": 1188,
@@ -5264,7 +4403,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S40",
+   "id": "S32",
    "who": "SEA",
    "pax": 1,
    "price": 893,
@@ -5304,7 +4443,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S41",
+   "id": "S33",
    "who": "SEA",
    "pax": 1,
    "price": 1085,
@@ -5349,7 +4488,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S42",
+   "id": "S34",
    "who": "SEA",
    "pax": 1,
    "price": 834,
@@ -5394,7 +4533,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S43",
+   "id": "S35",
    "who": "SEA",
    "pax": 1,
    "price": 834,
@@ -5439,7 +4578,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S44",
+   "id": "S36",
    "who": "SEA",
    "pax": 1,
    "price": 908,
@@ -5484,7 +4623,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S45",
+   "id": "S37",
    "who": "SEA",
    "pax": 1,
    "price": 908,
@@ -5529,7 +4668,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S46",
+   "id": "S38",
    "who": "SEA",
    "pax": 1,
    "price": 908,
@@ -5574,7 +4713,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S47",
+   "id": "S39",
    "who": "SEA",
    "pax": 1,
    "price": 1008,
@@ -5619,7 +4758,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S48",
+   "id": "S40",
    "who": "SEA",
    "pax": 1,
    "price": 1025,
@@ -5664,7 +4803,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S49",
+   "id": "S41",
    "who": "SEA",
    "pax": 1,
    "price": 1031,
@@ -5709,7 +4848,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S50",
+   "id": "S42",
    "who": "SEA",
    "pax": 1,
    "price": 1058,
@@ -5754,7 +4893,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S51",
+   "id": "S43",
    "who": "SEA",
    "pax": 1,
    "price": 1060,
@@ -5804,7 +4943,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S52",
+   "id": "S44",
    "who": "SEA",
    "pax": 1,
    "price": 1108,
@@ -5849,7 +4988,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S53",
+   "id": "S45",
    "who": "SEA",
    "pax": 1,
    "price": 1108,
@@ -5894,7 +5033,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S54",
+   "id": "S46",
    "who": "SEA",
    "pax": 1,
    "price": 1059,
@@ -5957,70 +5096,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S55",
-   "who": "SEA",
-   "pax": 1,
-   "price": 1059,
-   "enter": "HRB",
-   "stop": "ICN",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SEA",
-       "HKG",
-       "CX833"
-      ],
-      [
-       "HKG",
-       "ICN",
-       "CX426"
-      ]
-     ],
-     "dep": "2027-01-20T10:25",
-     "arr": "2027-01-22T00:40",
-     "min": 1275
-    },
-    {
-     "segs": [
-      [
-       "ICN",
-       "TNA",
-       "SC8002"
-      ],
-      [
-       "TNA",
-       "HRB",
-       "SC8439"
-      ]
-     ],
-     "dep": "2027-01-23T11:45",
-     "arr": "2027-01-23T20:00",
-     "min": 555
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "JX236"
-      ],
-      [
-       "TPE",
-       "SEA",
-       "JX32"
-      ]
-     ],
-     "dep": "2027-01-31T19:45",
-     "arr": "2027-02-01T15:05",
-     "min": 2120
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "S56",
+   "id": "S47",
    "who": "SEA",
    "pax": 1,
    "price": 1065,
@@ -6083,75 +5159,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S57",
-   "who": "SEA",
-   "pax": 1,
-   "price": 1094,
-   "enter": "HRB",
-   "stop": "ICN",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SEA",
-       "HKG",
-       "CX833"
-      ],
-      [
-       "HKG",
-       "ICN",
-       "CX426"
-      ]
-     ],
-     "dep": "2027-01-20T10:25",
-     "arr": "2027-01-22T00:40",
-     "min": 1275
-    },
-    {
-     "segs": [
-      [
-       "ICN",
-       "TNA",
-       "SC8002"
-      ],
-      [
-       "TNA",
-       "HRB",
-       "SC8439"
-      ]
-     ],
-     "dep": "2027-01-23T11:45",
-     "arr": "2027-01-23T20:00",
-     "min": 555
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "PEK",
-       "CA1308"
-      ],
-      [
-       "PEK",
-       "YVR",
-       "AC30"
-      ],
-      [
-       "YVR",
-       "SEA",
-       "AC8810"
-      ]
-     ],
-     "dep": "2027-01-31T10:30",
-     "arr": "2027-01-31T21:57",
-     "min": 1647
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "S58",
+   "id": "S48",
    "who": "SEA",
    "pax": 1,
    "price": 1175,
@@ -6209,7 +5217,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S59",
+   "id": "S49",
    "who": "SEA",
    "pax": 1,
    "price": 1228,
@@ -6272,7 +5280,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S60",
+   "id": "S50",
    "who": "SEA",
    "pax": 1,
    "price": 834,
@@ -6317,7 +5325,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S61",
+   "id": "S51",
    "who": "SEA",
    "pax": 1,
    "price": 834,
@@ -6362,7 +5370,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S62",
+   "id": "S52",
    "who": "SEA",
    "pax": 1,
    "price": 808,
@@ -6402,7 +5410,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S63",
+   "id": "S53",
    "who": "SEA",
    "pax": 1,
    "price": 819,
@@ -6442,7 +5450,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S64",
+   "id": "S54",
    "who": "SEA",
    "pax": 1,
    "price": 869,
@@ -6482,7 +5490,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S65",
+   "id": "S55",
    "who": "SEA",
    "pax": 1,
    "price": 901,
@@ -6522,7 +5530,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S66",
+   "id": "S56",
    "who": "SEA",
    "pax": 1,
    "price": 936,
@@ -6567,7 +5575,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S67",
+   "id": "S57",
    "who": "SEA",
    "pax": 1,
    "price": 824,
@@ -6612,7 +5620,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S68",
+   "id": "S58",
    "who": "SEA",
    "pax": 1,
    "price": 824,
@@ -6657,7 +5665,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S69",
+   "id": "S59",
    "who": "SEA",
    "pax": 1,
    "price": 834,
@@ -6702,7 +5710,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S70",
+   "id": "S60",
    "who": "SEA",
    "pax": 1,
    "price": 834,
@@ -6747,7 +5755,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S71",
+   "id": "S61",
    "who": "SEA",
    "pax": 1,
    "price": 908,
@@ -6789,10 +5797,10 @@
      "min": 1360
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
-   "id": "S72",
+   "id": "S62",
    "who": "SEA",
    "pax": 1,
    "price": 908,
@@ -6837,7 +5845,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S73",
+   "id": "S63",
    "who": "SEA",
    "pax": 1,
    "price": 908,
@@ -6882,7 +5890,52 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S74",
+   "id": "S64",
+   "who": "SEA",
+   "pax": 1,
+   "price": 958,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-01-21T00:10",
+     "arr": "2027-01-22T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-01-30T12:40",
+     "arr": "2027-01-30T14:10",
+     "min": 1050
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S65",
    "who": "SEA",
    "pax": 1,
    "price": 1008,
@@ -6927,7 +5980,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S75",
+   "id": "S66",
    "who": "SEA",
    "pax": 1,
    "price": 1025,
@@ -6969,10 +6022,10 @@
      "min": 1150
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
-   "id": "S76",
+   "id": "S67",
    "who": "SEA",
    "pax": 1,
    "price": 1031,
@@ -7017,7 +6070,52 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S77",
+   "id": "S68",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1031,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-01-21T00:10",
+     "arr": "2027-01-22T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "BR872"
+      ],
+      [
+       "TPE",
+       "SEA",
+       "BR24"
+      ]
+     ],
+     "dep": "2027-01-30T19:40",
+     "arr": "2027-01-30T17:30",
+     "min": 830
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S69",
    "who": "SEA",
    "pax": 1,
    "price": 1058,
@@ -7062,7 +6160,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S78",
+   "id": "S70",
    "who": "SEA",
    "pax": 1,
    "price": 1060,
@@ -7112,7 +6210,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S79",
+   "id": "S71",
    "who": "SEA",
    "pax": 1,
    "price": 1108,
@@ -7154,10 +6252,10 @@
      "min": 1050
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
-   "id": "S80",
+   "id": "S72",
    "who": "SEA",
    "pax": 1,
    "price": 1108,
@@ -7202,7 +6300,137 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S81",
+   "id": "S73",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1141,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-01-21T00:10",
+     "arr": "2027-01-22T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "SEA",
+       "CX852"
+      ]
+     ],
+     "dep": "2027-01-30T13:05",
+     "arr": "2027-01-30T08:45",
+     "min": 700
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S74",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1158,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-01-21T00:10",
+     "arr": "2027-01-22T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE41"
+      ]
+     ],
+     "dep": "2027-01-30T02:25",
+     "arr": "2027-01-30T09:05",
+     "min": 1360
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S75",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1445,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-01-21T00:10",
+     "arr": "2027-01-22T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "ICN",
+       "KE2002"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "DL196"
+      ]
+     ],
+     "dep": "2027-01-31T12:35",
+     "arr": "2027-01-31T11:51",
+     "min": 916
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S76",
    "who": "SEA",
    "pax": 1,
    "price": 857,
@@ -7247,7 +6475,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S82",
+   "id": "S77",
    "who": "SEA",
    "pax": 1,
    "price": 863,
@@ -7292,7 +6520,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S83",
+   "id": "S78",
    "who": "SEA",
    "pax": 1,
    "price": 892,
@@ -7342,7 +6570,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S84",
+   "id": "S79",
    "who": "SEA",
    "pax": 1,
    "price": 973,
@@ -7382,7 +6610,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S85",
+   "id": "S80",
    "who": "SEA",
    "pax": 1,
    "price": 976,
@@ -7427,7 +6655,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S86",
+   "id": "S81",
    "who": "SEA",
    "pax": 1,
    "price": 1188,
@@ -7477,7 +6705,362 @@
    "quoted": "2026-12-25"
   },
   {
+   "id": "S82",
+   "who": "SEA",
+   "pax": 1,
+   "price": 958,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-01-22T00:10",
+     "arr": "2027-01-23T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE41"
+      ]
+     ],
+     "dep": "2027-01-31T02:25",
+     "arr": "2027-01-31T09:05",
+     "min": 1360
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S83",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1008,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-01-22T00:10",
+     "arr": "2027-01-23T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-01-30T12:40",
+     "arr": "2027-01-30T14:10",
+     "min": 1050
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S84",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1090,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-01-22T00:10",
+     "arr": "2027-01-23T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "JX234"
+      ],
+      [
+       "TPE",
+       "SEA",
+       "JX32"
+      ]
+     ],
+     "dep": "2027-01-31T11:55",
+     "arr": "2027-01-31T15:05",
+     "min": 1150
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S85",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1096,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-01-22T00:10",
+     "arr": "2027-01-23T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "BR872"
+      ],
+      [
+       "TPE",
+       "SEA",
+       "BR24"
+      ]
+     ],
+     "dep": "2027-01-30T19:40",
+     "arr": "2027-01-30T17:30",
+     "min": 830
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S86",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1158,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-01-22T00:10",
+     "arr": "2027-01-23T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-01-31T12:40",
+     "arr": "2027-01-31T14:10",
+     "min": 1050
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
    "id": "S87",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1206,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-01-22T00:10",
+     "arr": "2027-01-23T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "SEA",
+       "CX852"
+      ]
+     ],
+     "dep": "2027-01-30T13:05",
+     "arr": "2027-01-30T08:45",
+     "min": 700
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S88",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1208,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-01-22T00:10",
+     "arr": "2027-01-23T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE41"
+      ]
+     ],
+     "dep": "2027-01-30T02:25",
+     "arr": "2027-01-30T09:05",
+     "min": 1360
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S89",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1495,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-01-22T00:10",
+     "arr": "2027-01-23T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "ICN",
+       "KE2002"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "DL196"
+      ]
+     ],
+     "dep": "2027-01-31T12:35",
+     "arr": "2027-01-31T11:51",
+     "min": 916
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S90",
    "who": "SEA",
    "pax": 1,
    "price": 1049,
@@ -7527,7 +7110,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S88",
+   "id": "S91",
    "who": "SEA",
    "pax": 1,
    "price": 1055,
@@ -7577,62 +7160,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S89",
-   "who": "SEA",
-   "pax": 1,
-   "price": 1084,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SEA",
-       "YVR",
-       "AC8803"
-      ],
-      [
-       "YVR",
-       "PEK",
-       "AC29"
-      ],
-      [
-       "PEK",
-       "HRB",
-       "CA1639"
-      ]
-     ],
-     "dep": "2027-01-23T10:10",
-     "arr": "2027-01-24T22:25",
-     "min": 1215
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "PEK",
-       "CA1308"
-      ],
-      [
-       "PEK",
-       "YVR",
-       "AC30"
-      ],
-      [
-       "YVR",
-       "SEA",
-       "AC8810"
-      ]
-     ],
-     "dep": "2027-01-31T10:30",
-     "arr": "2027-01-31T21:57",
-     "min": 1647
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "S90",
+   "id": "S92",
    "who": "SEA",
    "pax": 1,
    "price": 1084,
@@ -7687,7 +7215,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S91",
+   "id": "S93",
    "who": "SEA",
    "pax": 1,
    "price": 1139,
@@ -7742,7 +7270,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S92",
+   "id": "S94",
    "who": "SEA",
    "pax": 1,
    "price": 1165,
@@ -7787,7 +7315,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S93",
+   "id": "S95",
    "who": "SEA",
    "pax": 1,
    "price": 1368,
@@ -7837,10 +7365,63 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "S94",
+   "id": "S96",
    "who": "SEA",
    "pax": 1,
-   "price": 958,
+   "price": 1626,
+   "enter": "HRB",
+   "stop": "ICN",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "DL197"
+      ]
+     ],
+     "dep": "2027-02-08T12:50",
+     "arr": "2027-02-09T17:45",
+     "min": 715
+    },
+    {
+     "segs": [
+      [
+       "ICN",
+       "HRB",
+       "CZ692"
+      ]
+     ],
+     "dep": "2027-02-11T20:45",
+     "arr": "2027-02-11T22:10",
+     "min": 145
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "PEK",
+       "HU7702"
+      ],
+      [
+       "PEK",
+       "SEA",
+       "HU495"
+      ]
+     ],
+     "dep": "2027-02-20T07:30",
+     "arr": "2027-02-20T08:20",
+     "min": 1010
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S97",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1008,
    "enter": "HRB",
    "exit": "SZX",
    "legs": [
@@ -7849,7 +7430,7 @@
       [
        "SEA",
        "ICN",
-       "KE42"
+       "KE48"
       ],
       [
        "ICN",
@@ -7857,9 +7438,9 @@
        "KE197"
       ]
      ],
-     "dep": "2027-01-23T11:00",
-     "arr": "2027-01-25T13:35",
-     "min": 2075
+     "dep": "2027-02-09T00:10",
+     "arr": "2027-02-10T13:35",
+     "min": 1285
     },
     {
      "segs": [
@@ -7874,18 +7455,18 @@
        "KE47"
       ]
      ],
-     "dep": "2027-02-02T12:40",
-     "arr": "2027-02-02T14:10",
+     "dep": "2027-02-23T12:40",
+     "arr": "2027-02-23T14:10",
      "min": 1050
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
-   "id": "S95",
+   "id": "S98",
    "who": "SEA",
    "pax": 1,
-   "price": 958,
+   "price": 1008,
    "enter": "HRB",
    "exit": "SZX",
    "legs": [
@@ -7894,7 +7475,7 @@
       [
        "SEA",
        "ICN",
-       "KE42"
+       "KE48"
       ],
       [
        "ICN",
@@ -7902,9 +7483,9 @@
        "KE197"
       ]
      ],
-     "dep": "2027-01-23T11:00",
-     "arr": "2027-01-25T13:35",
-     "min": 2075
+     "dep": "2027-02-09T00:10",
+     "arr": "2027-02-10T13:35",
+     "min": 1285
     },
     {
      "segs": [
@@ -7919,60 +7500,2158 @@
        "KE41"
       ]
      ],
-     "dep": "2027-02-02T02:25",
-     "arr": "2027-02-02T09:05",
+     "dep": "2027-02-21T02:25",
+     "arr": "2027-02-21T09:05",
      "min": 1360
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
-   "id": "Y1",
-   "who": "SYD",
-   "pax": 2,
-   "price": 2100,
-   "enter": "PVG",
+   "id": "S99",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1058,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-09T00:10",
+     "arr": "2027-02-10T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE41"
+      ]
+     ],
+     "dep": "2027-02-20T02:25",
+     "arr": "2027-02-20T09:05",
+     "min": 1360
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S100",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1234,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-09T00:10",
+     "arr": "2027-02-10T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "PEK",
+       "HU7702"
+      ],
+      [
+       "PEK",
+       "SEA",
+       "HU495"
+      ]
+     ],
+     "dep": "2027-02-23T07:30",
+     "arr": "2027-02-23T08:20",
+     "min": 1010
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S101",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1258,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-09T00:10",
+     "arr": "2027-02-10T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-02-21T12:40",
+     "arr": "2027-02-21T14:10",
+     "min": 1050
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S102",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1264,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-09T00:10",
+     "arr": "2027-02-10T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "PEK",
+       "HU7702"
+      ],
+      [
+       "PEK",
+       "SEA",
+       "HU495"
+      ]
+     ],
+     "dep": "2027-02-20T07:30",
+     "arr": "2027-02-20T08:20",
+     "min": 1010
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S103",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1103,
+   "enter": "HRB",
    "exit": "HKG",
    "legs": [
     {
      "segs": [
       [
-       "SYD",
-       "CAN",
-       "CZ602"
+       "SEA",
+       "YVR",
+       "AC8803"
       ],
       [
-       "CAN",
-       "PVG",
-       "CZ3586"
+       "YVR",
+       "PEK",
+       "AC29"
+      ],
+      [
+       "PEK",
+       "HRB",
+       "CA1639"
       ]
      ],
-     "dep": "2027-01-13T08:10",
-     "arr": "2027-01-14T00:25",
-     "min": 1155
+     "dep": "2027-02-09T10:10",
+     "arr": "2027-02-10T22:25",
+     "min": 1215
     },
     {
      "segs": [
       [
        "HKG",
-       "MNL",
-       "5J119"
+       "TPE",
+       "BR872"
       ],
       [
-       "MNL",
-       "SYD",
-       "5J39"
+       "TPE",
+       "SEA",
+       "BR24"
       ]
      ],
-     "dep": "2027-01-24T02:40",
-     "arr": "2027-01-25T10:45",
-     "min": 1745
+     "dep": "2027-02-20T19:40",
+     "arr": "2027-02-20T17:30",
+     "min": 830
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
-   "id": "Y2",
+   "id": "S104",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1325,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "YVR",
+       "AC8803"
+      ],
+      [
+       "YVR",
+       "PEK",
+       "AC29"
+      ],
+      [
+       "PEK",
+       "HRB",
+       "CA1639"
+      ]
+     ],
+     "dep": "2027-02-09T10:10",
+     "arr": "2027-02-10T22:25",
+     "min": 1215
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "SEA",
+       "CX852"
+      ]
+     ],
+     "dep": "2027-02-20T13:05",
+     "arr": "2027-02-20T08:45",
+     "min": 700
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S105",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1406,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "YVR",
+       "AC8803"
+      ],
+      [
+       "YVR",
+       "PEK",
+       "AC29"
+      ],
+      [
+       "PEK",
+       "HRB",
+       "CA1639"
+      ]
+     ],
+     "dep": "2027-02-09T10:10",
+     "arr": "2027-02-10T22:25",
+     "min": 1215
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "YVR",
+       "AC8"
+      ],
+      [
+       "YVR",
+       "SEA",
+       "AC8798"
+      ]
+     ],
+     "dep": "2027-02-21T10:45",
+     "arr": "2027-02-21T09:32",
+     "min": 887
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S106",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1568,
+   "enter": "HRB",
+   "stop": "ICN",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE42"
+      ]
+     ],
+     "dep": "2027-02-09T11:00",
+     "arr": "2027-02-10T15:55",
+     "min": 715
+    },
+    {
+     "segs": [
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-12T12:20",
+     "arr": "2027-02-12T13:35",
+     "min": 135
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE41"
+      ]
+     ],
+     "dep": "2027-02-21T02:25",
+     "arr": "2027-02-21T09:05",
+     "min": 1360
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S107",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1008,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-11T00:10",
+     "arr": "2027-02-12T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE41"
+      ]
+     ],
+     "dep": "2027-02-21T02:25",
+     "arr": "2027-02-21T09:05",
+     "min": 1360
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S108",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1058,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-11T00:10",
+     "arr": "2027-02-12T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE41"
+      ]
+     ],
+     "dep": "2027-02-20T02:25",
+     "arr": "2027-02-20T09:05",
+     "min": 1360
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S109",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1161,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-11T00:10",
+     "arr": "2027-02-12T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "BR872"
+      ],
+      [
+       "TPE",
+       "SEA",
+       "BR24"
+      ]
+     ],
+     "dep": "2027-02-20T19:40",
+     "arr": "2027-02-20T17:30",
+     "min": 830
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S110",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1258,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-11T00:10",
+     "arr": "2027-02-12T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-02-21T12:40",
+     "arr": "2027-02-21T14:10",
+     "min": 1050
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S111",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1264,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-11T00:10",
+     "arr": "2027-02-12T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "PEK",
+       "HU7702"
+      ],
+      [
+       "PEK",
+       "SEA",
+       "HU495"
+      ]
+     ],
+     "dep": "2027-02-20T07:30",
+     "arr": "2027-02-20T08:20",
+     "min": 1010
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S112",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1383,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-11T00:10",
+     "arr": "2027-02-12T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "SEA",
+       "CX852"
+      ]
+     ],
+     "dep": "2027-02-20T13:05",
+     "arr": "2027-02-20T08:45",
+     "min": 700
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S113",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1406,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "YVR",
+       "AC8803"
+      ],
+      [
+       "YVR",
+       "PEK",
+       "AC29"
+      ],
+      [
+       "PEK",
+       "HRB",
+       "CA1639"
+      ]
+     ],
+     "dep": "2027-02-11T10:10",
+     "arr": "2027-02-12T22:25",
+     "min": 1215
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "YVR",
+       "AC8"
+      ],
+      [
+       "YVR",
+       "SEA",
+       "AC8798"
+      ]
+     ],
+     "dep": "2027-02-21T10:45",
+     "arr": "2027-02-21T09:32",
+     "min": 887
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S114",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1058,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-12T00:10",
+     "arr": "2027-02-13T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE41"
+      ]
+     ],
+     "dep": "2027-02-21T02:25",
+     "arr": "2027-02-21T09:05",
+     "min": 1360
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S115",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1058,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-12T00:10",
+     "arr": "2027-02-13T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-02-23T12:40",
+     "arr": "2027-02-23T14:10",
+     "min": 1050
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S116",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1108,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-12T00:10",
+     "arr": "2027-02-13T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE41"
+      ]
+     ],
+     "dep": "2027-02-20T02:25",
+     "arr": "2027-02-20T09:05",
+     "min": 1360
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S117",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1299,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-12T00:10",
+     "arr": "2027-02-13T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "PEK",
+       "HU7702"
+      ],
+      [
+       "PEK",
+       "SEA",
+       "HU495"
+      ]
+     ],
+     "dep": "2027-02-23T07:30",
+     "arr": "2027-02-23T08:20",
+     "min": 1010
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S118",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1308,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-12T00:10",
+     "arr": "2027-02-13T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-02-21T12:40",
+     "arr": "2027-02-21T14:10",
+     "min": 1050
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S119",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1329,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-12T00:10",
+     "arr": "2027-02-13T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "PEK",
+       "HU7702"
+      ],
+      [
+       "PEK",
+       "SEA",
+       "HU495"
+      ]
+     ],
+     "dep": "2027-02-20T07:30",
+     "arr": "2027-02-20T08:20",
+     "min": 1010
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S120",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1193,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "YVR",
+       "AS2262"
+      ],
+      [
+       "YVR",
+       "PEK",
+       "AC29"
+      ],
+      [
+       "PEK",
+       "HRB",
+       "CA1639"
+      ]
+     ],
+     "dep": "2027-02-12T10:04",
+     "arr": "2027-02-13T22:25",
+     "min": 1221
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "BR872"
+      ],
+      [
+       "TPE",
+       "SEA",
+       "BR24"
+      ]
+     ],
+     "dep": "2027-02-20T19:40",
+     "arr": "2027-02-20T17:30",
+     "min": 830
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S121",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1415,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "YVR",
+       "AS2262"
+      ],
+      [
+       "YVR",
+       "PEK",
+       "AC29"
+      ],
+      [
+       "PEK",
+       "HRB",
+       "CA1639"
+      ]
+     ],
+     "dep": "2027-02-12T10:04",
+     "arr": "2027-02-13T22:25",
+     "min": 1221
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "SEA",
+       "CX852"
+      ]
+     ],
+     "dep": "2027-02-20T13:05",
+     "arr": "2027-02-20T08:45",
+     "min": 700
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S122",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1358,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-13T00:10",
+     "arr": "2027-02-14T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE41"
+      ]
+     ],
+     "dep": "2027-02-21T02:25",
+     "arr": "2027-02-21T09:05",
+     "min": 1360
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S123",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1558,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-13T00:10",
+     "arr": "2027-02-14T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-02-21T12:40",
+     "arr": "2027-02-21T14:10",
+     "min": 1050
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S124",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1291,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "YVR",
+       "AS2262"
+      ],
+      [
+       "YVR",
+       "PEK",
+       "AC29"
+      ],
+      [
+       "PEK",
+       "HRB",
+       "CA1639"
+      ]
+     ],
+     "dep": "2027-02-13T10:04",
+     "arr": "2027-02-14T22:25",
+     "min": 1221
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "PEK",
+       "HU7702"
+      ],
+      [
+       "PEK",
+       "SEA",
+       "HU495"
+      ]
+     ],
+     "dep": "2027-02-23T07:30",
+     "arr": "2027-02-23T08:20",
+     "min": 1010
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S125",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1364,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "YVR",
+       "AS2262"
+      ],
+      [
+       "YVR",
+       "PEK",
+       "AC29"
+      ],
+      [
+       "PEK",
+       "HRB",
+       "CA1639"
+      ]
+     ],
+     "dep": "2027-02-13T10:04",
+     "arr": "2027-02-14T22:25",
+     "min": 1221
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "YVR",
+       "AC64"
+      ],
+      [
+       "YVR",
+       "SEA",
+       "AS1603"
+      ]
+     ],
+     "dep": "2027-02-23T12:40",
+     "arr": "2027-02-23T14:42",
+     "min": 1082
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S126",
+   "who": "SEA",
+   "pax": 1,
+   "price": 908,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-14T00:10",
+     "arr": "2027-02-15T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE838"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE41"
+      ]
+     ],
+     "dep": "2027-02-21T02:25",
+     "arr": "2027-02-21T09:05",
+     "min": 1360
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S127",
+   "who": "SEA",
+   "pax": 1,
+   "price": 908,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-14T00:10",
+     "arr": "2027-02-15T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-02-23T12:40",
+     "arr": "2027-02-23T14:10",
+     "min": 1050
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S128",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1104,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-14T00:10",
+     "arr": "2027-02-15T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "PEK",
+       "HU7702"
+      ],
+      [
+       "PEK",
+       "SEA",
+       "HU495"
+      ]
+     ],
+     "dep": "2027-02-23T07:30",
+     "arr": "2027-02-23T08:20",
+     "min": 1010
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S129",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1108,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-14T00:10",
+     "arr": "2027-02-15T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-02-21T12:40",
+     "arr": "2027-02-21T14:10",
+     "min": 1050
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S130",
+   "who": "SEA",
+   "pax": 1,
+   "price": 958,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:10",
+     "arr": "2027-02-17T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-02-26T12:40",
+     "arr": "2027-02-26T14:10",
+     "min": 1050
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S131",
+   "who": "SEA",
+   "pax": 1,
+   "price": 958,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:10",
+     "arr": "2027-02-17T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-02-27T12:40",
+     "arr": "2027-02-27T14:10",
+     "min": 1050
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S132",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1031,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:10",
+     "arr": "2027-02-17T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "BR872"
+      ],
+      [
+       "TPE",
+       "SEA",
+       "BR26"
+      ]
+     ],
+     "dep": "2027-02-26T19:40",
+     "arr": "2027-02-26T18:10",
+     "min": 870
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S133",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1031,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:10",
+     "arr": "2027-02-17T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "BR872"
+      ],
+      [
+       "TPE",
+       "SEA",
+       "BR24"
+      ]
+     ],
+     "dep": "2027-02-27T19:40",
+     "arr": "2027-02-27T17:30",
+     "min": 830
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S134",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1058,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:10",
+     "arr": "2027-02-17T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "ICN",
+       "KE2004"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-02-26T13:45",
+     "arr": "2027-02-26T14:10",
+     "min": 985
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S135",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1058,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:10",
+     "arr": "2027-02-17T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "DL196"
+      ]
+     ],
+     "dep": "2027-02-26T12:40",
+     "arr": "2027-02-26T11:50",
+     "min": 910
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S136",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1134,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:10",
+     "arr": "2027-02-17T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "PEK",
+       "HU7702"
+      ],
+      [
+       "PEK",
+       "SEA",
+       "HU495"
+      ]
+     ],
+     "dep": "2027-02-27T07:30",
+     "arr": "2027-02-27T08:20",
+     "min": 1010
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S137",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1141,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-16T00:10",
+     "arr": "2027-02-17T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "SEA",
+       "CX852"
+      ]
+     ],
+     "dep": "2027-02-27T13:05",
+     "arr": "2027-02-27T08:45",
+     "min": 700
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S138",
+   "who": "SEA",
+   "pax": 1,
+   "price": 958,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:10",
+     "arr": "2027-02-18T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-02-26T12:40",
+     "arr": "2027-02-26T14:10",
+     "min": 1050
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S139",
+   "who": "SEA",
+   "pax": 1,
+   "price": 958,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:10",
+     "arr": "2027-02-18T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-02-27T12:40",
+     "arr": "2027-02-27T14:10",
+     "min": 1050
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S140",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1031,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:10",
+     "arr": "2027-02-18T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "BR872"
+      ],
+      [
+       "TPE",
+       "SEA",
+       "BR24"
+      ]
+     ],
+     "dep": "2027-02-27T19:40",
+     "arr": "2027-02-27T17:30",
+     "min": 830
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S141",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1031,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:10",
+     "arr": "2027-02-18T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "BR872"
+      ],
+      [
+       "TPE",
+       "SEA",
+       "BR26"
+      ]
+     ],
+     "dep": "2027-02-26T19:40",
+     "arr": "2027-02-26T18:10",
+     "min": 870
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S142",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1058,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:10",
+     "arr": "2027-02-18T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "DL196"
+      ]
+     ],
+     "dep": "2027-02-26T12:40",
+     "arr": "2027-02-26T11:50",
+     "min": 910
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S143",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1058,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:10",
+     "arr": "2027-02-18T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "ICN",
+       "KE2004"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-02-26T13:45",
+     "arr": "2027-02-26T14:10",
+     "min": 985
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S144",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1134,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:10",
+     "arr": "2027-02-18T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "PEK",
+       "HU7702"
+      ],
+      [
+       "PEK",
+       "SEA",
+       "HU495"
+      ]
+     ],
+     "dep": "2027-02-27T07:30",
+     "arr": "2027-02-27T08:20",
+     "min": 1010
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "S145",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1141,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "HRB",
+       "KE197"
+      ]
+     ],
+     "dep": "2027-02-17T00:10",
+     "arr": "2027-02-18T13:35",
+     "min": 1285
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "SEA",
+       "CX852"
+      ]
+     ],
+     "dep": "2027-02-27T13:05",
+     "arr": "2027-02-27T08:45",
+     "min": 700
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y1",
    "who": "SYD",
    "pax": 2,
    "price": 2258,
@@ -8012,7 +9691,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y3",
+   "id": "Y2",
    "who": "SYD",
    "pax": 2,
    "price": 2258,
@@ -8052,7 +9731,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y4",
+   "id": "Y3",
    "who": "SYD",
    "pax": 2,
    "price": 2656,
@@ -8092,7 +9771,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y5",
+   "id": "Y4",
    "who": "SYD",
    "pax": 2,
    "price": 2127,
@@ -8137,7 +9816,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y6",
+   "id": "Y5",
    "who": "SYD",
    "pax": 2,
    "price": 2134,
@@ -8182,227 +9861,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y7",
-   "who": "SYD",
-   "pax": 2,
-   "price": 2474,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "MNL",
-       "PR212"
-      ],
-      [
-       "MNL",
-       "PEK",
-       "PR358"
-      ]
-     ],
-     "dep": "2027-01-13T11:30",
-     "arr": "2027-01-14T11:55",
-     "min": 1645
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "MNL",
-       "PR319"
-      ],
-      [
-       "MNL",
-       "SYD",
-       "PR211"
-      ]
-     ],
-     "dep": "2027-01-24T13:30",
-     "arr": "2027-01-25T09:50",
-     "min": 1040
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y8",
-   "who": "SYD",
-   "pax": 2,
-   "price": 2475,
-   "enter": "PEK",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "MNL",
-       "PR212"
-      ],
-      [
-       "MNL",
-       "PEK",
-       "PR358"
-      ]
-     ],
-     "dep": "2027-01-13T11:30",
-     "arr": "2027-01-14T11:55",
-     "min": 1645
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "SIN",
-       "TR101"
-      ],
-      [
-       "SIN",
-       "SYD",
-       "TR40"
-      ]
-     ],
-     "dep": "2027-01-24T10:45",
-     "arr": "2027-01-25T12:10",
-     "min": 1345
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y9",
-   "who": "SYD",
-   "pax": 2,
-   "price": 2754,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "MNL",
-       "PR212"
-      ],
-      [
-       "MNL",
-       "PEK",
-       "PR358"
-      ]
-     ],
-     "dep": "2027-01-13T11:30",
-     "arr": "2027-01-14T11:55",
-     "min": 1645
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "MNL",
-       "PR307"
-      ],
-      [
-       "MNL",
-       "SYD",
-       "PR211"
-      ]
-     ],
-     "dep": "2027-01-24T19:05",
-     "arr": "2027-01-25T09:50",
-     "min": 705
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y10",
-   "who": "SYD",
-   "pax": 2,
-   "price": 2911,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "CKG",
-       "GS7944"
-      ],
-      [
-       "CKG",
-       "PEK",
-       "HU7268"
-      ]
-     ],
-     "dep": "2027-01-13T18:15",
-     "arr": "2027-01-14T11:20",
-     "min": 1205
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "MNL",
-       "5J273"
-      ],
-      [
-       "MNL",
-       "SYD",
-       "5J39"
-      ]
-     ],
-     "dep": "2027-01-26T09:25",
-     "arr": "2027-01-27T10:45",
-     "min": 1340
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y11",
-   "who": "SYD",
-   "pax": 2,
-   "price": 3690,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "CKG",
-       "GS7944"
-      ],
-      [
-       "CKG",
-       "PEK",
-       "HU7268"
-      ]
-     ],
-     "dep": "2027-01-13T18:15",
-     "arr": "2027-01-14T11:20",
-     "min": 1205
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "SYD",
-       "CX139"
-      ]
-     ],
-     "dep": "2027-01-26T08:45",
-     "arr": "2027-01-26T20:50",
-     "min": 545
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y12",
+   "id": "Y6",
    "who": "SYD",
    "pax": 2,
    "price": 2611,
@@ -8447,7 +9906,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y13",
+   "id": "Y7",
    "who": "SYD",
    "pax": 2,
    "price": 2965,
@@ -8492,277 +9951,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y14",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1641,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-14T21:00",
-     "arr": "2027-01-15T12:00",
-     "min": 1080
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "HAK",
-       "HU7028"
-      ],
-      [
-       "HAK",
-       "SYD",
-       "HU775"
-      ]
-     ],
-     "dep": "2027-01-26T23:30",
-     "arr": "2027-01-28T15:30",
-     "min": 2220
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y15",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1641,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-14T21:00",
-     "arr": "2027-01-15T12:00",
-     "min": 1080
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "HAK",
-       "HU7012"
-      ],
-      [
-       "HAK",
-       "SYD",
-       "HU775"
-      ]
-     ],
-     "dep": "2027-01-26T23:00",
-     "arr": "2027-01-28T15:30",
-     "min": 2250
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y16",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1738,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-14T21:00",
-     "arr": "2027-01-15T12:00",
-     "min": 1080
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "HAK",
-       "HU706"
-      ],
-      [
-       "HAK",
-       "SYD",
-       "HU775"
-      ]
-     ],
-     "dep": "2027-01-26T21:35",
-     "arr": "2027-01-28T15:30",
-     "min": 2335
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y17",
-   "who": "SYD",
-   "pax": 2,
-   "price": 2197,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-14T21:00",
-     "arr": "2027-01-15T12:00",
-     "min": 1080
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "MNL",
-       "5J273"
-      ],
-      [
-       "MNL",
-       "SYD",
-       "5J39"
-      ]
-     ],
-     "dep": "2027-01-26T09:25",
-     "arr": "2027-01-27T10:45",
-     "min": 1340
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y18",
-   "who": "SYD",
-   "pax": 2,
-   "price": 2249,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-14T21:00",
-     "arr": "2027-01-15T12:00",
-     "min": 1080
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "SIN",
-       "TR101"
-      ],
-      [
-       "SIN",
-       "SYD",
-       "TR40"
-      ]
-     ],
-     "dep": "2027-01-24T10:45",
-     "arr": "2027-01-25T12:10",
-     "min": 1345
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y19",
-   "who": "SYD",
-   "pax": 2,
-   "price": 2266,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-14T21:00",
-     "arr": "2027-01-15T12:00",
-     "min": 1080
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "MNL",
-       "5J119"
-      ],
-      [
-       "MNL",
-       "SYD",
-       "5J39"
-      ]
-     ],
-     "dep": "2027-01-24T02:40",
-     "arr": "2027-01-25T10:45",
-     "min": 1745
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y20",
+   "id": "Y8",
    "who": "SYD",
    "pax": 2,
    "price": 2790,
@@ -8802,7 +9991,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y21",
+   "id": "Y9",
    "who": "SYD",
    "pax": 2,
    "price": 2822,
@@ -8842,92 +10031,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y22",
-   "who": "SYD",
-   "pax": 2,
-   "price": 3227,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-14T21:00",
-     "arr": "2027-01-15T12:00",
-     "min": 1080
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "SYD",
-       "CZ3071"
-      ]
-     ],
-     "dep": "2027-01-24T18:55",
-     "arr": "2027-01-25T07:30",
-     "min": 575
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y23",
-   "who": "SYD",
-   "pax": 2,
-   "price": 2100,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "CAN",
-       "CZ326"
-      ],
-      [
-       "CAN",
-       "HRB",
-       "CZ8720"
-      ]
-     ],
-     "dep": "2027-01-16T11:25",
-     "arr": "2027-01-17T00:55",
-     "min": 990
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "MNL",
-       "5J119"
-      ],
-      [
-       "MNL",
-       "SYD",
-       "5J39"
-      ]
-     ],
-     "dep": "2027-01-24T02:40",
-     "arr": "2027-01-25T10:45",
-     "min": 1745
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y24",
+   "id": "Y10",
    "who": "SYD",
    "pax": 2,
    "price": 2258,
@@ -8967,7 +10071,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y25",
+   "id": "Y11",
    "who": "SYD",
    "pax": 2,
    "price": 2258,
@@ -9007,7 +10111,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y26",
+   "id": "Y12",
    "who": "SYD",
    "pax": 2,
    "price": 2656,
@@ -9047,187 +10151,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y27",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1641,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-16T21:00",
-     "arr": "2027-01-17T11:40",
-     "min": 1060
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "HAK",
-       "HU7028"
-      ],
-      [
-       "HAK",
-       "SYD",
-       "HU775"
-      ]
-     ],
-     "dep": "2027-01-26T23:30",
-     "arr": "2027-01-28T15:30",
-     "min": 2220
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y28",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1641,
-   "enter": "HRB",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-16T21:00",
-     "arr": "2027-01-17T11:40",
-     "min": 1060
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "HAK",
-       "HU7012"
-      ],
-      [
-       "HAK",
-       "SYD",
-       "HU775"
-      ]
-     ],
-     "dep": "2027-01-26T23:00",
-     "arr": "2027-01-28T15:30",
-     "min": 2250
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y29",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1738,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-16T21:00",
-     "arr": "2027-01-17T11:40",
-     "min": 1060
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "HAK",
-       "HU706"
-      ],
-      [
-       "HAK",
-       "SYD",
-       "HU775"
-      ]
-     ],
-     "dep": "2027-01-26T21:35",
-     "arr": "2027-01-28T15:30",
-     "min": 2335
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y30",
-   "who": "SYD",
-   "pax": 2,
-   "price": 2197,
-   "enter": "HRB",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-16T21:00",
-     "arr": "2027-01-17T11:40",
-     "min": 1060
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "MNL",
-       "5J273"
-      ],
-      [
-       "MNL",
-       "SYD",
-       "5J39"
-      ]
-     ],
-     "dep": "2027-01-26T09:25",
-     "arr": "2027-01-27T10:45",
-     "min": 1340
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y31",
+   "id": "Y13",
    "who": "SYD",
    "pax": 2,
    "price": 2790,
@@ -9267,227 +10191,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y32",
-   "who": "SYD",
-   "pax": 2,
-   "price": 3227,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-16T21:00",
-     "arr": "2027-01-17T11:40",
-     "min": 1060
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "SYD",
-       "CZ3071"
-      ]
-     ],
-     "dep": "2027-01-24T18:55",
-     "arr": "2027-01-25T07:30",
-     "min": 575
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y33",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1472,
-   "enter": "PEK",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "PEK",
-       "HU7181"
-      ]
-     ],
-     "dep": "2027-01-19T21:00",
-     "arr": "2027-01-20T11:45",
-     "min": 1065
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "HAK",
-       "HU7012"
-      ],
-      [
-       "HAK",
-       "SYD",
-       "HU775"
-      ]
-     ],
-     "dep": "2027-01-31T23:20",
-     "arr": "2027-02-02T15:30",
-     "min": 2230
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y34",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1472,
-   "enter": "PEK",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "PEK",
-       "HU7181"
-      ]
-     ],
-     "dep": "2027-01-19T21:00",
-     "arr": "2027-01-20T11:45",
-     "min": 1065
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "HAK",
-       "HU7012"
-      ],
-      [
-       "HAK",
-       "SYD",
-       "HU775"
-      ]
-     ],
-     "dep": "2027-02-02T23:00",
-     "arr": "2027-02-04T15:30",
-     "min": 2250
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y35",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1719,
-   "enter": "PEK",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "PEK",
-       "HU7181"
-      ]
-     ],
-     "dep": "2027-01-19T21:00",
-     "arr": "2027-01-20T11:45",
-     "min": 1065
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "SIN",
-       "TR101"
-      ],
-      [
-       "SIN",
-       "SYD",
-       "TR42"
-      ]
-     ],
-     "dep": "2027-01-31T10:45",
-     "arr": "2027-02-01T18:50",
-     "min": 1745
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y36",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1719,
-   "enter": "PEK",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "PEK",
-       "HU7181"
-      ]
-     ],
-     "dep": "2027-01-19T21:00",
-     "arr": "2027-01-20T11:45",
-     "min": 1065
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "SIN",
-       "TR101"
-      ],
-      [
-       "SIN",
-       "SYD",
-       "TR40"
-      ]
-     ],
-     "dep": "2027-02-02T10:45",
-     "arr": "2027-02-03T12:10",
-     "min": 1345
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y37",
+   "id": "Y14",
    "who": "SYD",
    "pax": 2,
    "price": 1695,
@@ -9532,7 +10236,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y38",
+   "id": "Y15",
    "who": "SYD",
    "pax": 2,
    "price": 1835,
@@ -9577,7 +10281,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y39",
+   "id": "Y16",
    "who": "SYD",
    "pax": 2,
    "price": 2471,
@@ -9617,97 +10321,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y40",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1689,
-   "enter": "PVG",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "SZX",
-       "ZH816"
-      ],
-      [
-       "SZX",
-       "PVG",
-       "ZH9511"
-      ]
-     ],
-     "dep": "2027-01-20T22:10",
-     "arr": "2027-01-21T11:00",
-     "min": 950
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "SIN",
-       "TR101"
-      ],
-      [
-       "SIN",
-       "SYD",
-       "TR42"
-      ]
-     ],
-     "dep": "2027-01-31T10:45",
-     "arr": "2027-02-01T18:50",
-     "min": 1745
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y41",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1689,
-   "enter": "PVG",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "SZX",
-       "ZH816"
-      ],
-      [
-       "SZX",
-       "PVG",
-       "ZH9511"
-      ]
-     ],
-     "dep": "2027-01-20T22:10",
-     "arr": "2027-01-21T11:00",
-     "min": 950
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "SIN",
-       "TR101"
-      ],
-      [
-       "SIN",
-       "SYD",
-       "TR40"
-      ]
-     ],
-     "dep": "2027-02-02T10:45",
-     "arr": "2027-02-03T12:10",
-     "min": 1345
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y42",
+   "id": "Y17",
    "who": "SYD",
    "pax": 2,
    "price": 1695,
@@ -9752,7 +10366,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y43",
+   "id": "Y18",
    "who": "SYD",
    "pax": 2,
    "price": 1835,
@@ -9797,7 +10411,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y44",
+   "id": "Y19",
    "who": "SYD",
    "pax": 2,
    "price": 2471,
@@ -9837,7 +10451,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y45",
+   "id": "Y20",
    "who": "SYD",
    "pax": 2,
    "price": 1784,
@@ -9882,7 +10496,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y46",
+   "id": "Y21",
    "who": "SYD",
    "pax": 2,
    "price": 1913,
@@ -9922,7 +10536,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y47",
+   "id": "Y22",
    "who": "SYD",
    "pax": 2,
    "price": 1913,
@@ -9962,7 +10576,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y48",
+   "id": "Y23",
    "who": "SYD",
    "pax": 2,
    "price": 1924,
@@ -10007,7 +10621,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y49",
+   "id": "Y24",
    "who": "SYD",
    "pax": 2,
    "price": 1965,
@@ -10052,7 +10666,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y50",
+   "id": "Y25",
    "who": "SYD",
    "pax": 2,
    "price": 2258,
@@ -10092,7 +10706,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y51",
+   "id": "Y26",
    "who": "SYD",
    "pax": 2,
    "price": 2560,
@@ -10132,277 +10746,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y52",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1472,
-   "enter": "PEK",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "PEK",
-       "HU7181"
-      ]
-     ],
-     "dep": "2027-01-21T21:00",
-     "arr": "2027-01-22T11:25",
-     "min": 1045
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "HAK",
-       "HU7012"
-      ],
-      [
-       "HAK",
-       "SYD",
-       "HU775"
-      ]
-     ],
-     "dep": "2027-02-02T23:00",
-     "arr": "2027-02-04T15:30",
-     "min": 2250
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y53",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1472,
-   "enter": "PEK",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "PEK",
-       "HU7181"
-      ]
-     ],
-     "dep": "2027-01-21T21:00",
-     "arr": "2027-01-22T11:25",
-     "min": 1045
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "HAK",
-       "HU7012"
-      ],
-      [
-       "HAK",
-       "SYD",
-       "HU775"
-      ]
-     ],
-     "dep": "2027-01-31T23:20",
-     "arr": "2027-02-02T15:30",
-     "min": 2230
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y54",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1696,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-21T21:00",
-     "arr": "2027-01-22T12:00",
-     "min": 1080
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "HAK",
-       "HU7028"
-      ],
-      [
-       "HAK",
-       "SYD",
-       "HU775"
-      ]
-     ],
-     "dep": "2027-02-02T23:30",
-     "arr": "2027-02-04T15:30",
-     "min": 2220
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y55",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1696,
-   "enter": "HRB",
-   "exit": "SZX",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "HRB",
-       "HU7073"
-      ]
-     ],
-     "dep": "2027-01-21T21:00",
-     "arr": "2027-01-22T12:00",
-     "min": 1080
-    },
-    {
-     "segs": [
-      [
-       "SZX",
-       "HAK",
-       "HU7028"
-      ],
-      [
-       "HAK",
-       "SYD",
-       "HU775"
-      ]
-     ],
-     "dep": "2027-01-31T23:30",
-     "arr": "2027-02-02T15:30",
-     "min": 2220
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y56",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1719,
-   "enter": "PEK",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "PEK",
-       "HU7181"
-      ]
-     ],
-     "dep": "2027-01-21T21:00",
-     "arr": "2027-01-22T11:25",
-     "min": 1045
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "SIN",
-       "TR101"
-      ],
-      [
-       "SIN",
-       "SYD",
-       "TR40"
-      ]
-     ],
-     "dep": "2027-02-02T10:45",
-     "arr": "2027-02-03T12:10",
-     "min": 1345
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y57",
-   "who": "SYD",
-   "pax": 2,
-   "price": 1719,
-   "enter": "PEK",
-   "exit": "CAN",
-   "legs": [
-    {
-     "segs": [
-      [
-       "SYD",
-       "HAK",
-       "HU776"
-      ],
-      [
-       "HAK",
-       "PEK",
-       "HU7181"
-      ]
-     ],
-     "dep": "2027-01-21T21:00",
-     "arr": "2027-01-22T11:25",
-     "min": 1045
-    },
-    {
-     "segs": [
-      [
-       "CAN",
-       "SIN",
-       "TR101"
-      ],
-      [
-       "SIN",
-       "SYD",
-       "TR42"
-      ]
-     ],
-     "dep": "2027-01-31T10:45",
-     "arr": "2027-02-01T18:50",
-     "min": 1745
-    }
-   ],
-   "quoted": "2026-12-25"
-  },
-  {
-   "id": "Y58",
+   "id": "Y27",
    "who": "SYD",
    "pax": 2,
    "price": 1725,
@@ -10447,7 +10791,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y59",
+   "id": "Y28",
    "who": "SYD",
    "pax": 2,
    "price": 1865,
@@ -10492,7 +10836,57 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y60",
+   "id": "Y29",
+   "who": "SYD",
+   "pax": 2,
+   "price": 2446,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "HAK",
+       "HU776"
+      ],
+      [
+       "HAK",
+       "HRB",
+       "HU7073"
+      ]
+     ],
+     "dep": "2027-01-21T21:00",
+     "arr": "2027-01-22T12:00",
+     "min": 1080
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "HU7028"
+      ],
+      [
+       "HAK",
+       "MEL",
+       "HU483"
+      ],
+      [
+       "MEL",
+       "SYD",
+       "VA871"
+      ]
+     ],
+     "dep": "2027-01-30T23:30",
+     "arr": "2027-01-31T18:55",
+     "min": 985
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y30",
    "who": "SYD",
    "pax": 2,
    "price": 2501,
@@ -10532,7 +10926,172 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y61",
+   "id": "Y31",
+   "who": "SYD",
+   "pax": 2,
+   "price": 2712,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "HAK",
+       "HU776"
+      ],
+      [
+       "HAK",
+       "HRB",
+       "HU7073"
+      ]
+     ],
+     "dep": "2027-01-21T21:00",
+     "arr": "2027-01-22T12:00",
+     "min": 1080
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "CGO",
+       "HU7733"
+      ],
+      [
+       "CGO",
+       "SYD",
+       "GS7939"
+      ]
+     ],
+     "dep": "2027-02-02T17:05",
+     "arr": "2027-02-03T16:05",
+     "min": 1200
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y32",
+   "who": "SYD",
+   "pax": 2,
+   "price": 2790,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "HAK",
+       "HU776"
+      ],
+      [
+       "HAK",
+       "HRB",
+       "HU7073"
+      ]
+     ],
+     "dep": "2027-01-21T21:00",
+     "arr": "2027-01-22T12:00",
+     "min": 1080
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "ZH815"
+      ]
+     ],
+     "dep": "2027-02-02T00:20",
+     "arr": "2027-02-02T13:40",
+     "min": 620
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y33",
+   "who": "SYD",
+   "pax": 2,
+   "price": 2258,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-01-22T11:25",
+     "arr": "2027-01-22T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "CZ3071"
+      ]
+     ],
+     "dep": "2027-01-31T18:55",
+     "arr": "2027-02-01T07:30",
+     "min": 575
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y34",
+   "who": "SYD",
+   "pax": 2,
+   "price": 2240,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "SZX",
+       "ZH816"
+      ],
+      [
+       "SZX",
+       "HRB",
+       "ZH228"
+      ]
+     ],
+     "dep": "2027-01-22T22:10",
+     "arr": "2027-01-23T13:40",
+     "min": 1110
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "ZH815"
+      ]
+     ],
+     "dep": "2027-02-02T00:20",
+     "arr": "2027-02-02T13:40",
+     "min": 620
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y35",
    "who": "SYD",
    "pax": 2,
    "price": 1784,
@@ -10577,7 +11136,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y62",
+   "id": "Y36",
    "who": "SYD",
    "pax": 2,
    "price": 1913,
@@ -10617,7 +11176,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y63",
+   "id": "Y37",
    "who": "SYD",
    "pax": 2,
    "price": 1913,
@@ -10657,7 +11216,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y64",
+   "id": "Y38",
    "who": "SYD",
    "pax": 2,
    "price": 1924,
@@ -10702,7 +11261,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y65",
+   "id": "Y39",
    "who": "SYD",
    "pax": 2,
    "price": 1965,
@@ -10747,7 +11306,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y66",
+   "id": "Y40",
    "who": "SYD",
    "pax": 2,
    "price": 2258,
@@ -10787,7 +11346,7 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y67",
+   "id": "Y41",
    "who": "SYD",
    "pax": 2,
    "price": 2560,
@@ -10827,10 +11386,10 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "Y68",
+   "id": "Y42",
    "who": "SYD",
    "pax": 2,
-   "price": 1696,
+   "price": 1471,
    "enter": "HRB",
    "exit": "SZX",
    "legs": [
@@ -10838,44 +11397,1189 @@
      "segs": [
       [
        "SYD",
-       "HAK",
-       "HU776"
+       "CAN",
+       "CZ326"
       ],
       [
-       "HAK",
+       "CAN",
        "HRB",
-       "HU7073"
+       "CZ8325"
       ]
      ],
-     "dep": "2027-01-23T21:00",
-     "arr": "2027-01-24T11:40",
-     "min": 1060
+     "dep": "2027-02-09T11:25",
+     "arr": "2027-02-09T23:40",
+     "min": 915
     },
     {
      "segs": [
       [
        "SZX",
        "HAK",
-       "HU7028"
+       "CZ5921"
       ],
       [
        "HAK",
+       "CAN",
+       "CZ6787"
+      ],
+      [
+       "CAN",
        "SYD",
-       "HU775"
+       "CZ8091"
       ]
      ],
-     "dep": "2027-02-02T23:30",
-     "arr": "2027-02-04T15:30",
-     "min": 2220
+     "dep": "2027-02-23T16:35",
+     "arr": "2027-02-24T13:20",
+     "min": 1065
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y43",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1620,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-09T11:25",
+     "arr": "2027-02-09T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "YIW",
+       "CZ3876"
+      ],
+      [
+       "YIW",
+       "CAN",
+       "CZ3884"
+      ],
+      [
+       "CAN",
+       "SYD",
+       "CZ601"
+      ]
+     ],
+     "dep": "2027-02-20T10:50",
+     "arr": "2027-02-21T06:35",
+     "min": 1005
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y44",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1648,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-09T11:25",
+     "arr": "2027-02-09T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "ZH815"
+      ]
+     ],
+     "dep": "2027-02-23T00:20",
+     "arr": "2027-02-23T13:40",
+     "min": 620
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y45",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1767,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-09T11:25",
+     "arr": "2027-02-09T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "KUL",
+       "MH523"
+      ],
+      [
+       "KUL",
+       "SYD",
+       "MH141"
+      ]
+     ],
+     "dep": "2027-02-20T02:45",
+     "arr": "2027-02-20T20:35",
+     "min": 890
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y46",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1315,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "SZX",
+       "ZH816"
+      ],
+      [
+       "SZX",
+       "HRB",
+       "ZH228"
+      ]
+     ],
+     "dep": "2027-02-09T22:10",
+     "arr": "2027-02-10T13:40",
+     "min": 1110
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "ZH815"
+      ]
+     ],
+     "dep": "2027-02-21T00:20",
+     "arr": "2027-02-21T13:40",
+     "min": 620
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y47",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1981,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "SZX",
+       "ZH816"
+      ],
+      [
+       "SZX",
+       "HRB",
+       "ZH228"
+      ]
+     ],
+     "dep": "2027-02-09T22:10",
+     "arr": "2027-02-10T13:40",
+     "min": 1110
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "CZ3071"
+      ]
+     ],
+     "dep": "2027-02-21T18:55",
+     "arr": "2027-02-22T07:30",
+     "min": 575
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y48",
+   "who": "SYD",
+   "pax": 2,
+   "price": 2287,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "ADL",
+       "VA404"
+      ],
+      [
+       "ADL",
+       "CAN",
+       "CZ664"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-11T07:15",
+     "arr": "2027-02-11T23:40",
+     "min": 1165
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "SYD",
+       "QF128"
+      ]
+     ],
+     "dep": "2027-02-23T19:25",
+     "arr": "2027-02-24T07:55",
+     "min": 570
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y49",
+   "who": "SYD",
+   "pax": 2,
+   "price": 2287,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "ADL",
+       "VA404"
+      ],
+      [
+       "ADL",
+       "CAN",
+       "CZ664"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-11T07:15",
+     "arr": "2027-02-11T23:40",
+     "min": 1165
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "SYD",
+       "QF128"
+      ]
+     ],
+     "dep": "2027-02-21T19:25",
+     "arr": "2027-02-22T07:55",
+     "min": 570
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y50",
+   "who": "SYD",
+   "pax": 2,
+   "price": 2319,
+   "enter": "HRB",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "ADL",
+       "VA404"
+      ],
+      [
+       "ADL",
+       "CAN",
+       "CZ664"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-11T07:15",
+     "arr": "2027-02-11T23:40",
+     "min": 1165
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "SYD",
+       "CX181"
+      ]
+     ],
+     "dep": "2027-02-21T00:55",
+     "arr": "2027-02-21T13:00",
+     "min": 545
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y51",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1783,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-11T11:25",
+     "arr": "2027-02-11T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "CZ5921"
+      ],
+      [
+       "HAK",
+       "CAN",
+       "CZ6787"
+      ],
+      [
+       "CAN",
+       "SYD",
+       "CZ8091"
+      ]
+     ],
+     "dep": "2027-02-23T16:35",
+     "arr": "2027-02-24T13:20",
+     "min": 1065
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y52",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1861,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-11T11:25",
+     "arr": "2027-02-11T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "CZ3071"
+      ]
+     ],
+     "dep": "2027-02-21T18:55",
+     "arr": "2027-02-22T07:30",
+     "min": 575
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y53",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1931,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-11T11:25",
+     "arr": "2027-02-11T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "YIW",
+       "CZ3876"
+      ],
+      [
+       "YIW",
+       "CAN",
+       "CZ3884"
+      ],
+      [
+       "CAN",
+       "SYD",
+       "CZ601"
+      ]
+     ],
+     "dep": "2027-02-20T10:50",
+     "arr": "2027-02-21T06:35",
+     "min": 1005
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y54",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1932,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-11T11:25",
+     "arr": "2027-02-11T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "CZ5921"
+      ],
+      [
+       "HAK",
+       "CAN",
+       "CZ6787"
+      ],
+      [
+       "CAN",
+       "SYD",
+       "CZ8091"
+      ]
+     ],
+     "dep": "2027-02-20T16:35",
+     "arr": "2027-02-21T13:20",
+     "min": 1065
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y55",
+   "who": "SYD",
+   "pax": 2,
+   "price": 2104,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-11T11:25",
+     "arr": "2027-02-11T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "ZH815"
+      ]
+     ],
+     "dep": "2027-02-21T00:20",
+     "arr": "2027-02-21T13:40",
+     "min": 620
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y56",
+   "who": "SYD",
+   "pax": 2,
+   "price": 2104,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-11T11:25",
+     "arr": "2027-02-11T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "ZH815"
+      ]
+     ],
+     "dep": "2027-02-23T00:20",
+     "arr": "2027-02-23T13:40",
+     "min": 620
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y57",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1783,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-12T11:25",
+     "arr": "2027-02-12T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "CZ5921"
+      ],
+      [
+       "HAK",
+       "CAN",
+       "CZ6787"
+      ],
+      [
+       "CAN",
+       "SYD",
+       "CZ8091"
+      ]
+     ],
+     "dep": "2027-02-23T16:35",
+     "arr": "2027-02-24T13:20",
+     "min": 1065
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y58",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1861,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-12T11:25",
+     "arr": "2027-02-12T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "CZ3071"
+      ]
+     ],
+     "dep": "2027-02-21T18:55",
+     "arr": "2027-02-22T07:30",
+     "min": 575
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y59",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1931,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-12T11:25",
+     "arr": "2027-02-12T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "YIW",
+       "CZ3876"
+      ],
+      [
+       "YIW",
+       "CAN",
+       "CZ3884"
+      ],
+      [
+       "CAN",
+       "SYD",
+       "CZ601"
+      ]
+     ],
+     "dep": "2027-02-20T10:50",
+     "arr": "2027-02-21T06:35",
+     "min": 1005
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y60",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1932,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-12T11:25",
+     "arr": "2027-02-12T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "CZ5921"
+      ],
+      [
+       "HAK",
+       "CAN",
+       "CZ6787"
+      ],
+      [
+       "CAN",
+       "SYD",
+       "CZ8091"
+      ]
+     ],
+     "dep": "2027-02-20T16:35",
+     "arr": "2027-02-21T13:20",
+     "min": 1065
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y61",
+   "who": "SYD",
+   "pax": 2,
+   "price": 2104,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-12T11:25",
+     "arr": "2027-02-12T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "ZH815"
+      ]
+     ],
+     "dep": "2027-02-21T00:20",
+     "arr": "2027-02-21T13:40",
+     "min": 620
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y62",
+   "who": "SYD",
+   "pax": 2,
+   "price": 2104,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-12T11:25",
+     "arr": "2027-02-12T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "ZH815"
+      ]
+     ],
+     "dep": "2027-02-23T00:20",
+     "arr": "2027-02-23T13:40",
+     "min": 620
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y63",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1783,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-13T11:25",
+     "arr": "2027-02-13T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "CZ5921"
+      ],
+      [
+       "HAK",
+       "CAN",
+       "CZ6787"
+      ],
+      [
+       "CAN",
+       "SYD",
+       "CZ8091"
+      ]
+     ],
+     "dep": "2027-02-23T16:35",
+     "arr": "2027-02-24T13:20",
+     "min": 1065
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y64",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1861,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-13T11:25",
+     "arr": "2027-02-13T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "CZ3071"
+      ]
+     ],
+     "dep": "2027-02-21T18:55",
+     "arr": "2027-02-22T07:30",
+     "min": 575
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y65",
+   "who": "SYD",
+   "pax": 2,
+   "price": 2104,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-13T11:25",
+     "arr": "2027-02-13T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "ZH815"
+      ]
+     ],
+     "dep": "2027-02-21T00:20",
+     "arr": "2027-02-21T13:40",
+     "min": 620
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y66",
+   "who": "SYD",
+   "pax": 2,
+   "price": 2104,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8325"
+      ]
+     ],
+     "dep": "2027-02-13T11:25",
+     "arr": "2027-02-13T23:40",
+     "min": 915
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "ZH815"
+      ]
+     ],
+     "dep": "2027-02-23T00:20",
+     "arr": "2027-02-23T13:40",
+     "min": 620
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y67",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1725,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "SZX",
+       "ZH816"
+      ],
+      [
+       "SZX",
+       "HRB",
+       "ZH228"
+      ]
+     ],
+     "dep": "2027-02-14T22:10",
+     "arr": "2027-02-15T13:40",
+     "min": 1110
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "ZH815"
+      ]
+     ],
+     "dep": "2027-02-21T00:20",
+     "arr": "2027-02-21T13:40",
+     "min": 620
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y68",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1725,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "SZX",
+       "ZH816"
+      ],
+      [
+       "SZX",
+       "HRB",
+       "ZH228"
+      ]
+     ],
+     "dep": "2027-02-14T22:10",
+     "arr": "2027-02-15T13:40",
+     "min": 1110
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "ZH815"
+      ]
+     ],
+     "dep": "2027-02-23T00:20",
+     "arr": "2027-02-23T13:40",
+     "min": 620
+    }
+   ],
+   "quoted": "2026-12-26"
   },
   {
    "id": "Y69",
    "who": "SYD",
    "pax": 2,
-   "price": 1696,
+   "price": 2574,
    "enter": "HRB",
    "exit": "SZX",
    "legs": [
@@ -10883,18 +12587,188 @@
      "segs": [
       [
        "SYD",
+       "SZX",
+       "ZH816"
+      ],
+      [
+       "SZX",
+       "HRB",
+       "ZH228"
+      ]
+     ],
+     "dep": "2027-02-14T22:10",
+     "arr": "2027-02-15T13:40",
+     "min": 1110
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "CZ3071"
+      ]
+     ],
+     "dep": "2027-02-21T18:55",
+     "arr": "2027-02-22T07:30",
+     "min": 575
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y70",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1552,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8720"
+      ]
+     ],
+     "dep": "2027-02-16T11:25",
+     "arr": "2027-02-17T00:55",
+     "min": 990
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "CZ3071"
+      ]
+     ],
+     "dep": "2027-02-28T18:55",
+     "arr": "2027-03-01T07:30",
+     "min": 575
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y71",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1552,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8720"
+      ]
+     ],
+     "dep": "2027-02-16T11:25",
+     "arr": "2027-02-17T00:55",
+     "min": 990
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "CZ3071"
+      ]
+     ],
+     "dep": "2027-02-26T18:55",
+     "arr": "2027-02-27T07:30",
+     "min": 575
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y72",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1621,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8720"
+      ]
+     ],
+     "dep": "2027-02-16T11:25",
+     "arr": "2027-02-17T00:55",
+     "min": 990
+    },
+    {
+     "segs": [
+      [
+       "SZX",
        "HAK",
-       "HU776"
+       "CZ5921"
       ],
       [
        "HAK",
-       "HRB",
-       "HU7073"
+       "CAN",
+       "CZ6787"
+      ],
+      [
+       "CAN",
+       "SYD",
+       "CZ8091"
       ]
      ],
-     "dep": "2027-01-23T21:00",
-     "arr": "2027-01-24T11:40",
-     "min": 1060
+     "dep": "2027-02-27T16:35",
+     "arr": "2027-02-28T13:20",
+     "min": 1065
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y73",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1633,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8720"
+      ]
+     ],
+     "dep": "2027-02-16T11:25",
+     "arr": "2027-02-17T00:55",
+     "min": 990
     },
     {
      "segs": [
@@ -10909,12 +12783,367 @@
        "HU775"
       ]
      ],
-     "dep": "2027-01-31T23:30",
-     "arr": "2027-02-02T15:30",
-     "min": 2220
+     "dep": "2027-02-26T23:30",
+     "arr": "2027-02-27T15:30",
+     "min": 780
     }
    ],
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y74",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1669,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8720"
+      ]
+     ],
+     "dep": "2027-02-16T11:25",
+     "arr": "2027-02-17T00:55",
+     "min": 990
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "NKG",
+       "CZ6641"
+      ],
+      [
+       "NKG",
+       "CAN",
+       "CZ3844"
+      ],
+      [
+       "CAN",
+       "SYD",
+       "CZ8091"
+      ]
+     ],
+     "dep": "2027-02-27T17:00",
+     "arr": "2027-02-28T13:20",
+     "min": 1040
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y75",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1830,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ326"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ8720"
+      ]
+     ],
+     "dep": "2027-02-16T11:25",
+     "arr": "2027-02-17T00:55",
+     "min": 990
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "ZH815"
+      ]
+     ],
+     "dep": "2027-02-28T00:20",
+     "arr": "2027-02-28T13:40",
+     "min": 620
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y76",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1514,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ602"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ5301"
+      ]
+     ],
+     "dep": "2027-02-17T08:10",
+     "arr": "2027-02-17T23:00",
+     "min": 1070
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "CZ5921"
+      ],
+      [
+       "HAK",
+       "CAN",
+       "CZ6787"
+      ],
+      [
+       "CAN",
+       "SYD",
+       "CZ8091"
+      ]
+     ],
+     "dep": "2027-02-27T16:35",
+     "arr": "2027-02-28T13:20",
+     "min": 1065
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y77",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1564,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "CAN",
+       "CZ602"
+      ],
+      [
+       "CAN",
+       "HRB",
+       "CZ5301"
+      ]
+     ],
+     "dep": "2027-02-17T08:10",
+     "arr": "2027-02-17T23:00",
+     "min": 1070
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "NKG",
+       "CZ6641"
+      ],
+      [
+       "NKG",
+       "CAN",
+       "CZ3844"
+      ],
+      [
+       "CAN",
+       "SYD",
+       "CZ8091"
+      ]
+     ],
+     "dep": "2027-02-27T17:00",
+     "arr": "2027-02-28T13:20",
+     "min": 1040
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y78",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1302,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "SZX",
+       "ZH816"
+      ],
+      [
+       "SZX",
+       "HRB",
+       "ZH228"
+      ]
+     ],
+     "dep": "2027-02-17T22:10",
+     "arr": "2027-02-18T13:40",
+     "min": 1110
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "HU7028"
+      ],
+      [
+       "HAK",
+       "SYD",
+       "HU775"
+      ]
+     ],
+     "dep": "2027-02-26T23:30",
+     "arr": "2027-02-27T15:30",
+     "min": 780
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y79",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1315,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "SZX",
+       "ZH816"
+      ],
+      [
+       "SZX",
+       "HRB",
+       "ZH228"
+      ]
+     ],
+     "dep": "2027-02-17T22:10",
+     "arr": "2027-02-18T13:40",
+     "min": 1110
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "ZH815"
+      ]
+     ],
+     "dep": "2027-02-26T00:20",
+     "arr": "2027-02-26T13:40",
+     "min": 620
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y80",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1315,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "SZX",
+       "ZH816"
+      ],
+      [
+       "SZX",
+       "HRB",
+       "ZH228"
+      ]
+     ],
+     "dep": "2027-02-17T22:10",
+     "arr": "2027-02-18T13:40",
+     "min": 1110
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "ZH815"
+      ]
+     ],
+     "dep": "2027-02-28T00:20",
+     "arr": "2027-02-28T13:40",
+     "min": 620
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Y81",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1605,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "SZX",
+       "ZH816"
+      ],
+      [
+       "SZX",
+       "HRB",
+       "ZH228"
+      ]
+     ],
+     "dep": "2027-02-17T22:10",
+     "arr": "2027-02-18T13:40",
+     "min": 1110
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "SYD",
+       "CZ3071"
+      ]
+     ],
+     "dep": "2027-02-28T18:55",
+     "arr": "2027-03-01T07:30",
+     "min": 575
+    }
+   ],
+   "quoted": "2026-12-26"
   }
  ],
  "hops": [
@@ -10995,12 +13224,31 @@
    "quoted": "2026-12-25"
   },
   {
+   "id": "01259C8672",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 788,
+   "pax": 4,
+   "pp": 197,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "9C8672"
+    ]
+   ],
+   "dep": "2027-01-25T11:25",
+   "arr": "2027-01-25T17:40",
+   "min": 375,
+   "quoted": "2026-12-26"
+  },
+  {
    "id": "0126HO2376",
    "from": "HRB",
    "to": "SZX",
-   "price": 702,
+   "price": 732,
    "pax": 4,
-   "pp": 175.5,
+   "pp": 183,
    "segs": [
     [
      "HRB",
@@ -11011,15 +13259,15 @@
    "dep": "2027-01-26T18:50",
    "arr": "2027-01-26T23:45",
    "min": 295,
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
    "id": "0127HO2376",
    "from": "HRB",
    "to": "SZX",
-   "price": 702,
+   "price": 732,
    "pax": 4,
-   "pp": 175.5,
+   "pp": 183,
    "segs": [
     [
      "HRB",
@@ -11030,7 +13278,7 @@
    "dep": "2027-01-27T18:50",
    "arr": "2027-01-27T23:45",
    "min": 295,
-   "quoted": "2026-12-25"
+   "quoted": "2026-12-26"
   },
   {
    "id": "0128HO2376",
@@ -11071,6 +13319,236 @@
    "quoted": "2026-12-25"
   },
   {
+   "id": "0212DZ6252",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 2132,
+   "pax": 4,
+   "pp": 533,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "DZ6252"
+    ]
+   ],
+   "dep": "2027-02-12T17:15",
+   "arr": "2027-02-12T22:00",
+   "min": 285,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0213HO2376",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 2103,
+   "pax": 4,
+   "pp": 525.75,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "HO2376"
+    ]
+   ],
+   "dep": "2027-02-13T18:50",
+   "arr": "2027-02-13T23:45",
+   "min": 295,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "02149C8672",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 1778,
+   "pax": 4,
+   "pp": 444.5,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "9C8672"
+    ]
+   ],
+   "dep": "2027-02-14T11:25",
+   "arr": "2027-02-14T17:40",
+   "min": 375,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0215HO2376",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 1712,
+   "pax": 4,
+   "pp": 428,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "HO2376"
+    ]
+   ],
+   "dep": "2027-02-15T18:50",
+   "arr": "2027-02-15T23:45",
+   "min": 295,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0216HO2376",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 1610,
+   "pax": 4,
+   "pp": 402.5,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "HO2376"
+    ]
+   ],
+   "dep": "2027-02-16T18:50",
+   "arr": "2027-02-16T23:45",
+   "min": 295,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0217HO5201",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 1332,
+   "pax": 4,
+   "pp": 333,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "HO5201"
+    ]
+   ],
+   "dep": "2027-02-17T20:10",
+   "arr": "2027-02-18T00:30",
+   "min": 260,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0218HO2376",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 1192,
+   "pax": 4,
+   "pp": 298,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "HO2376"
+    ]
+   ],
+   "dep": "2027-02-18T18:50",
+   "arr": "2027-02-18T23:45",
+   "min": 295,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0219HO2376",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 993,
+   "pax": 4,
+   "pp": 248.25,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "HO2376"
+    ]
+   ],
+   "dep": "2027-02-19T18:50",
+   "arr": "2027-02-19T23:45",
+   "min": 295,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "02209C8672",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 1009,
+   "pax": 4,
+   "pp": 252.25,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "9C8672"
+    ]
+   ],
+   "dep": "2027-02-20T11:25",
+   "arr": "2027-02-20T17:40",
+   "min": 375,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0221HO2376",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 924,
+   "pax": 4,
+   "pp": 231,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "HO2376"
+    ]
+   ],
+   "dep": "2027-02-21T18:50",
+   "arr": "2027-02-21T23:45",
+   "min": 295,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0222DZ6252",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 892,
+   "pax": 4,
+   "pp": 223,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "DZ6252"
+    ]
+   ],
+   "dep": "2027-02-22T17:15",
+   "arr": "2027-02-22T22:00",
+   "min": 285,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "PEK0116G",
+   "from": "PEK",
+   "to": "HRB",
+   "rail": true,
+   "estimated": true,
+   "price": 184,
+   "pax": 2,
+   "pp": 92,
+   "segs": [
+    [
+     "PEK",
+     "HRB",
+     "G train"
+    ]
+   ],
+   "dep": "2027-01-16T09:00",
+   "arr": "2027-01-16T13:33",
+   "min": 273,
+   "url": "https://travelchinaguide.com/china-trains/high-speed/beijing-harbin.htm"
+  },
+  {
    "id": "PEK01163U6030",
    "from": "PEK",
    "to": "HRB",
@@ -11109,6 +13587,27 @@
    "quoted": "2026-12-25"
   },
   {
+   "id": "PEK0117G",
+   "from": "PEK",
+   "to": "HRB",
+   "rail": true,
+   "estimated": true,
+   "price": 184,
+   "pax": 2,
+   "pp": 92,
+   "segs": [
+    [
+     "PEK",
+     "HRB",
+     "G train"
+    ]
+   ],
+   "dep": "2027-01-17T09:00",
+   "arr": "2027-01-17T13:33",
+   "min": 273,
+   "url": "https://travelchinaguide.com/china-trains/high-speed/beijing-harbin.htm"
+  },
+  {
    "id": "PEK0118CA1603",
    "from": "PEK",
    "to": "HRB",
@@ -11126,6 +13625,48 @@
    "arr": "2027-01-18T08:55",
    "min": 105,
    "quoted": "2026-12-25"
+  },
+  {
+   "id": "PEK0118G",
+   "from": "PEK",
+   "to": "HRB",
+   "rail": true,
+   "estimated": true,
+   "price": 184,
+   "pax": 2,
+   "pp": 92,
+   "segs": [
+    [
+     "PEK",
+     "HRB",
+     "G train"
+    ]
+   ],
+   "dep": "2027-01-18T09:00",
+   "arr": "2027-01-18T13:33",
+   "min": 273,
+   "url": "https://travelchinaguide.com/china-trains/high-speed/beijing-harbin.htm"
+  },
+  {
+   "id": "PEK0123G",
+   "from": "PEK",
+   "to": "HRB",
+   "rail": true,
+   "estimated": true,
+   "price": 184,
+   "pax": 2,
+   "pp": 92,
+   "segs": [
+    [
+     "PEK",
+     "HRB",
+     "G train"
+    ]
+   ],
+   "dep": "2027-01-23T09:00",
+   "arr": "2027-01-23T13:33",
+   "min": 273,
+   "url": "https://travelchinaguide.com/china-trains/high-speed/beijing-harbin.htm"
   },
   {
    "id": "PEK01233U6030",
@@ -11166,6 +13707,27 @@
    "quoted": "2026-12-25"
   },
   {
+   "id": "PEK0124G",
+   "from": "PEK",
+   "to": "HRB",
+   "rail": true,
+   "estimated": true,
+   "price": 184,
+   "pax": 2,
+   "pp": 92,
+   "segs": [
+    [
+     "PEK",
+     "HRB",
+     "G train"
+    ]
+   ],
+   "dep": "2027-01-24T09:00",
+   "arr": "2027-01-24T13:33",
+   "min": 273,
+   "url": "https://travelchinaguide.com/china-trains/high-speed/beijing-harbin.htm"
+  },
+  {
    "id": "PEK0125CN7139",
    "from": "PEK",
    "to": "HRB",
@@ -11183,6 +13745,27 @@
    "arr": "2027-01-25T09:50",
    "min": 115,
    "quoted": "2026-12-25"
+  },
+  {
+   "id": "PEK0125G",
+   "from": "PEK",
+   "to": "HRB",
+   "rail": true,
+   "estimated": true,
+   "price": 184,
+   "pax": 2,
+   "pp": 92,
+   "segs": [
+    [
+     "PEK",
+     "HRB",
+     "G train"
+    ]
+   ],
+   "dep": "2027-01-25T09:00",
+   "arr": "2027-01-25T13:33",
+   "min": 273,
+   "url": "https://travelchinaguide.com/china-trains/high-speed/beijing-harbin.htm"
   },
   {
    "id": "PVG0116MU5619",
@@ -11278,156 +13861,28 @@
    "arr": "2027-01-26T00:05",
    "min": 185,
    "quoted": "2026-12-25"
-  },
-  {
-   "id": "PEK0116G",
-   "from": "PEK",
-   "to": "HRB",
-   "rail": true,
-   "estimated": true,
-   "price": 184,
-   "pax": 2,
-   "pp": 92,
-   "segs": [
-    [
-     "PEK",
-     "HRB",
-     "G train"
-    ]
-   ],
-   "dep": "2027-01-16T09:00",
-   "arr": "2027-01-16T13:33",
-   "min": 273,
-   "url": "https://travelchinaguide.com/china-trains/high-speed/beijing-harbin.htm"
-  },
-  {
-   "id": "PEK0117G",
-   "from": "PEK",
-   "to": "HRB",
-   "rail": true,
-   "estimated": true,
-   "price": 184,
-   "pax": 2,
-   "pp": 92,
-   "segs": [
-    [
-     "PEK",
-     "HRB",
-     "G train"
-    ]
-   ],
-   "dep": "2027-01-17T09:00",
-   "arr": "2027-01-17T13:33",
-   "min": 273,
-   "url": "https://travelchinaguide.com/china-trains/high-speed/beijing-harbin.htm"
-  },
-  {
-   "id": "PEK0118G",
-   "from": "PEK",
-   "to": "HRB",
-   "rail": true,
-   "estimated": true,
-   "price": 184,
-   "pax": 2,
-   "pp": 92,
-   "segs": [
-    [
-     "PEK",
-     "HRB",
-     "G train"
-    ]
-   ],
-   "dep": "2027-01-18T09:00",
-   "arr": "2027-01-18T13:33",
-   "min": 273,
-   "url": "https://travelchinaguide.com/china-trains/high-speed/beijing-harbin.htm"
-  },
-  {
-   "id": "PEK0123G",
-   "from": "PEK",
-   "to": "HRB",
-   "rail": true,
-   "estimated": true,
-   "price": 184,
-   "pax": 2,
-   "pp": 92,
-   "segs": [
-    [
-     "PEK",
-     "HRB",
-     "G train"
-    ]
-   ],
-   "dep": "2027-01-23T09:00",
-   "arr": "2027-01-23T13:33",
-   "min": 273,
-   "url": "https://travelchinaguide.com/china-trains/high-speed/beijing-harbin.htm"
-  },
-  {
-   "id": "PEK0124G",
-   "from": "PEK",
-   "to": "HRB",
-   "rail": true,
-   "estimated": true,
-   "price": 184,
-   "pax": 2,
-   "pp": 92,
-   "segs": [
-    [
-     "PEK",
-     "HRB",
-     "G train"
-    ]
-   ],
-   "dep": "2027-01-24T09:00",
-   "arr": "2027-01-24T13:33",
-   "min": 273,
-   "url": "https://travelchinaguide.com/china-trains/high-speed/beijing-harbin.htm"
-  },
-  {
-   "id": "PEK0125G",
-   "from": "PEK",
-   "to": "HRB",
-   "rail": true,
-   "estimated": true,
-   "price": 184,
-   "pax": 2,
-   "pp": 92,
-   "segs": [
-    [
-     "PEK",
-     "HRB",
-     "G train"
-    ]
-   ],
-   "dep": "2027-01-25T09:00",
-   "arr": "2027-01-25T13:33",
-   "min": 273,
-   "url": "https://travelchinaguide.com/china-trains/high-speed/beijing-harbin.htm"
   }
  ],
  "notes": [
   {
-   "title": "US passports",
-   "text": "Visa-free transit (up to 240 hours) only works if the place you fly in from differs from the place you fly out to. In and out through Seoul does not qualify; leaving through Hong Kong can. Stays over ten days need a China visa. Harbin is a listed entry airport.",
-   "url": "https://cantonhop.com/visa-free-transit/",
-   "link": "Transit rules"
+   "title": "Ice and Snow World can close early",
+   "text": "The 2027 closing date is not announced. Its last days were Feb 15 in 2024, Feb 26 in 2025 and Feb 19 in 2026, when record warmth ended the season for good. The river carnival and Zhaolin ice lanterns also closed on Feb 19, 2026.",
+   "url": "https://www.chinanews.com/sh/2026/02-21/10575010.shtml",
+   "link": "2026 closure (Chinese)"
   },
   {
-   "title": "Australian passports",
-   "text": "Visa-free for up to 30 days, reported extended to Dec 31, 2028. Confirm with the embassy before booking.",
-   "url": "https://boutiquechina.com.au/post/china-visa-free-2027-what-it-means/",
-   "link": "Extension details"
-  },
-  {
-   "title": "Ice and Snow World",
-   "text": "Open since Dec 16, 2026. Standard adult ticket reported at ¥328 from Dec 24.",
-   "url": "https://gochinabuy.com/guides/harbin-ice-festival/",
-   "link": "Dates and tickets"
+   "title": "Late February weather",
+   "text": "Average highs in Harbin rise from about −7°C on Feb 10 to −5°C on Feb 18, with nights still near −17°C. The averages are cold enough for ice. The risk is a short warm spell.",
+   "url": "https://www.extremeweatherwatch.com/cities/harbin/day/february-18",
+   "link": "Harbin averages"
   },
   {
    "title": "Lunar New Year is Feb 6, 2027",
-   "text": "The holiday travel rush should start around Jan 22. Harbin to Shenzhen was $166 to $206 a person on every date checked from Jan 19 to 29. Those are the cheapest one or two flights each day and most others cost $200 to $300, so book this one first."
+   "text": "The public holiday is reported as Feb 5 to 13. Harbin to Shenzhen costs $180 to $200 a person in late January, about $530 on Feb 12 to 14, and falls to around $230 by Feb 21. Book this flight together with the long ones."
+  },
+  {
+   "title": "Presidents’ Day is Feb 15",
+   "text": "The planner counts it, and MLK Day (Jan 18), as days off. Landing in Harbin on Feb 15 saves one day of leave."
   },
   {
    "title": "Guangzhou airport is not next door",

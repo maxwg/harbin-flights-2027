@@ -2,27 +2,36 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const E = new Function(read('src/engine.js') + ';return {buildPlans,trim,rank,swaps,covered,together,shown,ptoDays,transitOk,ticketUrl,legUrl,night,day,iso,bits,DEFAULTS}')();
+const E = new Function(read('src/engine.js') + ';return {buildPlans,trim,rank,swaps,covered,together,shown,ptoDays,period,iceYears,ICE,ticketUrl,legUrl,night,day,iso,bits,DEFAULTS}')();
 const db = JSON.parse(read('reconciled-data.json')), full = E.buildPlans(db);
 const plans = Object.fromEntries(Object.entries(full).map(([k, v]) => [k, E.trim(v)]));
 const routes = E.rank(plans, { ...E.DEFAULTS, pto: 9, limit: 1e6 });
 
-test('PTO counts local weekdays, honours evening departures and MLK Day', () => {
+test('PTO counts local weekdays, honours evening departures and holidays', () => {
   assert.equal(E.ptoDays('2027-01-21T00:10', '2027-01-31T12:00'), 7);
   assert.equal(E.ptoDays('2027-01-22T23:00', '2027-01-31T21:00'), 5);
   assert.equal(E.ptoDays('2027-01-15T23:00', '2027-01-24T21:00'), 4); // MLK Day is free
   assert.equal(E.ptoDays('2027-01-15T10:30', '2027-01-25T07:00'), 5); // lands before work Monday
+  assert.equal(E.ptoDays('2027-02-14T00:30', '2027-02-21T21:00'), 4); // Presidents' Day is free
+  assert.equal(E.ptoDays('2027-02-17T00:30', '2027-02-27T19:40'), 8);
 });
 test('flights after midnight belong to the night before', () => {
   assert.equal(E.night('2027-01-31T02:25'), E.night('2027-01-30T22:00'));
   assert.equal(E.night('2027-01-31T06:00') - E.night('2027-01-31T02:25'), 1);
 });
-test('visa-free transit needs two different places and at most ten days', () => {
-  const t = (a, b, out = '2027-01-31T12:00') => ({ exit: b[0], legs: [{ segs: [['JFK', a, 'X1'], [a, 'HRB', 'X2']], arr: '2027-01-24T13:00' }, { segs: [b.concat('X3')], dep: out }] });
-  assert.equal(E.transitOk(t('ICN', ['SZX', 'ICN'])), false);
-  assert.equal(E.transitOk(t('ICN', ['HKG', 'JFK'])), true);
-  assert.equal(E.transitOk(t('ICN', ['SZX', 'YVR'])), true);
-  assert.equal(E.transitOk(t('ICN', ['HKG', 'JFK'], '2027-02-05T12:00')), false);
+test('ice park evenings are counted against each past closing date', () => {
+  for (const p of Object.values(full).flat()) for (const [y, last] of Object.entries(E.ICE)) {
+    let n = 0; const h = p.stays.find(s => s[0] === 'HRB');
+    for (let d = h[1]; d < h[2]; d++) if (E.iso(d) <= last) n++;
+    assert.equal(p.ice[y], n, p.id);
+  }
+});
+test('January and February trips are never mixed', () => {
+  for (const r of routes) { const m = r.all.map(p => p.season); assert.ok(m[0] === m[1] && m[1] === m[2], r.id); }
+});
+test('no long journeys for Seattle or New York', () => {
+  for (const r of routes) assert.ok(Math.max(r.n.longest, r.s.longest) <= 26 && r.y.longest <= 20, r.id);
+  for (const r of E.rank(plans, { ...E.DEFAULTS, leg: 22, limit: 1e6 })) assert.ok(Math.max(r.n.longest, r.s.longest) <= 22);
 });
 test('every traveller plan is physically possible and adds up', () => {
   for (const p of Object.values(full).flat()) {
@@ -46,9 +55,9 @@ test('New York always has Seattle or Sydney in the same city and on the same fli
 test('filters hold and cash sort is ordered', () => {
   const o = { ...E.DEFAULTS, limit: 1e6 };
   for (const r of E.rank(plans, { ...o, extra: 'both' })) assert.ok(r.extraS.length && r.extraY.length);
-  for (const r of E.rank(plans, { ...o, visa: true })) assert.equal(r.usVisa, 0);
-  for (const r of E.rank(plans, { ...o, when: 'mlk' })) assert.ok(E.iso(r.n.start) < '2027-01-19');
-  const cash = E.rank(plans, { ...o, rate: 0 });
+  for (const r of E.rank(plans, { ...o, ice: true })) assert.equal(E.iceYears(r.n), 3);
+  for (const r of E.rank(plans, { ...o, when: 'mid' })) assert.ok(E.iso(r.n.start) >= '2027-02-13' && E.iso(r.n.start) <= '2027-02-15');
+  const cash = E.rank(plans, { ...o, rate: 0, wTog: 0 });
   cash.forEach((r, i) => i && assert.ok(cash[i - 1].cash <= r.cash));
 });
 test('ticket swaps keep both rules', () => {

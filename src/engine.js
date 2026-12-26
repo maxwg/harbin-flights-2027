@@ -2,7 +2,9 @@
 // New York is never alone (Seattle or Sydney is in the same city every night, and on the same
 // domestic flights), and all four share at least a chosen number of nights.
 // Runs unchanged in the browser and in Node (see test/engine.test.mjs).
-const HOLIDAYS = ['2027-01-01', '2027-01-18']; // US federal holidays in range (MLK Day = Jan 18)
+const HOLIDAYS = ['2027-01-01', '2027-01-18', '2027-02-15']; // US federal holidays in range (MLK Day, Presidents' Day)
+// Last evening Harbin Ice and Snow World was open in each of the last three winters, moved onto 2027.
+const ICE = { 2024: '2027-02-15', 2025: '2027-02-26', 2026: '2027-02-19' };
 const DAY0 = Date.UTC(2027, 0, 1) / 864e5;
 const mins = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10), +s.slice(11, 13) || 0, +s.slice(14, 16) || 0) / 6e4;
 const day = s => Math.floor(mins(s) / 1440);
@@ -10,7 +12,9 @@ const night = s => Math.floor((mins(s) - 300) / 1440); // before 05:00 still bel
 const iso = n => new Date(n * 864e5).toISOString().slice(0, 10);
 const dow = n => (n + 4) % 7; // 0 = Sunday
 const bits = n => { let c = 0; for (; n; n &= n - 1) c++; return c; };
-const bitsBetween = (a, b) => { let m = 0; for (let d = a; d < b; d++) m |= 1 << (d - DAY0 - 11); return m; }; // Jan 12 = bit 0
+// Nights are kept as bits, 31 to a season: January trips count from Jan 12, February trips from Feb 1.
+const BASE = [DAY0 + 11, DAY0 + 31];
+const bitsBetween = (a, b, base) => { let m = 0; for (let d = a; d < b; d++) if (d >= base && d < base + 31) m |= 1 << (d - base); return m; };
 
 // US weekdays away. Leaving at or after 17:00, or landing before 09:00, costs no leave that day.
 function ptoDays(dep, arr) {
@@ -19,19 +23,6 @@ function ptoDays(dep, arr) {
   if (+arr.slice(11, 13) < 9) b--;
   for (let d = a; d <= b; d++) if (dow(d) % 6 && !HOLIDAYS.includes(iso(d))) n++;
   return n;
-}
-
-const MAINLAND = new Set('PEK PKX PVG SHA CAN SZX HRB HAK XIY CTU TFU CKG WUH CSX XMN HGH NKG TNA TAO DLC SHE CGQ TSN KMG FOC CGO NNG ZUH SYX JHG HFE KHN TYN SJW YNT WNZ NGB'.split(' '));
-const REGION = { HKG: 'HK', MFM: 'MO', ICN: 'KR', GMP: 'KR', PUS: 'KR', NRT: 'JP', HND: 'JP', KIX: 'JP', NGO: 'JP', FUK: 'JP', TPE: 'TW', TSA: 'TW', KHH: 'TW', SFO: 'US', LAX: 'US', SEA: 'US', JFK: 'US', EWR: 'US', DFW: 'US', DTW: 'US', ORD: 'US', BOS: 'US', IAD: 'US', HNL: 'US', YVR: 'CA', YYZ: 'CA', YUL: 'CA' };
-const region = a => REGION[a] || a;
-
-// 240-hour visa-free transit for US passports: in from one place, out to a different one, within ten days.
-function transitOk(t) {
-  const segs = t.legs.flatMap(l => l.segs);
-  const from = segs.find(s => MAINLAND.has(s[1]))?.[0];
-  const to = t.exit === 'HKG' ? 'HKG' : segs.filter(s => MAINLAND.has(s[0])).pop()?.[1];
-  const inn = t.legs[t.legs.length - 2], out = t.legs[t.legs.length - 1];
-  return !!from && !!to && region(from) !== region(to) && day(out.dep) - day(inn.arr) <= 10;
 }
 
 // One traveller: ticket, optional hop to Harbin, then the flight south.
@@ -47,15 +38,17 @@ function plan(t, k, m, exits) {
   if (!fits((k || inn).arr, m.dep, 3) || !fits(m.arr, home.dep, 5)) return null;
   stays.push(['HRB', at, night(m.dep)], ['SZX', night(m.arr), night(home.dep)]);
   if (stays.some(s => s[2] <= s[1])) return null;
+  const season = day(inn.arr) < DAY0 + 35 ? 0 : 1; // Harbin before or after Feb 5
   const x = exits[t.exit], extra = m.to === 'CAN' ? exits.CAN : { hrs: 0, usd: 0 }, mask = {};
-  for (const [c, a, b] of stays) mask[c] = (mask[c] || 0) | bitsBetween(a, b);
+  for (const [c, a, b] of stays) mask[c] = (mask[c] || 0) | bitsBetween(a, b, BASE[season]);
   const hop = m.pp + (k ? k.pp : 0), ground = x.usd + extra.usd;
-  const first = t.legs[0];
+  const first = t.legs[0], hrb = stays.find(s => s[0] === 'HRB');
   return {
     id: [t.id, k && k.id, m.id].filter(Boolean).join('~'), t, k, m, stays, mask, who: t.who, pax: t.pax,
     cash: t.price + (hop + ground) * t.pax, ground: ground * t.pax,
     hrs: t.legs.reduce((a, l) => a + l.min, 0) / 60 + m.min / 60 + (k ? k.min / 60 : 0) + x.hrs + extra.hrs,
-    pto: ptoDays(first.dep, home.arr), visaFree: transitOk(t), start: day(first.dep), end: day(home.arr),
+    pto: ptoDays(first.dep, home.arr), season, longest: Math.max(...t.legs.map(l => l.min)) / 60,
+    ice: Object.fromEntries(Object.entries(ICE).map(([y, d]) => [y, Math.max(0, Math.min(hrb[2], day(d) + 1) - hrb[1])])), hrb: hrb[2] - hrb[1], start: day(first.dep), end: day(home.arr),
     in: stays[0][1], out: night(home.dep), dates: first.dep.slice(5, 10) + '/' + home.dep.slice(5, 10),
   };
 }
@@ -68,17 +61,18 @@ function buildPlans(db) {
   return plans;
 }
 
-// Drop plans that another plan beats on both cash and hours with the same nights, flights and rights.
+// Drop plans that another plan beats on both cash and hours with the same nights and flights.
 function trim(list) {
   const by = new Map();
   for (const p of list) {
-    const key = [p.m.id, p.k ? p.k.id : '', p.t.exit, p.pto, p.visaFree, JSON.stringify(p.mask)].join('|');
+    const key = [p.m.id, p.k ? p.k.id : '', p.t.exit, p.pto, p.season, JSON.stringify(p.mask)].join('|');
     by.set(key, [...(by.get(key) || []), p]);
   }
   return [...by.values()].flatMap(g => g.filter(p => !g.some(q => q !== p && q.cash <= p.cash && q.hrs <= p.hrs && (q.cash < p.cash || q.hrs < p.hrs || q.id < p.id))));
 }
 
 const covered = (n, s, y) => {
+  if (n.season !== s.season || n.season !== y.season) return false;
   for (const c in n.mask) if (n.mask[c] & ~((s.mask[c] || 0) | (y.mask[c] || 0))) return false;
   const on = p => p.m === n.m && (!n.k || p.k === n.k);
   return on(s) || on(y);
@@ -93,13 +87,17 @@ function shown(p, n) {
 }
 const extras = (p, n) => shown(p, n).map(s => s[0]).filter(c => c !== 'HRB' && c !== 'SZX');
 
+// Date windows, set by when New York leaves: January, before Feb 13, Feb 13 to 15 (Presidents' Day weekend), later.
+const period = p => p.start < DAY0 + 31 ? 'jan' : p.start < DAY0 + 43 ? 'early' : p.start < DAY0 + 46 ? 'mid' : 'late';
+const iceYears = p => Object.values(p.ice).filter(n => n === p.hrb).length; // winters it was open on every Harbin evening
+
 function route(n, s, y) {
   const all = [s, n, y];
   return {
     id: all.map(p => p.id).join('_'), n, s, y, all,
     cash: n.cash + s.cash + y.cash, hours: n.hrs + s.hrs + y.hrs * y.pax,
     together: together(n, s, y), pto: n.pto, ptoS: s.pto,
-    extraS: extras(s, n), extraY: extras(y, n), usVisa: [n, s].filter(p => !p.visaFree).length,
+    extraS: extras(s, n), extraY: extras(y, n), when: period(n), ice: n.ice,
     start: Math.min(...all.map(p => p.start)), end: Math.max(...all.map(p => p.t.legs[p.t.legs.length - 1]).map(l => day(l.dep))),
   };
 }
@@ -119,8 +117,8 @@ function rank(plans, o) {
     }
     return [...best.values()].sort((a, b) => a.v - b.v);
   };
-  const N = prep(plans.NYC.filter(p => p.pto <= o.pto && nights(p, 'HRB') >= o.min && nights(p, 'SZX') >= o.min && (!o.visa || p.visaFree) && (o.when === 'any' || (o.when === 'mlk') === (p.start < DAY0 + 18))));
-  const S = prep(plans.SEA.filter(p => !o.visa || p.visaFree)), Y = prep(plans.SYD), found = new Map();
+  const N = prep(plans.NYC.filter(p => p.pto <= o.pto && nights(p, 'HRB') >= o.min && nights(p, 'SZX') >= o.min && p.longest <= o.leg && (!o.ice || iceYears(p) === 3) && (o.when === 'any' || o.when === period(p))));
+  const S = prep(plans.SEA.filter(p => p.longest <= o.leg)), Y = prep(plans.SYD), found = new Map();
   // One result per set of New York dates and extra cities. Sorted lists and a floor per result keep this quick.
   let top = Infinity;
   for (const n of N) {
@@ -128,6 +126,7 @@ function rank(plans, o) {
     const near = l => {
       const out = [];
       for (const x of l) {
+        if (x.p.season !== n.p.season) continue;
         let c = 0; for (let i = 0; i < 5; i++) c += bits(n.m[i] & x.m[i]);
         if (c < o.together || stayed(x.p) - len > o.more) continue;
         const e = extras(x.p, n.p);
@@ -167,7 +166,7 @@ function swaps(r, who, plans, o) {
   return out.sort((a, b) => score(a, o) - score(b, o)).filter(x => { const k = x[{ NYC: 'n', SEA: 's', SYD: 'y' }[who]].t.id; return !seen.has(k) && seen.add(k); });
 }
 
-const DEFAULTS = { rate: 20, wCash: 1, pto: 6, min: 2, together: 2, more: 3, wTog: .01, extra: 'any', when: 'any', visa: false };
+const DEFAULTS = { rate: 50, wCash: 1, pto: 8, min: 2, together: 2, more: 3, wTog: 50, extra: 'any', when: 'any', ice: false, leg: 26 };
 
 // Google Flights search for exactly these dates and airports (the tfs parameter is a small protobuf).
 function flightsUrl(legs, pax) {
