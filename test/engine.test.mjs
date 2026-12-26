@@ -65,8 +65,15 @@ test('filters hold and cash sort is ordered', () => {
   const o = { ...E.DEFAULTS, limit: 1e6 };
   for (const r of E.rank(plans, { ...o, extra: 'both' })) assert.ok(r.extraS.length && r.extraY.length);
   for (const r of E.rank(plans, { ...o, from: '2027-01-22', to: '2027-01-24' })) assert.ok(E.iso(r.n.start) >= '2027-01-22' && E.iso(r.n.start) <= '2027-01-24');
-  const cash = E.rank(plans, { ...o, rate: 0, wTog: 0, wPto: 0, wSouth: 0 });
+  const cash = E.rank(plans, { ...o, rate: 0, wTog: 0, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0 });
   cash.forEach((r, i) => i && assert.ok(cash[i - 1].cash <= r.cash));
+});
+test('each traveller can fly home from a different airport, Macau included', () => {
+  assert.ok(full.NYC.some(p => p.t.exit === 'MFM'));
+  assert.ok(routes.some(r => new Set(r.all.map(p => p.t.exit)).size > 1));
+  const m = E.rank(plans, { ...E.DEFAULTS, extra: 'MFM', limit: 1e6 });
+  assert.ok(m.length > 0);
+  for (const r of m) assert.ok(r.all.some(p => p.t.exit === 'MFM'), r.id);
 });
 test('ticket swaps keep both rules', () => {
   const r = routes[0];

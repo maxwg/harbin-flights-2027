@@ -12,7 +12,7 @@ const day = s => Math.floor(mins(s) / 1440);
 const night = s => Math.floor((mins(s) - 300) / 1440); // before 05:00 still belongs to the night before
 const iso = n => new Date(n * 864e5).toISOString().slice(0, 10);
 const dow = n => (n + 4) % 7; // 0 = Sunday
-const bits = n => { let c = 0; for (; n; n &= n - 1) c++; return c; };
+const bits = n => { n -= n >>> 1 & 0x55555555; n = (n & 0x33333333) + (n >>> 2 & 0x33333333); return Math.imul(n + (n >>> 4) & 0x0f0f0f0f, 0x01010101) >>> 24; };
 // Nights are kept as bits from Jan 10. A city has two words of 31 nights: 'HRB' then 'HRB+' (from Feb 10).
 const BIT0 = DAY0 + 9, wordBase = k => BIT0 + (k.endsWith('+') ? 31 : 0);
 const addNights = (mask, c, a, b) => { for (let d = a; d < b; d++) { const i = d - BIT0, k = i < 31 ? c : c + '+'; if (i >= 0 && i < 62) mask[k] = (mask[k] || 0) | 1 << (i % 31); } };
@@ -90,10 +90,10 @@ const covered = (n, s, y) => {
 };
 const together = (n, s, y) => { let c = 0; for (const k in n.mask) c += bits(n.mask[k] & (s.mask[k] || 0) & (y.mask[k] || 0)); return c; };
 
-// After New York leaves, anyone flying out of Hong Kong spends the extra nights there.
+// After New York leaves, anyone flying out of Hong Kong or Macau spends the extra nights there.
 function shown(p, n) {
   const out = p.stays.map(s => [...s]), z = out[out.length - 1];
-  if (p.who !== 'NYC' && p.t.exit === 'HKG' && z[2] > n.out && z[1] < n.out) { out.push([p.t.exit, n.out, z[2]]); z[2] = n.out; }
+  if (p.who !== 'NYC' && ['HKG', 'MFM'].includes(p.t.exit) && z[2] > n.out && z[1] < n.out) { out.push([p.t.exit, n.out, z[2]]); z[2] = n.out; }
   return out;
 }
 const extras = (p, n) => shown(p, n).map(s => s[0]).filter(c => c !== 'HRB' && c !== 'SZX');
@@ -115,15 +115,15 @@ const stayed = p => p.stays.reduce((a, s) => a + s[2] - s[1], 0);
 
 function rank(plans, o) {
   const nights = (p, c) => bits(p.mask[c] || 0) + bits(p.mask[c + '+'] || 0);
-  // Cost of one traveller's plan: cash, hours and US leave.
-  const w = p => p.cash * o.wCash + o.rate * p.hrs * p.pax + (p.who === 'SYD' ? 0 : o.wPto * p.pto) + (p.who === 'NYC' ? o.wSouth * Math.abs(p.south - 4) : 0);
-  const CITIES = ['HRB', 'SZX', 'PEK', 'PVG', 'ICN'].flatMap(c => [c, c + '+']), C = CITIES.length, num = new Map(), code = k => { if (!num.has(k)) num.set(k, num.size); return num.get(k); };
+  // Cost of one traveller's plan: cash, hours, US leave and a rough price for each night's room.
+  const w = p => p.cash * o.wCash + o.rate * p.hrs * p.pax + (p.who === 'SYD' ? 0 : o.wPto * p.pto) + (p.who === 'NYC' ? o.wSouth * Math.abs(p.south - 4) : 0) + o.wNight * stayed(p) * p.pax;
+  const CITIES = ['HRB', 'SZX', 'PEK', 'PVG', 'ICN'].flatMap(c => [c, c + '+']); const num = new Map(), code = k => { if (!num.has(k)) num.set(k, num.size); return num.get(k); };
   // Only the cheapest plan matters among those with the same nights, domestic flights and exit.
   const prep = l => {
     const best = new Map();
     for (const p of l) {
       const m = CITIES.map(c => p.mask[c] || 0), key = m.join() + p.m.id + (p.k ? p.k.id : '') + (p.t.exit === 'SZX' ? '' : p.t.exit) + p.dates, v = w(p), old = best.get(key);
-      if (!old || v < old.v) best.set(key, { p, v, m });
+      if (!old || v < old.v) best.set(key, { p, v, m, len: stayed(p) });
     }
     return [...best.values()].sort((a, b) => a.v - b.v);
   };
@@ -133,32 +133,37 @@ function rank(plans, o) {
   // One result per set of New York dates and extra cities. Sorted lists and a floor per result keep this quick.
   let top = Infinity;
   for (const n of N) {
-    const len = stayed(n.p);
+    const len = stayed(n.p), on = n.m.flatMap((m, i) => m ? [i] : []); // the words New York uses
+    // The lists are sorted by cost, so the first plan with a given overlap, flight and extra cities is the one to keep.
     const near = l => {
-      const out = [];
+      const out = [], had = new Set();
       for (const x of l) {
-        let c = 0; for (let i = 0; i < C; i++) c += bits(n.m[i] & x.m[i]);
-        if (c < o.together || stayed(x.p) - len > o.more) continue;
-        const e = extras(x.p, n.p);
-        out.push({ p: x.p, v: x.v, m: x.m, e, on: x.p.m === n.p.m && (!n.p.k || x.p.k === n.p.k), key: code('e' + e) });
+        if (x.len - len > o.more) continue;
+        let c = 0; for (const i of on) c += bits(n.m[i] & x.m[i]);
+        if (c < o.together) continue;
+        const e = extras(x.p, n.p), same = on.map(i => n.m[i] & x.m[i]).join() + '|' + e + '|' + (x.p.m === n.p.m) + (!n.p.k || x.p.k === n.p.k) + (o.extra === x.p.t.exit);
+        if (had.has(same)) continue;
+        had.add(same);
+        out.push({ p: x.p, v: x.v, m: x.m, e, c, d: x.p.m === n.p.m ? 0 : o.wSplit, on: x.p.m === n.p.m && (!n.p.k || x.p.k === n.p.k), key: code('e' + e) });
       }
       return out;
     };
-    const nk = code(n.p.dates) * 1e8, Ss = near(S), Ys = near(Y), slack = o.wTog * 16;
+    const nk = code(n.p.dates) * 1e8, Ss = near(S), Ys = near(Y), slack = o.wTog * len;
     for (const s of Ss) for (const y of Ys) {
       if (o.limit === 1 && n.v + s.v + y.v - slack >= top) break;
       if (!s.on && !y.on) continue;
       if (o.extra !== 'any') {
         const a = s.e.length, b = y.e.length;
-        if (o.extra === 'some' ? !(a || b) : o.extra === 'both' ? !(a && b) : !(s.e.includes(o.extra) || y.e.includes(o.extra))) continue;
+        if (o.extra === 'some' ? !(a || b) : o.extra === 'both' ? !(a && b) : !(s.e.includes(o.extra) || y.e.includes(o.extra) || [n.p, s.p, y.p].some(p => p.t.exit === o.extra))) continue;
       }
       const v = n.v + s.v + y.v, key = nk + s.key * 1e4 + y.key, old = found.get(key);
-      if (old && old.v <= v - slack) continue;
+      // Nights with all four can't exceed what either companion shares with New York.
+      if (Math.min(s.c, y.c) < o.together || old && old.v <= v + s.d + y.d - o.wTog * Math.min(s.c, y.c)) continue;
       let ok = true, c = 0;
-      for (let i = 0; i < C; i++) { if (n.m[i] & ~(s.m[i] | y.m[i])) { ok = false; break; } c += bits(n.m[i] & s.m[i] & y.m[i]); }
+      for (const i of on) { if (n.m[i] & ~(s.m[i] | y.m[i])) { ok = false; break; } c += bits(n.m[i] & s.m[i] & y.m[i]); }
       if (!ok || c < o.together) continue;
-      // At the same price, more nights together wins, then an even split between the two cities.
-      const f = v - c * o.wTog + Math.abs(n.hrb - n.szx) * .001;
+      // At the same price, more nights together wins, then an even split between the two cities. Not sharing the flight south costs extra.
+      const f = v - c * o.wTog + s.d + y.d + Math.abs(n.hrb - n.szx) * .001;
       if (!old || f < old.v) { found.set(key, { v: f, n: n.p, s: s.p, y: y.p }); if (f < top) top = f; }
     }
   }
@@ -176,7 +181,7 @@ function swaps(r, who, plans, o) {
   return out.sort((a, b) => score(a, o) - score(b, o)).filter(x => { const k = x[{ NYC: 'n', SEA: 's', SYD: 'y' }[who]].t.id; return !seen.has(k) && seen.add(k); });
 }
 
-const DEFAULTS = { rate: 50, wCash: 1, pto: 8, min: 2, together: 2, more: 3, wTog: 50, wPto: 100, wSouth: 150, south: 3, southMax: 9, extra: 'any', from: '', to: '', leg: 26 };
+const DEFAULTS = { rate: 50, wCash: 1, pto: 8, min: 2, together: 2, more: 3, wTog: 50, wPto: 100, wSouth: 150, wNight: 40, wSplit: 150, south: 3, southMax: 9, extra: 'any', from: '', to: '', leg: 26 };
 
 // Google Flights search for exactly these dates and airports (the tfs parameter is a small protobuf).
 function flightsUrl(legs, pax) {
