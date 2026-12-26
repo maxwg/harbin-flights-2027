@@ -170,7 +170,7 @@ const seen = [...new Set(db.tickets.flatMap(t => [t.stop, t.enter, t.exit]))].fi
 $('f-extra').insertAdjacentHTML('beforeend', seen.map(c => `<option value="${c}">${CITY[c]}${c === 'HKG' || c === 'MFM' ? ', or fly home from there' : ''}</option>`).join(''));
 $('keys').innerHTML = ['HRB', 'SZX', ...seen].map(c => `<span style="--c:var(--${c})">${STAY[c]}</span>`).join('') + '<em style="font-style:normal" class="dim">Rows: Seattle, New York, Sydney</em>';
 const opts = () => { const s = $('f-sort').value, rate = +$('f-rate').value, [from = '', to = ''] = $('f-when').value.split(','), plain = s === 'cash' || s === 'hours' || s === 'together';
-  return { ...DEFAULTS, sort: s, rate: s === 'cash' ? .01 : s === 'hours' ? 100 : rate, wCash: s === 'hours' ? .01 : 1, wPto: plain ? 0 : DEFAULTS.wPto, wSouth: plain ? 0 : DEFAULTS.wSouth, wNight: plain ? 0 : DEFAULTS.wNight, wSplit: plain ? 0 : DEFAULTS.wSplit, wTog: s === 'together' ? 1e5 : plain ? .01 : DEFAULTS.wTog, more: +$('f-more').value, show: rate, pto: +$('f-pto').value, min: +$('f-min').value, ...($('f-south').value === '4' ? { south: 4, southMax: 4 } : { south: +$('f-south').value }), together: +$('f-tog').value, extra: $('f-extra').value, from, to, leg: +$('f-leg').value, limit: 1e6 }; };
+  return { ...DEFAULTS, sort: s, fees: s !== 'cash', syd: s === 'hours' ? 1 : DEFAULTS.syd, rate: s === 'cash' ? .01 : s === 'hours' ? 100 : rate, wCash: s === 'hours' ? .01 : 1, wPto: plain ? 0 : DEFAULTS.wPto, wSouth: plain ? 0 : DEFAULTS.wSouth, wNight: plain ? 0 : DEFAULTS.wNight, wSplit: plain ? 0 : DEFAULTS.wSplit, wTog: s === 'together' ? 1e5 : plain ? .01 : DEFAULTS.wTog, more: +$('f-more').value, show: rate, pto: +$('f-pto').value, min: +$('f-min').value, ...($('f-south').value === '4' ? { south: 4, southMax: 4 } : { south: +$('f-south').value }), together: +$('f-tog').value, extra: $('f-extra').value, from, to, leg: +$('f-leg').value, limit: 1e6 }; };
 
 const GOOD = { min: 3, together: 4, south: 3 }, usHours = r => r.n.hrs + r.s.hrs, leaves = r => iso(r.n.start);
 let days = [], metric = 'cash';
@@ -179,10 +179,12 @@ function makePicks() {
   // Best trip for each day New York can leave.
   const by = new Map();
   for (const r of rank(plans, { ...DEFAULTS, ...GOOD, pto: 9, rate, limit: 1e6 })) if (!by.has(leaves(r))) by.set(leaves(r), r);
+  const pick = top({ together: 8, south: 4, southMax: 4, leg: 22, pto: 7 }) || top({});
+  if (pick) by.set(leaves(pick), pick);
   const k = [...by.keys()].sort(); days = [];
   for (let d = day(k[0]); d <= day(k[k.length - 1]); d++) days.push([iso(d), by.get(iso(d))]);
   const lowPto = Math.min(...days.filter(d => d[1]).map(d => d[1].pto));
-  picksList = [['Our pick', top({ together: 6, south: 4, southMax: 4, leg: 22, pto: 7 }) || top({}), r => `${half(r.n.south)} in Shenzhen and Guangzhou`], ['Lowest cost', top({ rate: .01, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01 }), r => `${r.pto} PTO days for New York`],
+  picksList = [['Our pick', pick, r => `${half(r.n.south)} in Shenzhen and Guangzhou`], ['Lowest cost', top({ rate: .01, fees: false, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01 }), r => `${r.pto} PTO days for New York`],
     ['Fastest from the US', top({ rate: 250 }), r => `New York ${hm(r.n.hrs)} in total`], ['Fewest PTO days', top({ pto: lowPto, wPto: 400 }), r => `${r.pto} for New York, ${r.ptoS} for Seattle`],
     ['Most time together', top({ wTog: 1e4 }), r => nn(r.together)]].filter((p, i, a) => p[1] && a.findIndex(q => q[1] && q[1].id === p[1].id) === i);
   return picksList[0][1];

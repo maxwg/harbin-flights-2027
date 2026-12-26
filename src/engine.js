@@ -73,6 +73,8 @@ function buildPlans(db) {
   return plans;
 }
 
+// Known checked bag fees count when comparing plans, but not in the price shown.
+const cost = p => p.cash + (p.t.fee || 0);
 // Drop plans that another plan beats on both cash and hours with the same nights and flights.
 function trim(list) {
   const by = new Map();
@@ -80,7 +82,7 @@ function trim(list) {
     const key = [p.m.id, p.k ? p.k.id : '', p.t.exit, p.pto, JSON.stringify(p.mask)].join('|');
     by.set(key, [...(by.get(key) || []), p]);
   }
-  return [...by.values()].flatMap(g => g.filter(p => !g.some(q => q !== p && q.cash <= p.cash && q.hrs <= p.hrs && (q.cash < p.cash || q.hrs < p.hrs || q.id < p.id))));
+  return [...by.values()].flatMap(g => g.filter(p => !g.some(q => q !== p && cost(q) <= cost(p) && q.hrs <= p.hrs && (cost(q) < cost(p) || q.hrs < p.hrs || q.id < p.id))));
 }
 
 const covered = (n, s, y) => {
@@ -109,14 +111,14 @@ function route(n, s, y) {
     start: Math.min(...all.map(p => p.start)), end: Math.max(...all.map(p => p.t.legs[p.t.legs.length - 1]).map(l => day(l.dep))),
   };
 }
-const score = (r, o) => r.cash + o.rate * r.hours;
+const score = (r, o) => r.cash + o.rate * (r.hours - (1 - o.syd) * r.y.hrs * r.y.pax);
 
 const stayed = p => p.stays.reduce((a, s) => a + s[2] - s[1], 0);
 
 function rank(plans, o) {
   const nights = (p, c) => bits(p.mask[c] || 0) + bits(p.mask[c + '+'] || 0);
   // Cost of one traveller's plan: cash, hours, US leave and a rough price for each night's room.
-  const w = p => p.cash * o.wCash + o.rate * p.hrs * p.pax + (p.who === 'SYD' ? 0 : o.wPto * p.pto) + (p.who === 'NYC' ? o.wSouth * Math.abs(p.south - 4) : 0) + o.wNight * stayed(p) * p.pax;
+  const w = p => (o.fees ? cost(p) : p.cash) * o.wCash + o.rate * (p.who === 'SYD' ? o.syd : 1) * p.hrs * p.pax + (p.who === 'SYD' ? 0 : o.wPto * p.pto) + (p.who === 'NYC' ? o.wSouth * Math.abs(p.south - 4) : 0) + o.wNight * stayed(p) * p.pax;
   const CITIES = ['HRB', 'SZX', 'PEK', 'PVG', 'ICN'].flatMap(c => [c, c + '+']); const num = new Map(), code = k => { if (!num.has(k)) num.set(k, num.size); return num.get(k); };
   // Only the cheapest plan matters among those with the same nights, domestic flights and exit.
   // New York's exit only matters when filtering for that city.
@@ -124,7 +126,7 @@ function rank(plans, o) {
     const best = new Map();
     for (const p of l) {
       const m = CITIES.map(c => p.mask[c] || 0), key = m.join() + p.m.id + (p.k ? p.k.id : '') + (exits.includes(p.t.exit) ? p.t.exit : '') + p.dates, v = w(p), old = best.get(key);
-      if (!old || v < old.v) best.set(key, { p, v, m, len: stayed(p) });
+      if (!old || v < old.v) best.set(key, { p, v, m, len: stayed(p), ex: new Map() });
     }
     return [...best.values()].sort((a, b) => a.v - b.v);
   };
@@ -133,6 +135,7 @@ function rank(plans, o) {
   const S = prep(plans.SEA.filter(p => p.longest <= o.leg), ['HKG', 'MFM']), Y = prep(plans.SYD, ['HKG', 'MFM']), found = new Map();
   // One result per set of New York dates and extra cities. Sorted lists and a floor per result keep this quick.
   let top = Infinity;
+  const memo = new Map(); // New York plans with the same nights and flights share their companions
   for (const n of N) {
     const len = stayed(n.p), on = n.m.flatMap((m, i) => m ? [i] : []); // the words New York uses
     // The lists are sorted by cost, so the first plan with a given overlap, flight and extra cities is the one to keep.
@@ -142,16 +145,23 @@ function rank(plans, o) {
         if (x.len - len > o.more) continue;
         let c = 0; for (const i of on) c += bits(n.m[i] & x.m[i]);
         if (c < o.together) continue;
-        const e = extras(x.p, n.p), same = on.map(i => n.m[i] & x.m[i]).join() + '|' + e + '|' + (x.p.m === n.p.m) + (!n.p.k || x.p.k === n.p.k) + (o.extra === x.p.t.exit);
+        let ex = x.ex.get(n.p.out);
+        if (!ex) { const e = extras(x.p, n.p); x.ex.set(n.p.out, ex = { e, key: code('e' + e) }); }
+        let same = ex.key + (x.p.m === n.p.m ? 'm' : '') + (!n.p.k || x.p.k === n.p.k ? 'k' : '') + (o.extra === x.p.t.exit ? 'x' : '');
+        for (const i of on) same += ',' + (n.m[i] & x.m[i]);
         if (had.has(same)) continue;
         had.add(same);
-        out.push({ p: x.p, v: x.v, m: x.m, e, c, d: x.p.m === n.p.m ? 0 : o.wSplit, on: x.p.m === n.p.m && (!n.p.k || x.p.k === n.p.k), key: code('e' + e) });
+        out.push({ p: x.p, v: x.v, m: x.m, e: ex.e, c, d: x.p.m === n.p.m ? 0 : o.wSplit, on: x.p.m === n.p.m && (!n.p.k || x.p.k === n.p.k), key: ex.key });
       }
       return out;
     };
-    const nk = code(n.p.dates) * 1e8, Ss = near(S), Ys = near(Y), slack = o.wTog * len;
-    for (const s of Ss) for (const y of Ys) {
-      if (o.limit === 1 && n.v + s.v + y.v - slack >= top) break;
+    const same = [n.m, n.p.m.id, n.p.k ? n.p.k.id : '', n.p.out, len].join('|');
+    if (!memo.has(same)) memo.set(same, [near(S), [...Map.groupBy(near(Y), y => y.key).values()]]);
+    const nk = code(n.p.dates) * 1e8, [Ss, Ys] = memo.get(same), slack = o.wTog * len;
+    for (const s of Ss) for (const group of Ys) for (const y of group) {
+      // Everything after this in the group costs more, so stop once it can't win.
+      const low = n.v + s.v + y.v - slack, had = o.limit === 1 ? top : found.get(nk + s.key * 1e4 + y.key)?.v;
+      if (low >= had) break;
       if (!s.on && !y.on) continue;
       if (o.extra !== 'any') {
         const a = s.e.length, b = y.e.length;
@@ -182,7 +192,8 @@ function swaps(r, who, plans, o) {
   return out.sort((a, b) => score(a, o) - score(b, o)).filter(x => { const k = x[{ NYC: 'n', SEA: 's', SYD: 'y' }[who]].t.id; return !seen.has(k) && seen.add(k); });
 }
 
-const DEFAULTS = { rate: 50, wCash: 1, pto: 8, min: 2, together: 2, more: 3, wTog: 50, wPto: 100, wSouth: 150, wNight: 40, wSplit: 150, south: 3, southMax: 9, extra: 'any', from: '', to: '', leg: 26 };
+// syd: an hour of Sydney's travel counts for less, since short trips matter most from the US.
+const DEFAULTS = { rate: 50, syd: .4, wCash: 1, fees: true, pto: 8, min: 2, together: 2, more: 3, wTog: 50, wPto: 100, wSouth: 150, wNight: 40, wSplit: 150, south: 3, southMax: 9, extra: 'any', from: '', to: '', leg: 26 };
 
 // Google Flights search for exactly these dates and airports (the tfs parameter is a small protobuf).
 function flightsUrl(legs, pax) {
