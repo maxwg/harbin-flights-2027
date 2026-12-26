@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harbin and Shenzhen flights</title>
+<meta name="claude:search" content="Flight planner for a group of four flying from Seattle, New York and Sydney to Harbin and Shenzhen in January 2027. Shows the best trips, a day-by-day timeline, booking links for each traveller, and a ranked, filterable table of every valid fare combination. Plain white page with blue and red timeline bars.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#12161d,#eef1f5);--dim:light-dark(#59616e,#a0a9b6);--line:light-dark(#dfe3e8,#2a303a);--soft:light-dark(#f4f6f8,#171c24);--ice:light-dark(#1f56d8,#7ea6ff);--iceBg:light-dark(#d9e5ff,#203664);--red:light-dark(#c2321c,#ff8f79);--redBg:light-dark(#ffdfd8,#5a2319);--mid:light-dark(#e6e2f7,#38335a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+main,header,footer{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4.2vw,42px);line-height:1.08;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:22px;font-weight:600;letter-spacing:-.01em}h3{font-size:16px;font-weight:600}
+a{color:var(--ice);text-underline-offset:3px}.dim{color:var(--dim)}small,.sm{font-size:14px}
+header{padding-block:clamp(28px,5vw,56px) 28px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+section{padding-block:36px;border-top:1px solid var(--line)}
+button,select{font:inherit;color:inherit;min-height:44px}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+#picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;padding-bottom:36px}
+#picks button{text-align:start;padding:16px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer;display:grid;gap:2px;align-content:start}
+#picks button:hover{background:var(--soft)}#picks [aria-pressed=true]{border-color:var(--ice);box-shadow:inset 0 0 0 1px var(--ice)}
+#picks b{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.head{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:baseline}
+dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin:14px 0 0}dl div{display:flex;gap:7px;align-items:baseline}dt{color:var(--dim);font-size:14px}dd{margin:0;font-weight:600}
+.tl{margin:28px 0 8px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px 12px;align-items:center}
+.track{position:relative;height:34px;background:var(--soft);border-radius:6px;overflow:hidden}
+.track i{position:absolute;inset-block:0;font-style:normal;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;border-inline-end:2px solid var(--bg)}
+.fly{background:var(--ink)}.est{background:repeating-linear-gradient(135deg,var(--ink) 0 4px,var(--dim) 4px 8px)}.HRB{background:var(--iceBg);color:light-dark(#123a9c,#cfdeff)}.SZX{background:var(--redBg);color:light-dark(#8e2110,#ffd3ca)}.PEK,.PVG{background:var(--mid)}
+.days{position:relative;height:20px;font-size:13px;color:var(--dim)}.days span{position:absolute;transform:translateX(-50%)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:24px}.key span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:2px;margin-inline-end:6px;background:var(--ink)}.key .e::before{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,var(--dim) 3px 6px)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 32px;border-top:1px solid var(--line);padding-top:24px}
+.who article{display:grid;gap:12px;align-content:start}.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.who .all{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px}.all .row{align-items:center;flex-wrap:wrap}.all .row>div{flex:1 1 260px}.all .btn{min-width:210px}
+.leg{display:grid;gap:1px}.leg b{font-weight:500}
+select{width:100%;padding:0 34px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg) linear-gradient(45deg,transparent 50%,currentColor 50%) no-repeat right 18px center/6px 6px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-repeat:no-repeat;background-position:right 18px center,right 12px center;background-size:6px 6px;appearance:none;text-overflow:ellipsis}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:none;text-decoration:none;color:inherit;font-weight:500;cursor:pointer}.btn:hover{background:var(--soft)}
+.go{background:var(--ice);border-color:var(--ice);color:var(--bg)}.go:hover{background:var(--ink)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;margin:18px 0}label{display:grid;gap:4px;font-size:14px;color:var(--dim)}label select{font-size:16px;color:var(--ink)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:15px}.chk input{width:20px;height:20px;accent-color:var(--ice);margin:0}
+table{width:100%;border-collapse:collapse}th{font-weight:500;font-size:14px;color:var(--dim);text-align:start}th,td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:start}
+.n{text-align:end}tbody tr{cursor:pointer}tbody tr:hover,tr[aria-current]{background:var(--soft)}tr[aria-current] td:first-child{color:var(--ice)}
+td button{all:unset;cursor:pointer;font-weight:600}td:first-child,td.n{white-space:nowrap}td button:focus-visible{outline:2px solid var(--ice)}
+#more{margin-top:18px}.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px;margin-top:18px}.notes p{margin-top:4px;font-size:15px}
+footer{padding-block:0 48px}
+@media(max-width:700px){.tl{grid-template-columns:minmax(0,1fr);gap:3px}.tl .lab{margin-top:8px}#picks b{font-size:24px}#picks button{padding:12px}}
+@media(max-width:860px){thead{display:none}tbody tr{display:flex;flex-wrap:wrap;gap:0 14px;padding-block:12px;border-bottom:1px solid var(--line)}td{border:0;padding:0}td:first-child{flex:1}td.n{font-size:14px;color:var(--dim)}td.n::before{content:attr(data-l) " "}td.cash{order:-1;font-size:16px;color:var(--ink)}td:first-child{order:-2}td.cash::before{content:none}td.wide{flex:1 0 100%}td.home{display:none}}
+@media print{#picks,.filters,.chk,#more,.btn,select{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Harbin + Shenzhen, January 2027</h1>
+  <p class="dim sm">Seattle, New York, Sydney ×2<br>Last updated <time id="updated"></time></p>
+</header>
+<main>
+  <div id="picks" role="group" aria-label="Best trips"></div>
+  <section id="trip" aria-live="polite" style="scroll-margin-top:8px"></section>
+  <section>
+    <div class="head"><h2>All routes</h2><p class="dim sm" id="count"></p></div>
+    <div class="filters">
+      <label>Sort by<select id="f-sort"><option value="value">Cash + time</option><option value="cash">Lowest cash</option><option value="hours">Least travel</option><option value="nyc">Fastest for New York</option></select></label>
+      <label>Dates (US)<select id="f-window"></select></label>
+      <label>US PTO, up to<select id="f-pto"><option>5</option><option>6</option><option>7</option><option selected>8</option></select></label>
+      <label>Meet first in<select id="f-city"></select></label>
+      <label>Fly home from<select id="f-exit"><option value="any">Any airport</option><option value="SZX">Shenzhen only</option><option value="visa">US visa-free transit</option></select></label>
+      <label>Nights in each city<select id="f-min"><option value="2">2 or more</option><option value="3">3 or more</option><option value="4">4 or more</option></select></label>
+      <label>Value of time<select id="f-rate"><option value="0">$0/hr</option><option value="10">$10/hr</option><option value="20" selected>$20/hr</option><option value="30">$30/hr</option><option value="50">$50/hr</option></select></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="f-all">Show every fare combination, not just the best for each set of dates</label>
+    <table><thead><tr><th>Dates</th><th>Nights</th><th>Home from</th><th class="n">PTO</th><th class="n">NYC travel</th><th class="n">Group travel</th><th class="n">Cash + time</th><th class="n">Cash, all 4</th></tr></thead><tbody id="rows"></tbody></table>
+    <button class="btn" id="more">Show more</button>
+  </section>
+  <section>
+    <h2>Before you book</h2>
+    <div class="notes" id="notes"></div>
+  </section>
+</main>
+<footer class="dim sm"><p id="method"></p></footer>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+{
+/*ENGINE*/
+const db = JSON.parse(document.getElementById('data').textContent);
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const usd = n => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
+const hm = h => { const m = Math.round(h * 60); return `${Math.floor(m / 60)}h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') + 'm' : ''}`; };
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const md = s => `${MON[+s.slice(5, 7) - 1]} ${+s.slice(8, 10)}`;
+const when = s => `${DAY[dow(day(s))]} ${md(s)}${s.length > 10 ? ', ' + s.slice(11, 16) : ''}`;
+const span = (a, b) => `${md(a)} – ${a.slice(5, 7) === b.slice(5, 7) ? +b.slice(8, 10) : md(b)}`;
+const CITY = { HRB: 'Harbin', PEK: 'Beijing', PVG: 'Shanghai', SZX: 'Shenzhen' }, WHO = { SEA: 'Seattle', NYC: 'New York', SYD: 'Sydney ×2' };
+const nights = r => [r.city && [r.meetN, CITY[r.city]], [r.harbin, 'Harbin'], [r.shenzhen, 'Shenzhen']].filter(Boolean).map(x => x.join(' ')).join(', ');
+
+const all = buildRoutes(db), byId = new Map(all.map(r => [r.id, r]));
+let sel, shown = 12, table = [];
+
+const windows = [...new Set(all.map(r => r.s.out.dep.slice(0, 10) + '|' + r.s.home.dep.slice(0, 10)))].sort();
+$('f-window').innerHTML = '<option value="any">Any dates</option>' + windows.map(w => `<option value="${w}">${span(...w.split('|'))}</option>`).join('');
+const cities = [...new Set(all.map(r => r.city).filter(Boolean))].sort();
+$('f-city').innerHTML = '<option value="any">Anywhere</option><option value="none">Harbin (no stop)</option>' + cities.map(c => `<option value="${c}">${CITY[c]}</option>`).join('');
+
+const opts = () => ({ ...DEFAULTS, sort: $('f-sort').value, window: $('f-window').value, pto: +$('f-pto').value, city: $('f-city').value, exit: $('f-exit').value, minH: +$('f-min').value, minS: +$('f-min').value, rate: +$('f-rate').value });
+
+function picks() {
+  const top = o => rank(all, { ...DEFAULTS, rate: +$('f-rate').value, ...o })[0];
+  const list = [['Best overall', top({}), r => `${hm(r.hours)} group travel`], ['Lowest cash', top({ sort: 'cash' }), r => `${hm(r.hours)} group travel`],
+    ['Fewest PTO days', top({ pto: Math.min(...all.map(r => r.pto)), minH: 3, minS: 3 }), r => `${r.pto} US PTO days`], ['With a third city', top({ city: 'some' }), r => `Meet in ${CITY[r.city]}`]];
+  $('picks').innerHTML = list.filter(p => p[1]).map(([t, r, f]) => `<button data-id="${r.id}" aria-pressed="${r.id === sel}"><span class="sm dim">${t}</span><b>${usd(r.cash)}</b><span class="sm">${span(r.start, r.end)}</span><span class="sm dim">${f(r)}</span></button>`).join('');
+  return list[0][1];
+}
+
+// Timeline positions are in China time, in days since the Unix epoch.
+const at = (s, noon) => day(s) + (s.length > 10 ? (+s.slice(11, 13) + +s.slice(14, 16) / 60) / 24 : noon);
+function timeline(r) {
+  const T = [r.s, r.n, r.y].map(f => {
+    const a = at(f.out.arr, .6), b = at(f.home.dep, .5);
+    return { f, a, d: a - f.out.hrs / 24, b, e: b + f.home.hrs / 24 };
+  });
+  const lo = Math.floor(Math.min(...T.map(t => t.d))), hi = Math.ceil(Math.max(...T.map(t => t.e))), w = hi - lo;
+  const bar = (a, b, c, t = '', tip = t) => `<i class="${c}" title="${esc(tip)}" style="left:${(a - lo) / w * 100}%;width:${(b - a) / w * 100}%">${esc(t)}</i>`;
+  const md1 = at(r.m.dep, .7), md2 = md1 + r.m.hrs / 24;
+  let h = '<span class="lab"></span><div class="days">';
+  for (let d = lo; d < hi; d += w > 13 ? 2 : 1) h += `<span style="left:${(d - lo + .5) / w * 100}%">${+iso(d).slice(8)}</span>`;
+  h += '</div>';
+  for (const t of T) {
+    let mid = '';
+    if (r.k) { const k1 = at(r.k.dep, .4), k2 = k1 + r.k.hrs / 24; mid = bar(t.a, k1, r.city, CITY[r.city]) + bar(k1, k2, 'fly', '', r.k.flights) + bar(k2, md1, 'HRB', 'Harbin'); }
+    else mid = bar(t.a, md1, 'HRB', 'Harbin');
+    h += `<span class="lab sm">${WHO[t.f.who]}</span><div class="track">${bar(t.d, t.a, t.f.out.estimated ? 'est' : 'fly', '', t.f.out.flights)}${mid}${bar(md1, md2, 'fly', '', r.m.flights)}${bar(md2, t.b, 'SZX', 'Shenzhen')}${bar(t.b, t.e, t.f.home.estimated ? 'est' : 'fly', '', t.f.home.flights)}</div>`;
+  }
+  const est = T.some(t => t.f.home.estimated || t.f.out.estimated);
+  return `<div class="tl">${h}</div><p class="key sm dim"><span>In transit</span>${est ? '<span class="e">In transit, clock to confirm</span>' : ''}<em style="font-style:normal">January dates, China time</em></p>`;
+}
+
+const legLine = (l, title, a, b) => `<div class="leg"><span class="sm dim">${title}</span><b>${esc(l.flights)}${l.via ? ` via ${esc(l.via)}` : l.rail || /confirm/.test(l.flights) ? '' : ', nonstop'}</b><span class="sm">${when(a)} → ${when(b)} · ${l.estimated ? 'about ' : ''}${hm(l.hrs)}</span></div>`;
+
+function trip() {
+  const r = byId.get(sel); if (!r) return;
+  const swap = (who, key) => {
+    const cur = r[key], list = all.filter(x => ['s', 'n', 'y', 'k', 'm'].every(q => q === key || x[q] === r[q])).sort((a, b) => a.cash - b.cash);
+    if (list.length < 2) return '';
+    return `<select class="swap" id="swap-${who}" aria-label="Other fares for ${WHO[who]}">${list.map(x => { const f = x[key], c = x.cash - r.cash, h = (x.hours - r.hours) / f.pax;
+      return `<option value="${x.id}"${f === cur ? ' selected' : ''}>${f === cur ? 'This fare' : `${c > 0 ? '+' : ''}${c ? usd(c) : 'Same price'}, ${h > 0 ? '+' : '−'}${hm(Math.abs(h))}`}: ${md(f.out.dep)}, ${esc(f.out.flights)}, home ${f.exit}</option>`; }).join('')}</select>`;
+  };
+  const card = key => { const f = r[key], x = db.exits[f.exit], p = r.people.find(p => p.who === f.who);
+    return `<article><div class="row"><h3>${WHO[f.who]}</h3><b>${usd(f.price)}</b></div>
+      ${legLine(f.out, `To ${CITY[f.enter]}`, f.out.dep, f.out.arr)}${legLine(f.home, `Home from ${x.name} (${f.exit})`, f.home.dep, f.home.arr)}
+      <p class="sm dim">${esc(f.airline)}. ${hm(p.hrs)} door to door${f.who === 'SYD' ? ' each' : `, ${f.who === 'SEA' ? r.ptoS : r.ptoN} PTO days`}.</p>
+      ${swap(f.who, key)}<a class="btn go" href="${esc(f.url)}" target="_blank" rel="noopener">Check on Google Flights</a></article>`; };
+  const shared = [r.k, r.m].filter(Boolean).map(l => `<div class="row"><div>${legLine(l, `${CITY[l.from]} to ${CITY[l.to]}, all four`, l.dep, l.arr)}</div><b>${l.estimated ? 'about ' : ''}${usd(l.price)}</b>${l.url ? `<a class="btn go" href="${esc(l.url)}" target="_blank" rel="noopener">${l.rail ? 'Check on 12306' : 'Check on Google Flights'}</a>` : ''}</div>`).join('');
+  $('trip').innerHTML = `<div class="head"><h2>${span(r.start, r.end)}: ${nights(r)}</h2><button class="btn" id="copy">Copy trip</button></div>
+    <dl><div><dt>Cash, all 4</dt><dd>${usd(r.cash)}</dd></div><div><dt>Group travel</dt><dd>${hm(r.hours)}</dd></div><div><dt>US PTO</dt><dd>${r.ptoS === r.ptoN ? r.ptoS : `${r.ptoS} Seattle, ${r.ptoN} New York`}</dd></div>${r.gap ? `<div><dt>First to last arrival</dt><dd>${r.gap} night${r.gap > 1 ? 's' : ''}</dd></div>` : ''}<div><dt>US visa</dt><dd>${r.usVisa ? 'Needed' + (r.usVisa === 1 ? ' for ' + (transitOk(r.s) ? 'New York' : 'Seattle') : '') : 'Visa-free transit possible'}</dd></div></dl>
+    ${timeline(r)}<div class="who">${['s', 'n', 'y'].map(card).join('')}<article class="all">${shared}${r.exits.some(e => db.exits[e].usd) ? `<p class="sm dim">The total includes about ${usd(r.ground - (r.k?.rail ? r.k.price : 0))} for trains to ${r.exits.filter(e => db.exits[e].usd).map(e => db.exits[e].name).join(' and ')} airport.</p>` : ''}</article></div>`;
+}
+
+function rows() {
+  const o = opts(), full = rank(all, o);
+  table = $('f-all').checked ? full : bestPerShape(full);
+  $('count').textContent = table.length === full.length ? `${full.length} routes` : `${table.length} date patterns, from ${full.length.toLocaleString('en-US')} valid combinations`;
+  $('rows').innerHTML = table.slice(0, shown).map(r => `<tr data-id="${r.id}"${r.id === sel ? ' aria-current="true"' : ''}><td><button>${span(r.start, r.end)}</button></td><td class="wide">${nights(r)}</td><td class="home">${r.exits.map(e => db.exits[e].name).join(', ')}</td><td class="n" data-l="PTO">${r.pto}</td><td class="n" data-l="NYC travel">${hm(r.people[1].hrs)}</td><td class="n" data-l="Group travel">${hm(r.hours)}</td><td class="n" data-l="Cash + time">${usd(score(r, o))}</td><td class="n cash"><b>${usd(r.cash)}</b></td></tr>`).join('') || '<tr><td colspan="8">No routes match. Raise the PTO limit or lower the nights.</td></tr>';
+  $('more').hidden = table.length <= shown;
+}
+
+function choose(id, scroll) {
+  sel = id; picks(); trip(); rows();
+  try { history.replaceState(null, '', '#' + id); } catch {}
+  if (scroll) $('trip').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+}
+
+$('updated').dateTime = db.meta.updated;
+$('updated').textContent = db.meta.updatedLabel;
+$('notes').innerHTML = db.notes.map(n => `<div><h3>${esc(n.title)}</h3><p>${esc(n.text)}${n.url ? ` <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.link)}</a>` : ''}</p></div>`).join('');
+$('method').textContent = db.meta.method;
+
+$('picks').onclick = e => { const b = e.target.closest('[data-id]'); if (b) choose(b.dataset.id); };
+$('rows').onclick = e => { const b = e.target.closest('[data-id]'); if (b) choose(b.dataset.id, true); };
+$('trip').onchange = e => { if (e.target.matches('.swap')) { const i = e.target.id; choose(e.target.value); $(i)?.focus(); } };
+$('trip').onclick = async e => {
+  if (e.target.id !== 'copy') return;
+  const r = byId.get(sel), line = f => `${WHO[f.who]}: ${usd(f.price)}, ${f.out.flights}, ${when(f.out.dep)}, home from ${f.exit} ${when(f.home.dep)}`;
+  const txt = [`${span(r.start, r.end)}: ${nights(r)}. ${usd(r.cash)} for four, ${hm(r.hours)} group travel.`, line(r.s), line(r.n), line(r.y), ...[r.k, r.m].filter(Boolean).map(l => `${CITY[l.from]} to ${CITY[l.to]}: ${usd(l.price)}, ${l.flights}, ${when(l.dep)}`), `Fares checked ${db.meta.updatedLabel}.`].join('\n');
+  try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Copy blocked by browser'; }
+};
+for (const f of document.querySelectorAll('.filters select,#f-all')) f.onchange = () => { shown = 12; rows(); if (f.id === 'f-rate') picks(); };
+$('more').onclick = () => { shown += 24; rows(); };
+const fromHash = () => byId.has(location.hash.slice(1)) && location.hash.slice(1);
+addEventListener('hashchange', () => { const h = fromHash(); if (h && h !== sel) choose(h); });
+const first = picks();
+choose(fromHash() || first.id);
+}
+</script>
+</body>
+</html>

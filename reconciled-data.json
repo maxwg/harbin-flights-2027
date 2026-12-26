@@ -1,3589 +1,945 @@
 {
-  "meta": {
-    "generatedAt": "2026-12-20",
-    "sourceSiteUrl": "https://harbin-winter-27-mw.chummy-siren-9093.chatgpt.site/",
-    "completeCount": 56,
-    "incompleteCount": 15,
-    "cheapestCompleteId": "WA-01",
-    "cheapestCompletePrice": 3512.0,
-    "fastestCompleteId": "WA-20",
-    "fastestCompleteHours": 110.3,
-    "repoCommit": "7243b6e",
-    "cnyDate2027": "Feb 6, 2027",
-    "defaultHrRate": 20,
-    "defaultPtoRate": 0,
-    "defaultAudRate": 1.54,
-    "defaultHotelPerNight": 120,
-    "defaultLVisaUsd": 185,
-    "bestValue20Id": "WA-19",
-    "pendingLegRouteIds": [
-      "WA-16"
-    ],
-    "sleeperRouteCount": 11,
-    "sydExtraNightRouteCount": 42,
-    "approxCompleteCount": 27,
-    "verifiedLinkCount": 56,
-    "genericLinkCount": 157,
-    "dec15Benchmarks": [
-      {
-        "label": "Harbin + Shenzhen (Jan 22–31 · $20/hr re-rank)",
-        "groupUsd": 4840,
-        "note": "From Dec 15 audited report summary — raw legs/Trip.com fares pending upload."
-      },
-      {
-        "label": "Harbin-only ($20/hr re-rank)",
-        "groupUsd": 4106,
-        "note": "From Dec 15 audited report summary — raw legs pending upload."
-      },
-      {
-        "label": "Seoul ($20/hr re-rank)",
-        "groupUsd": 4969,
-        "note": "From Dec 15 audited report summary — raw legs pending upload."
-      },
-      {
-        "label": "Dec 15 Audited Itinerary Tier",
-        "groupUsd": 4250,
-        "note": "Headline cash total cited in audit list (awaiting raw Dec 15 report)."
-      },
-      {
-        "label": "Dec 15 Audited Itinerary Tier",
-        "groupUsd": 4546,
-        "note": "Headline cash total cited in audit list (awaiting raw Dec 15 report)."
-      },
-      {
-        "label": "Dec 15 Audited Itinerary Tier",
-        "groupUsd": 4778,
-        "note": "Headline cash total cited in audit list (awaiting raw Dec 15 report)."
-      },
-      {
-        "label": "Dec 15 Audited Itinerary Tier",
-        "groupUsd": 4876,
-        "note": "Headline cash total cited in audit list (awaiting raw Dec 15 report)."
-      },
-      {
-        "label": "Dec 15 Audited Itinerary Tier",
-        "groupUsd": 4889,
-        "note": "Headline cash total cited in audit list (awaiting raw Dec 15 report)."
-      }
-    ],
-    "dec15ReferenceNotes": [
-      "China Southern Sydney fare examples cited in Dec 15 report: A$2,738 / A$2,742 (AUD display toggle enabled across all routes).",
-      "Scoot 30 kg checked-baggage bundle cited in Dec 15 report (tagged on LCC routes).",
-      "Trip.com domestic SZX/HKG fares & Premium Economy options were not present in the GitHub repo or Winter Atlas extract — ready to merge when raw Dec 15 report is provided."
-    ],
-    "version": "v13",
-    "liveQuotesUpdatedAt": "Dec 25, 2026 PT / Dec 26, 2026 UTC",
-    "alwaysUpdateNotice": "Always updated to latest flight info",
-    "pendingLegCountTotal": 1,
-    "liveQuotesDec20": {
-      "quotedAt": "Dec 25, 2026 PT / Dec 26, 2026 UTC",
-      "source": "Google Flights (live search, USD)",
-      "note": "Fresh market quotes — NOT the missing private Dec 15 report. Always update to latest flight info before booking.",
-      "domesticRoundTrips": [
-        {
-          "corridor": "SZX ↔ HRB (RT · Jan 24–28, 2027 · 4 Adults · Economy)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1pYcgcIARIDSFJCGh4SCjIwMjctMDEtMjhqBwgBEgNIUkJyBwgBEgNTWlhAAUABQAFAAUgBUgNVU0R6bENqUkljMk54YmtFNWJsQlhXV3RCVWxSS04yZENSeTB0TFMwdExTMHRMWEJxWW1Oek1rRkJRVUZCUjNOdloyMWpTbGwzV0ZWQkVnWTVRemcyTnpFYUN3and3QTBRQWhvRFZWTkVPRE53OE1BTroBBAgBEAE&curr=USD&gl=US&hl=en&source=gemini",
-          "dateShiftTip": "Shifting to Jan 21–25 drops cheapest nonstop to $1,903 (–$311). Typical range: $1,400–$2,950 (12-mo low $1,015).",
-          "options": [
-            {
-              "airline": "Spring 9C 8671",
-              "schedule": "SZX 06:55 → HRB 12:40 (Nonstop)",
-              "duration": "5h 45m",
-              "groupUsd": 2213,
-              "perPax": 553
-            },
-            {
-              "airline": "Shenzhen ZH 9621",
-              "schedule": "SZX 20:15 → HRB 00:20+1 (A320)",
-              "duration": "4h 05m",
-              "groupUsd": 2560,
-              "perPax": 640
-            },
-            {
-              "airline": "Shenzhen ZH 228 / ZH 9623",
-              "schedule": "09:20→13:40 / 14:35→18:50",
-              "duration": "4h 20m / 4h 15m",
-              "groupUsd": 2685,
-              "perPax": 671
-            },
-            {
-              "airline": "China Southern CZ 3744",
-              "schedule": "SZX 17:15 → HRB 21:45 (A321neo)",
-              "duration": "4h 30m",
-              "groupUsd": 2916,
-              "perPax": 729
-            },
-            {
-              "airline": "Other CZ nonstops (6481/3633/6274)",
-              "schedule": "08:30 / 12:35 / 15:40 dep.",
-              "duration": "~4h 20m–4h 25m",
-              "groupUsd": 4247,
-              "perPax": 1062
-            },
-            {
-              "airline": "Juneyao HO 2375",
-              "schedule": "SZX 07:25 → HRB 11:45",
-              "duration": "4h 20m",
-              "groupUsd": 5068,
-              "perPax": 1267
-            },
-            {
-              "airline": "XiamenAir MF 8035",
-              "schedule": "SZX 11:15 → HRB 15:25",
-              "duration": "4h 10m",
-              "groupUsd": 7843,
-              "perPax": 1961
-            }
-          ]
-        },
-        {
-          "corridor": "HKG ↔ HRB (RT · Jan 24–28, 2027 · 4 Adults · Economy)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDSEtHcgcIARIDSFJCGh4SCjIwMjctMDEtMjhqBwgBEgNIUkJyBwgBEgNIS0dAAUABQAFAAUgBUgNVU0R6eENqUklaRTEzWjBwTFkzaDJNR2RCVFdsbU9IZENSeTB0TFMwdExTMHRjR1ppYUdVeE1VRkJRVUZCUjNOdloyMWpUREpOVTNOQkVnMU5WVGN6T0RSOFRWVTFOakUxR2dzSXNNTUlFQUlhQTFWVFJEZ3pjTEREQ0E9PboBBAgBEAE&curr=USD&gl=US&hl=en&source=gemini",
-          "dateShiftTip": "Shifting to Jan 23–27 drops cheapest 1-stop to $1,272 (–$126). CNY Feb 6, 2027 spike: Jan 21–23 $1,272 → Feb 6 $2,760 → Feb 7 $3,060 → Feb 17 $1,001.",
-          "options": [
-            {
-              "airline": "China Eastern MU 7384 + MU 5615",
-              "schedule": "1 stop (PVG)",
-              "duration": "8h 10m",
-              "groupUsd": 1397,
-              "perPax": 349
-            },
-            {
-              "airline": "MU 510 + MU 5619",
-              "schedule": "1 stop (PVG, arr. 00:35+1)",
-              "duration": "6h 55m",
-              "groupUsd": 1493,
-              "perPax": 373
-            },
-            {
-              "airline": "MU 508+5615 / MU 6074+KN 5507",
-              "schedule": "1 stop (PVG / PKX)",
-              "duration": "7h 15m / 8h 05m",
-              "groupUsd": 1493,
-              "perPax": 373
-            },
-            {
-              "airline": "Shandong SC 4632 + SC 4745",
-              "schedule": "1 stop (TAO, overnight)",
-              "duration": "16h 10m",
-              "groupUsd": 1589,
-              "perPax": 397
-            },
-            {
-              "airline": "CZ 5010+6208 / CA 104+2997",
-              "schedule": "1 stop (PKX / TSN)",
-              "duration": "12h 05m / 6h 45m",
-              "groupUsd": 1682,
-              "perPax": 421
-            },
-            {
-              "airline": "CZ 356 + CZ 8964",
-              "schedule": "1 stop (PKX)",
-              "duration": "7h 10m",
-              "groupUsd": 1947,
-              "perPax": 487
-            },
-            {
-              "airline": "China Southern CZ 6048",
-              "schedule": "Nonstop 14:30→19:00 (Sun/Tue/Thu/Sat)",
-              "duration": "4h 30m",
-              "groupUsd": 2200,
-              "perPax": 550
-            },
-            {
-              "airline": "Cathay Pacific CX 908",
-              "schedule": "Nonstop 11:25→15:45 (A321neo)",
-              "duration": "4h 20m",
-              "groupUsd": 3474,
-              "perPax": 869
-            }
-          ]
-        }
-      ],
-      "pendingResolutions": [
-        {
-          "routeId": "WA-09",
-          "leg": "SEA Home (ICN → SEA · Jan 31 · 1 pax)",
-          "status": "Resolved",
-          "summary": "KE 41: ICN 16:10 → SEA 09:05 same day (9h 55m, B787-10), $919 OW. Layover after KE 190 (arr. 14:30) is 1h 40m. Alternatives: AS 120 $855, DL 196 $919, KE 47 $919, PAL via MNL $764.",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTMxagcIARIDSUNOcgcIARIDU0VBQAFIAVIDVVNEenRDalJJZVRoTlkxQk5aUzEyUVhkQlVFa3pRM2RDUnkwdExTMHRMUzB0TFhCbWRtVXhOa0ZCUVVGQlIzTnZaMjFqVGpWWFNuVkJFZ3RRVWpRd01YeFFVakV5TkJvTENLelVCQkFDR2dOVlUwUTRNM0NzMUFRPboBBAgBEAE&curr=USD&gl=US&hl=en&source=gemini"
-        },
-        {
-          "routeId": "WA-15 & WA-16",
-          "leg": "SYD ×2 Out (CAN → HRB · Jan 23 · 2 pax)",
-          "status": "Resolved (tight buffer)",
-          "summary": "CZ 8325: CAN 19:30 → HRB 23:40 same day (4h 10m, A320neo), $1,298 for 2. Tight 1h 30m buffer after CZ 326 (arr. 18:00). Safer CZ nonstop: CZ 8720 (20:45→00:55+1, 2h 45m buffer, $1,298). Also ZH 9673 $947, MF 8314 $982, 1-stop ZH 8905/9756 $743.",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIzagcIARIDQ0FOcgcIARIDSFJCQAFAAUgBUgNVU0R6eENqUkljMk54YmtFNWJsQlhXV3RCVWxSTFJrRkNSeTB0TFMwdExTMHRMWEJxWW1Oek1rRkJRVUZCUjNOdloyMW5RMGhXWTBOQkVnMWFTRGc1TURWOFdrZzVOelUyR2dzSWw4UUVFQUlhQTFWVFJEZ3pjSmZFQkE9PboBBAgBEAE&curr=USD&gl=US&hl=en&source=gemini"
-        },
-        {
-          "routeId": "WA-15",
-          "leg": "NYC Home (TYO → JFK · Jan 31 · 1 pax)",
-          "status": "Resolved",
-          "summary": "Best nonstop: AA 168 (HND 17:10 → JFK 16:10, 13h 00m, B787), $525 OW. 1-stops: DL 274/5029 via DTW $532, KE 712/87 via ICN $535. ANA/JAL nonstops $2,322–$2,469.",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhonEgoyMDI3LTAxLTMxagcIARIDSE5EagcIARIDTlJUcgcIARIDSkZLQAFIAVIDVVNEemxDalJJZVRoTlkxQk5aUzEyUVhkQlVFa3pUMUZDUnkwdExTMHRMUzB0TFhCbWRtVXhOa0ZCUVVGQlIzTnZaMjFuUjNObFJIVkJFZ1ZCUVRFMk9Cb0xDTVNaQXhBQ0dnTlZVMFE0TTNERW1RTT26AQQIARAB&curr=USD&gl=US&hl=en&source=gemini"
-        },
-        {
-          "routeId": "WA-16",
-          "leg": "SYD ×2 Home (TYO → SYD · Jan 31 · 2 pax)",
-          "status": "Pending CZ3086/601",
-          "summary": "CZ3086/CZ601 did not appear in Google Flights' top 12 results (check China Southern / Trip.com directly). Live alternatives (2 pax): Scoot TR 895/40 $1,170, Scoot 2-stop $1,215, T'way TW 242/501 $1,426, Vietjet VJ 823/85 $1,520, Jetstar JQ 26/953 $1,623, JQ 10/815 $1,898, JAL JL 51 $2,391.",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhonEgoyMDI3LTAxLTMxagcIARIDSE5EagcIARIDTlJUcgcIARIDU1lEQAFAAUgBUgNVU0R6dENqUklVRGR4UzJWbE1YVm1OWGRCUm14R09VRkNSeTB0TFMwdExTMHRjR3BpYjNReE4wRkJRVUZCUjNOdloyMW5UREpHYUVkQkVncFVVamc1Tlh4VVVqUXdHZ3NJMFpFSEVBSWFBMVZUUkRnemNOR1JCdz09ugEECAEQAQ&curr=USD&gl=US&hl=en&source=gemini"
-        }
-      ],
-      "premiumEconomyRoundTrips": [
-        {
-          "corridor": "SEA ↔ HRB (1 pax · Jan 24–31, 2027)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNIUkJyBwgBEgNTRUFAAUgCUgNVU0R6fENqUklTazh5T1VNeFlXOWtPRlZCVGtWU2IzZENSeTB0TFMwdExTMHRjR1ppYUdveE1VRkJRVUZCUjNOdloyMXJRVlJoVFVGQkVoSkJRemc0TUROOFFVTXlPWHhEUVRFMk16a2FDd2oxb3cwUUFob0RWVk5FT0ROdzlhTU66AQQIARAB&curr=USD&gl=US&hl=en&source=gemini",
-          "warning": "Mixed cabin: PE on long-haul segment only on AC 29 / CX 865; short-hauls Economy.",
-          "options": [
-            {
-              "airline": "AC 8803 + AC 29 + CA 1639 (via YVR/PEK)",
-              "duration": "20h 15m",
-              "usd": 2176,
-              "note": "Jan 25–Feb 1: $2,101"
-            },
-            {
-              "airline": "AS 2221 + CX 865 + CX 908 (via YVR/HKG)",
-              "duration": "56h 00m",
-              "usd": 2309,
-              "note": "PE on CX 865"
-            },
-            {
-              "airline": "Air Canada (via PVG)",
-              "duration": "22h 40m",
-              "usd": 3169,
-              "note": "Mixed cabin"
-            },
-            {
-              "airline": "China Southern (via LAX/CAN)",
-              "duration": "29h 33m",
-              "usd": 4292,
-              "note": "Mixed cabin"
-            },
-            {
-              "airline": "United (via SFO/PEK)",
-              "duration": "23h 25m",
-              "usd": 4534,
-              "note": "Mixed cabin"
-            }
-          ]
-        },
-        {
-          "corridor": "JFK ↔ HRB (1 pax · Jan 24–31, 2027)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDSkZLcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNIUkJyBwgBEgNKRktAAUgCUgNVU0R6dENqUkljV3M1TlhWU2RXSTNZbmRCVVRaWVNtZENSeTB0TFMwdExTMHRjR3BpYUhveU1rRkJRVUZCUjNOdloyMXJTSGh4V25sQkVneERRVGs0TW54RFFURTJNak1hQ3dqSzZBb1FBaG9EVlZORU9ETnd5dWdLugEECAEQAQ&curr=USD&gl=US&hl=en&source=gemini",
-          "warning": "Verify cabin class on booking — CA 982 lists standard seat with extra legroom, CA 1623 Economy.",
-          "options": [
-            {
-              "airline": "Air China CA 982 + CA 1623 (via PEK)",
-              "duration": "24h 50m",
-              "usd": 1773,
-              "note": "Check seat class"
-            },
-            {
-              "airline": "EVA BR 31 + BR 716 + HU 7129 (via TPE/PEK)",
-              "duration": "35h 25m",
-              "usd": 3133,
-              "note": "PE on BR 31"
-            },
-            {
-              "airline": "AA 760 + AA 127 + CZ 6252 (via DFW/PVG)",
-              "duration": "27h 48m",
-              "usd": 4152,
-              "note": "Mixed cabin"
-            },
-            {
-              "airline": "Cathay CX 843 + CX 908 (via HKG)",
-              "duration": "25h 00m",
-              "usd": 5709,
-              "note": "Mixed cabin"
-            }
-          ]
-        },
-        {
-          "corridor": "SYD ↔ HRB (2 pax · Jan 24–31, 2027)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNIUkJyBwgBEgNTWURAAUABSAJSA1VTRHp0Q2pSSVNHSk5Ua3RVU1VORU5tOUJUakZJTVhkQ1J5MHRMUzB0TFMwdExYQm1kWFV4TjBGQlFVRkJSM052WjIxclNtZFRiVzFCRWd0YVNEZ3hObnhhU0RJeU9Cb0xDTUNzRGhBQ0dnTlZVMFE0TTNEQXJBND26AQQIARAB&curr=USD&gl=US&hl=en&source=gemini",
-          "warning": "Shenzhen Airlines query returned standard seats under PE filter; CX 100/138 carry PE on long-haul.",
-          "options": [
-            {
-              "airline": "Shenzhen ZH 816 + ZH 228 (via SZX)",
-              "duration": "18h 30m",
-              "usd": 2351,
-              "note": "$1,176/pax · std seat"
-            },
-            {
-              "airline": "Air China CA 178 + CA 1643 (via PEK)",
-              "duration": "16h 35m",
-              "usd": 2464,
-              "note": "2 pax total"
-            },
-            {
-              "airline": "Air China CA 174 + CA 1639 (via PEK)",
-              "duration": "14h 55m",
-              "usd": 2934,
-              "note": "2 pax total"
-            },
-            {
-              "airline": "Cathay CX 100/138 + CX 908 (via HKG)",
-              "duration": "20h 25m–27h 30m",
-              "usd": 3626,
-              "note": "$3,626–$3,678 · PE long-haul"
-            },
-            {
-              "airline": "China Southern CZ 302 + CZ 3615 (via CAN)",
-              "duration": "16h 50m",
-              "usd": 4288,
-              "note": "2 pax total"
-            }
-          ]
-        }
-      ],
-      "economyPriceValidation": [
-        {
-          "corridor": "NEW #1 Breakthrough · Jan 21–31 CAN Return (4/4 Split · Live Dec 25)",
-          "benchmark": "Routes SZ-11 ($4,381 air / $4,414 all-in · Cheapest Overall) & SZ-12 ($4,663 air / $4,696 all-in · #1 Value Score $7,830)",
-          "liveGroupSummary": "Returning via CAN on Jan 21–31 drops SYD China Southern CZ326/8325 by –$480 ($1,778 vs $2,258 SZX!) and NYC KE86/84 by –$63!",
-          "legs": [
-            {
-              "origin": "JFK → HRB (Jan 21) / CAN → JFK (1 pax)",
-              "airline": "Korean Air KE 84 ($1,045) · Fast KE 86 ($1,245)",
-              "liveUsd": 1045,
-              "vsDec16": "–$63 vs SZX ($1,108/$1,308)",
-              "note": "Fast KE 86 departs Thu Jan 21 23:00 (6 US PTO days).",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTIxagcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklSMjFaZEV0bE9GTktYMWxCUjBkSVJVRkNSeTB0TFMwdExTMHRMWEJtWm1zeU1FRkJRVUZCUjNOMlYyVlJSR016TjA5QkVncExSVGcwZkV0Rk1UazNHZ3NJZ2JBR0VBSWFBMVZUUkRnZGNJR3dCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini"
-            },
-            {
-              "origin": "SYD → HRB (Jan 21) / CAN → SYD (2 pax)",
-              "airline": "Hainan HU 776 ($1,696) · Fast CZ 326/8325 ($1,778!)",
-              "liveUsd": 1778,
-              "vsDec16": "–$480 vs SZX CZ ($2,258)!",
-              "note": "15h 15m out + nonstop CAN→SYD back, 0 extra nights for just $889/pax!",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVZWSlJiVGxaTkVWUGNuTkJSMUJmVUdkQ1J5MHRMUzB0TFMwdExYQnFZbVZ5TTBGQlFVRkJSM04yVjJWUlRWWTVibWRCRWd4SVZUYzNObnhJVlRjd056TWFDd2pNckFvUUFob0RWVk5FT0Ixd3pLd0u6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini"
-            },
-            {
-              "origin": "SEA → HRB (Jan 21) / SZX → SEA (1 pax)",
-              "airline": "Korean Air KE 48 + KE 197 (21h 25m)",
-              "liveUsd": 908,
-              "vsDec16": "Cheapest on SZX",
-              "note": "SEA stays on SZX ($908) with zero HSR transfer.",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklWbXhKTjFsbFdrSjFUa1ZCUmw5MmVFRkNSeTB0TFMwdExTMHRMWEJxWW1Ock0wRkJRVUZCUjNOMlYwUlZSSEpGU1U5QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini"
-            },
-            {
-              "origin": "HRB → SZX Mid-Leg (4 pax, Jan 27)",
-              "airline": "Juneyao HO 2376 nonstop (4h 55m)",
-              "liveUsd": 732,
-              "vsDec16": "$183/pax (Jan 26 also $732)",
-              "note": "Lowest domestic fare across the entire late-Jan window.",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI3agcIARIDSFJCcgcIARIDU1pYQAFAAUABQAFIAVIDVVNEemxDalJJZFhWTlNXUldjbmRXTm5OQlJpMW9VMUZDUnkwdExTMHRMUzF3Wm1adE1TMXVNVUZCUVVGQlIzTjJWMFJaU2xwTlgxZEJFZ1pJVHpJek56WWFDd2p3dXdRUUFob0RWVk5FT0ROdzhMc0W6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini"
-            }
-          ]
-        },
-        {
-          "corridor": "3-City Bonus · Meet in Beijing (PEK) or Shanghai (PVG) + Harbin + Shenzhen (Jan 24–31 · 5 PTO)",
-          "benchmark": "Routes SZ-13 ($4,482 air / $4,846 all-in PEK+HSR), SZ-14 ($4,820 air HKG 240h TWOV), SZ-15 ($5,050 all-air PEK), SZ-16 ($5,547 PVG Nonstop DL281)",
-          "liveGroupSummary": "Meeting in Beijing cuts NYC to 19h 55m ($974!) & SEA to 16h 10m ($991); HKG exit (SZ-14) unlocks 240h TWOV visa-free (~$370 saved). Shanghai adds nonstop 13h Delta DL281 ($936 CAN / $869 HKG)!",
-          "legs": [
-            {
-              "origin": "JFK → PEK / CAN → JFK (1 pax)",
-              "airline": "Korean Air KE 88 + KE 851 (19h 55m!)",
-              "liveUsd": 974,
-              "vsDec16": "–$334 vs JFK→HRB fast KE88!",
-              "note": "HKG return is $1,143 (enables 240h TWOV visa-free).",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDUEVLGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklkWFZOU1dSV2NuZFdObk5CUmw4NVEyZENSeTB0TFMwdExTMXdabVp0TVMxdU1VRkJRVUZCUjNOMlYyVkJTbXA0UlRSQkVncExSVGd5ZkV0Rk9EWXpHZ3NJeGZnRkVBSWFBMVZUUkRnZGNNWDRCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini"
-            },
-            {
-              "origin": "SEA → PEK / CAN → SEA (1 pax)",
-              "airline": "Air Canada AC 8803 + AC 29 (16h 10m)",
-              "liveUsd": 991,
-              "vsDec16": "5h faster than SEA→HRB",
-              "note": "HKG return is $1,014 (TWOV); SEA→PVG nonstop DL281 is $936 CAN / $869 HKG!",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDUEVLGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTRUFAAUgBUgNVU0R6dENqUklZM1p1ZWtOdmFrTXlhakJCUm5adWVWRkNSeTB0TFMwdExTMHRjR3BpWjJReE1FRkJRVUZCUjNOMlYyVkJRbkJTZVhkQkVndEJRemc0TURkOFFVTXlPUm9MQ1BDNEJSQUNHZ05WVTBRNEhYRHd1QVU9ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini"
-            },
-            {
-              "origin": "SYD → PEK / CAN → SYD (2 pax)",
-              "airline": "Shenzhen Airlines ZH 816 + ZH 9101 (15h 50m)",
-              "liveUsd": 1721,
-              "vsDec16": "0 extra nights ($860.50/pax)",
-              "note": "HKG return is $1,867 (SZ-14).",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDUEVLGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVZuSjVjbmQxZVV0aVlXOUJSM1ZhYkdkQ1J5MHRMUzB0TFMwdGNHcGliSEl4TkVGQlFVRkJSM04yVjJWRlEwbDRSRlZCRWd4YVNEZ3hObnhEUVRFek16UWFDd2pFd0FvUUFob0RWVk5FT0Ixd3hNQUu6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini"
-            },
-            {
-              "origin": "PEK → HRB Mid-Leg (Jan 26, 4 pax)",
-              "airline": "G-Train HSR (~$320) · Nonstop 3U 6030 ($568)",
-              "liveUsd": 568,
-              "vsDec16": "PVG→HRB nonstop is $1,068",
-              "note": "Beijing→Harbin HSR takes ~4.5h (~$80/pax); daytime CA1621 flight is $708.",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI2agcIARIDUEVLcgcIARIDSFJCQAFAAUABQAFIAVIDVVNEemxDalJJTkhwdWFHOUhhRkJVUlc5QlIzazBaVkZDUnkwdExTMHRMUzB0TFhCcVluRjROVUZCUVVGQlIzTjJWMlZGU2s5b05HMUJFZ1l6VlRZd016QWFDd2pndXdNUUFob0RWVk5FT0ROdzRMc0S6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini"
-            }
-          ]
-        },
-        {
-          "corridor": "Harbin + Shenzhen · CAN Return Hack (Jan 24–31 · 5 PTO Days · Live Dec 25)",
-          "benchmark": "Routes SZ-09 ($4,406), SZ-06 ($4,470), SZ-07 ($4,670), SZ-08 ($4,905) · 30-min HSR Shenzhen North → Guangzhou South (~$11/pax)",
-          "liveGroupSummary": "Breakthrough: Returning NYC & SYD×2 from CAN saves up to $537 on SYD and $63 on NYC vs pure SZX, with 0 extra SYD nights!",
-          "legs": [
-            {
-              "origin": "SEA → HRB / SZX → SEA (1 pax)",
-              "airline": "Korean Air KE 48 + KE 197 (21h 25m)",
-              "liveUsd": 908,
-              "vsDec16": "Cheaper on SZX ($908 vs CAN $1,060)",
-              "note": "SEA stays on SZX ($908) for lowest cost and zero HSR transfer.",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklaSG8zYjB0d1VEVkJXVFJCUjBSME5YZENSeTB0TFMwdExTMHRMWEJtYTNNeE9VRkJRVUZCUjNOMlZuWlpUVGxRTld0QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini"
-            },
-            {
-              "origin": "JFK → HRB / CAN → JFK (1 pax)",
-              "airline": "Korean Air KE 82 ($1,045) · Fast KE 88 ($1,245)",
-              "liveUsd": 1045,
-              "vsDec16": "–$63 vs SZX ($1,108/$1,308)",
-              "note": "Both budget KE 82 and fast KE 88 are $63 cheaper departing CAN instead of SZX.",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklTRVpPUm5WNVlWZHpRVWxCUjNaeFYyZENSeTB0TFMwdExTMHRMWEJxWW5KdE1rRkJRVUZCUjNOMlYwWkpSV3RaYkdWQkVncExSVGd5ZkV0Rk1UazNHZ3NJZ2JBR0VBSWFBMVZUUkRnZGNJR3dCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini"
-            },
-            {
-              "origin": "SYD → HRB / CAN → SYD (2 pax)",
-              "airline": "Shenzhen ZH 816/9623 ($1,721) · Fast CZ 326/8325 ($1,956)",
-              "liveUsd": 1721,
-              "vsDec16": "–$537 vs SZX Jan 24 ($2,258)!",
-              "note": "0 extra SYD nights! CZ 326/8325 (15h 15m out + nonstop CAN→SYD back) is $1,956 (–$302 vs SZX).",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSWNIbHhkR3REWnpOd2NHZEJSemRNVW1kQ1J5MHRMUzB0TFMwdExYQm1ZWEl4TWtGQlFVRkJSM04yVjBaSlNrMDJRVXRCRWd4YVNEZ3hObnhhU0RrMk1qTWFDd2pFd0FvUUFob0RWVk5FT0Ixd3hNQUu6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini"
-            },
-            {
-              "origin": "HRB → SZX Mid-Leg (4 pax)",
-              "airline": "Juneyao HO 2376 nonstop (Jan 27 $732 · Jan 28 $796)",
-              "liveUsd": 732,
-              "vsDec16": "–$1,804 vs Jan 29 ($2,536)!",
-              "note": "Jan 26 & Jan 27 are $732 ($183/pax); Jan 28 (3/3 split) is $796 ($199/pax). Never fly domestic into CAN ($892–$1,089).",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI3agcIARIDSFJCcgcIARIDU1pYQAFAAUABQAFIAVIDVVNEemxDalJJZFhWTlNXUldjbmRXTm5OQlJpMW9VMUZDUnkwdExTMHRMUzF3Wm1adE1TMXVNVUZCUVVGQlIzTjJWMFJaU2xwTlgxZEJFZ1pJVHpJek56WWFDd2p3dXdRUUFob0RWVk5FT0ROdzhMc0W6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini"
-            }
-          ]
-        },
-        {
-          "corridor": "Harbin + Shenzhen · Jan 21–31 Live Re-Index (Pure SZX · 4/4 Split · Live Dec 25)",
-          "benchmark": "Routes SZ-04 ($4,444) & SZ-05 ($4,644) · Replaces old Dec 16 WA-54 ($4,538)",
-          "liveGroupSummary": "Pure SZX return for all 4 travelers, 0 extra SYD nights, 8 full nights: $4,444 (KE84) or $4,644 (fast KE86)!",
-          "legs": [
-            {
-              "origin": "SEA → HRB / SZX → SEA (1 pax)",
-              "airline": "Korean Air KE 48 + KE 197 (21h 25m)",
-              "liveUsd": 908,
-              "vsDec16": "Stable at $908",
-              "note": "Arrives HRB Jan 22 13:35.",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklWbXhKTjFsbFdrSjFUa1ZCUmw5MmVFRkNSeTB0TFMwdExTMHRMWEJxWW1Ock0wRkJRVUZCUjNOMlYwUlZSSEpGU1U5QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini"
-            },
-            {
-              "origin": "JFK → HRB / SZX → JFK (1 pax)",
-              "airline": "Korean Air KE 84 ($1,108) · Fast KE 86 ($1,308)",
-              "liveUsd": 1108,
-              "vsDec16": "Exact match",
-              "note": "Fast KE 86 departs Jan 21 23:00 (saves 12.5h and 1 US PTO day vs KE 84).",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTIxagcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklaa3hJY0VkblkycElZMk5CUmpSMlJuZENSeTB0TFMwdExTMHRjR3BpYTJjeE5FRkJRVUZCUjNOMlYwUlZTMXBITVZkQkVncExSVGcwZkV0Rk1UazNHZ3NJbmVFR0VBSWFBMVZUUkRnZGNKM2hCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini"
-            },
-            {
-              "origin": "SYD → HRB / SZX → SYD (2 pax)",
-              "airline": "Hainan HU 776 + HU 7073 (18h 00m out)",
-              "liveUsd": 1696,
-              "vsDec16": "0 extra nights at $848/pax!",
-              "note": "Fast CZ 326/8325 also available at $2,258.",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVNqZHBPVXBQUmtnMFJGRkJSME5aU1dkQ1J5MHRMUzB0TFMwdGNHcGlibk15TUVGQlFVRkJSM04yVjBSWlFXTnJZbWxCRWd4SVZUYzNObnhJVlRjd056TWFDd2pNckFvUUFob0RWVk5FT0Ixd3pLd0u6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini"
-            },
-            {
-              "origin": "HRB → SZX Mid-Leg (4 pax, Jan 26 or 27)",
-              "airline": "Juneyao HO 2376 nonstop (4h 55m)",
-              "liveUsd": 732,
-              "vsDec16": "Cheapest domestic date ($183/pax)",
-              "note": "Both Jan 26 and Jan 27 are $732 for 4 adults.",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI2agcIARIDSFJCcgcIARIDU1pYQAFAAUABQAFIAVIDVVNEemxDalJJZGxOWVVYZFdSR1J3YW1kQlJuWkJWa0ZDUnkwdExTMHRMUzB0TFhCcWVtb3hORUZCUVVGQlIzTjJWMFJaU0ZSRGRqQkJFZ1pJVHpJek56WWFDd2p3dXdRUUFob0RWVk5FT0ROdzhMc0W6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini"
-            }
-          ]
-        },
-        {
-          "corridor": "Harbin + Shenzhen · Pure SZX 3/3 & HKG Return (Jan 24–31 · Live Dec 25)",
-          "benchmark": "Routes SZ-01 ($4,708), SZ-02 ($4,508), SZ-10 ($4,879 HKG), SZ-03 ($5,270)",
-          "liveGroupSummary": "Pure SZX 3/3 starts at $4,508 (SZ-02) / $4,708 (SZ-01 w/ fast KE88). HKG 14-min HSR return for SYD is $1,867 (SZ-10: $4,879).",
-          "legs": [
-            {
-              "origin": "JFK → HRB / SZX → JFK (1 pax)",
-              "airline": "Korean Air KE 88 ($1,308) · KE 82 ($1,108)",
-              "liveUsd": 1308,
-              "vsDec16": "Saves $500 vs HRB-only RT",
-              "note": "Pure SZX return without HSR transfer.",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUkljRmRSTkRKNWVDMHdTMjlCUjJOVFUyZENSeTB0TFMwdExTMHRMUzF3Wm1kNU1VRkJRVUZCUjNOMlZuWmpSVk5pZVVOQkVncExSVGd5ZkV0Rk1UazNHZ3NJbmVFR0VBSWFBMVZUUkRnZGNKM2hCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini"
-            },
-            {
-              "origin": "SYD → HRB (Jan 23) / SZX → SYD (2 pax)",
-              "airline": "Hainan HU 776 + HU 7073 (17h 40m)",
-              "liveUsd": 1696,
-              "vsDec16": "–$562 vs Jan 24 ($2,258)",
-              "note": "Adds 1 pre-arrival night Jan 24 in Harbin.",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIzagcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSWRsTllVWGRXUkdSd2FtZEJSblZMWjJkQ1J5MHRMUzB0TFMwdExYQnFlbW94TkVGQlFVRkJSM04yVmpCRlJVVXpSVmxCRWd4SVZUYzNObnhJVlRjd056TWFDd2pNckFvUUFob0RWVk5FT0Ixd3pLd0u6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini"
-            },
-            {
-              "origin": "SYD → HRB (Jan 24) / HKG → SYD (2 pax)",
-              "airline": "Shenzhen Airlines ZH 816/9623 (0 extra nights)",
-              "liveUsd": 1867,
-              "vsDec16": "–$391 vs SZX Jan 24 ($2,258)",
-              "note": "14-min HSR from Shenzhen Futian to Hong Kong West Kowloon (~$11/pax).",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNIS0dyBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVNFWk9SblY1WVZkelFVbEJSM1pxV1ZGQ1J5MHRMUzB0TFMwdExYQnFZbkp0TWtGQlFVRkJSM04yVjBSUlRGbHRSVTlCRWd4YVNEZ3hObnhhU0RrMk1qTWFDd2pNc2dzUUFob0RWVk5FT0Ixd3pMSUy6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini"
-            },
-            {
-              "origin": "HRB → SZX Mid-Leg (4 pax, Jan 28)",
-              "airline": "Juneyao HO 2376 nonstop (4h 55m)",
-              "liveUsd": 796,
-              "vsDec16": "–$1,740 vs Jan 29 ($2,536)",
-              "note": "3/3 split sweet spot: Jan 25–28 Harbin, Jan 28–31 Shenzhen.",
-              "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhogEgoyMDI3LTAxLTI4KABqBwgBEgNIUkJyBwgBEgNTWlhAAUABQAFAAUgBUgNVU0R6bENqUklWVkpSYlRsWk5FVlBjbk5CUjA1eGFtZENSeTB0TFMwdExTMHRMWEJxWW1WeU0wRkJRVUZCUjNOMlZqQkJTMkZ6YnkxQkVnWklUekl6TnpZYUN3anc3UVFRQWhvRFZWTkVPRE53OE8wRboBBAgCEAI&curr=USD&gl=US&hl=en&source=gemini"
-            }
-          ]
-        }
-      ]
-    }
+ "meta": {
+  "version": "v14",
+  "quotedAt": "2026-12-25",
+  "currency": "USD",
+  "source": "Google Flights",
+  "cny": "2027-02-06",
+  "updated": "2026-12-25T22:30:00-08:00",
+  "updatedLabel": "Dec 25, 2026, 10:30 pm PT",
+  "method": "Cash covers flights for all four, shared legs and trains to the departure airport; hotels are not included. Cash + time adds $20 for each hour of each person’s travel, or the rate you choose. Leaving Shenzhen through Guangzhou adds about 1.5 hours and $15 a person over Shenzhen’s own airport; through Hong Kong, about 1 hour and $24. PTO counts US weekdays away, skipping MLK Day (Jan 18). Fares are Google Flights prices in US dollars."
+ },
+ "exits": {
+  "SZX": {
+   "hrs": 0,
+   "usd": 0,
+   "name": "Shenzhen"
   },
-  "routes": [
-    {
-      "id": "SZ-12",
-      "sourceId": "LIVE-DEC25-SZ12",
-      "dest": "Shenzhen + CAN HSR Return",
-      "label": "NEW #1 Value Overall · Fast KE86 + CZ Nonstop CAN Return (Jan 21–31)",
-      "dates": "Jan 21–31",
-      "split": "4 Harbin · 4 Shenzhen",
-      "nights": 8,
-      "price": 4663.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": false,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": false,
-      "outOnlyHrs": false,
-      "seaH": 43.8,
-      "nycH": 52.3,
-      "sydH": 30.3,
-      "groupH": 156.7,
-      "trueGroupH": 156.7,
-      "sleepExclH": 0.0,
-      "ptoSea": 6,
-      "ptoNyc": 6,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "Extended 8-night trip (NYC departs Thu Jan 21 23:00 → 6 US PTO days).",
-      "extraSydNights": 0,
-      "sydReturnDate": "Jan 31 (nonstop CAN→SYD · 0 extra nights)",
-      "groundEstUsd": 33,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "Korean Air & China Southern intl include checked bags; verify Juneyao HO2376 domestic 20kg bag allowance. +$33 est. HSR Shenzhen North→Guangzhou South (3×$11).",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "NEW #1 VALUE SCORE OVERALL ($4,663 air / $4,696 all-in, 156.7h, Val $7,830): SYD China Southern CZ326/8325 drops to $1,778 via CAN (–$480 vs SZX's $2,258!) with 15h 15m out + nonstop CAN→SYD back!",
-      "tier": "NEW #1 Value Overall",
-      "tip": "Crushes every other route on $20/hr Value Score ($7,830): 8 full nights, 0 extra SYD nights, fast NYC KE86 (25h 35m), and nonstop CAN→SYD for only $4,696 all-in (6 US PTO days).",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · US 240h TWOV ONLY if exiting to a 3rd country/region different from entry transit (else China L-visa).",
-        "twovLikely": false,
-        "canadaEta": false,
-        "notes": "US passport holders flying ICN→China and exiting China→ICN return to the SAME country (South Korea), which does NOT qualify for 240h TWOV—US travelers need a China L-visa unless entering/exiting via two different 3rd countries/regions (see SZ-14 via HKG)."
-      },
-      "cashBreakdown": {
-        "intlAir": 3931.0,
-        "regionalAir": 732.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1091.0,
-          "airCost": 1091.0,
-          "hours": 43.8,
-          "legs": 3
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1428.0,
-          "airCost": 1428.0,
-          "hours": 52.3,
-          "legs": 3
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2144.0,
-          "airCost": 2144.0,
-          "hours": 30.3,
-          "legs": 3
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE48/KE197",
-          "route": "SEA → ICN → HRB",
-          "dep": "Jan 21 00:10",
-          "arr": "Jan 22 13:35",
-          "layover": "ICN 7h 00m",
-          "dur": "21h 25m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE86/KE197",
-          "route": "JFK → ICN → HRB",
-          "dep": "Jan 21 23:00",
-          "arr": "Jan 23 13:35",
-          "layover": "ICN 7h 45m",
-          "dur": "25h 35m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "China Southern",
-          "num": "CZ326/CZ8325",
-          "route": "SYD → CAN → HRB",
-          "dep": "Jan 21 11:25",
-          "arr": "Jan 21 23:40",
-          "layover": "CAN 1h 30m",
-          "dur": "15h 15m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 27 18:50",
-          "arr": "Jan 27 23:45",
-          "layover": "Nonstop (Jan 26 also $732)",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE47",
-          "route": "SZX → ICN → SEA",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 20m",
-          "dur": "17h 30m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE866/KE87",
-          "route": "CAN → ICN → JFK (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "30m HSR + ICN ~4h",
-          "dur": "21h 50m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "China Southern",
-          "num": "CZ325",
-          "route": "CAN → SYD (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "30m HSR · Nonstop flight",
-          "dur": "10h 05m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → HRB (Jan 21) / SZX → SEA ($908 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklWbXhKTjFsbFdrSjFUa1ZCUmw5MmVFRkNSeTB0TFMwdExTMHRMWEJxWW1Ock0wRkJRVUZCUjNOMlYwUlZSSEpGU1U5QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → HRB (Jan 21) / CAN → JFK KE86 ($1,245 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTIxagcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklSMjFaZEV0bE9GTktYMWxCUjBkSVJVRkNSeTB0TFMwdExTMHRMWEJtWm1zeU1FRkJRVUZCUjNOMlYyVlJSR016TjA5QkVncExSVGcwZkV0Rk1UazNHZ3NJZ2JBR0VBSWFBMVZUUkRnZGNJR3dCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → HRB (Jan 21) / CAN → SYD CZ ($1,778 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVZWSlJiVGxaTkVWUGNuTkJSMUJmVUdkQ1J5MHRMUzB0TFMwdExYQnFZbVZ5TTBGQlFVRkJSM04yVjJWUlRWWTVibWRCRWd4SVZUYzNObnhJVlRjd056TWFDd2pNckFvUUFob0RWVk5FT0Ixd3pLd0u6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 27 HO2376 ($732 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI3agcIARIDSFJCcgcIARIDU1pYQAFAAUABQAFIAVIDVVNEemxDalJJZFhWTlNXUldjbmRXTm5OQlJpMW9VMUZDUnkwdExTMHRMUzF3Wm1adE1TMXVNVUZCUVVGQlIzTjJWMFJaU2xwTlgxZEJFZ1pJVHpJek56WWFDd2p3dXdRUUFob0RWVk5FT0ROdzhMc0W6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    },
-    {
-      "id": "SZ-11",
-      "sourceId": "LIVE-DEC25-SZ11",
-      "dest": "Shenzhen + CAN HSR Return",
-      "label": "NEW Lowest Cash Overall · 4/4 Split · CAN Return (Jan 21–31)",
-      "dates": "Jan 21–31",
-      "split": "4 Harbin · 4 Shenzhen",
-      "nights": 8,
-      "price": 4381.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": false,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": false,
-      "outOnlyHrs": false,
-      "seaH": 43.8,
-      "nycH": 64.8,
-      "sydH": 35.9,
-      "groupH": 180.4,
-      "trueGroupH": 180.4,
-      "sleepExclH": 0.0,
-      "ptoSea": 7,
-      "ptoNyc": 7,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "Extended 8-night trip (7 US PTO days; Thu Jan 21 – Sun Jan 31).",
-      "extraSydNights": 0,
-      "sydReturnDate": "Jan 31 (via CAN · 0 extra nights)",
-      "groundEstUsd": 33,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "Korean Air & Hainan intl include checked bags; verify Juneyao HO2376 domestic 20kg bag allowance. +$33 est. HSR Shenzhen North→Guangzhou South (3×$11).",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "NEW CHEAPEST OVERALL ($4,381 air / $4,414 all-in): beats every v12 route! Combines Jan 21–31 SEA ($908 SZX) + NYC KE84 ($1,045 CAN, –$63 vs SZX) + SYD×2 Hainan ($1,696 CAN, 0 extra nights) + Jan 27 HO2376 ($732).",
-      "tier": "NEW Lowest Cash Overall",
-      "tip": "Lowest airfare AND lowest all-in cost of all 16 live routes ($4,381 air / $4,414 all-in) with 8 full nights and 0 extra SYD nights. Upgrade to SZ-12 (+$282) for fast NYC KE86 & nonstop CAN→SYD.",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · US 240h TWOV ONLY if exiting to a 3rd country/region different from entry transit (else China L-visa).",
-        "twovLikely": false,
-        "canadaEta": false,
-        "notes": "US passport holders flying ICN→China and exiting China→ICN return to the SAME country (South Korea), which does NOT qualify for 240h TWOV—US travelers need a China L-visa unless entering/exiting via two different 3rd countries/regions (see SZ-14 via HKG)."
-      },
-      "cashBreakdown": {
-        "intlAir": 3649.0,
-        "regionalAir": 732.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1091.0,
-          "airCost": 1091.0,
-          "hours": 43.8,
-          "legs": 3
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1228.0,
-          "airCost": 1228.0,
-          "hours": 64.8,
-          "legs": 3
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2062.0,
-          "airCost": 2062.0,
-          "hours": 35.9,
-          "legs": 3
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE48/KE197",
-          "route": "SEA → ICN → HRB",
-          "dep": "Jan 21 00:10",
-          "arr": "Jan 22 13:35",
-          "layover": "ICN 7h 00m",
-          "dur": "21h 25m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE84/KE197",
-          "route": "JFK → ICN → HRB",
-          "dep": "Jan 21 10:30",
-          "arr": "Jan 23 13:35",
-          "layover": "ICN ~20h (overnight)",
-          "dur": "38h 05m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "Hainan Airlines",
-          "num": "HU776/HU7073",
-          "route": "SYD → HAK → HRB",
-          "dep": "Jan 21 21:00",
-          "arr": "Jan 22 12:00",
-          "layover": "HAK 3h 20m",
-          "dur": "18h 00m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 27 18:50",
-          "arr": "Jan 27 23:45",
-          "layover": "Nonstop (Jan 26 also $732)",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE47",
-          "route": "SZX → ICN → SEA",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 20m",
-          "dur": "17h 30m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE866/KE87",
-          "route": "CAN → ICN → JFK (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "30m HSR + ICN ~4h",
-          "dur": "21h 50m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "Hainan Airlines",
-          "num": "HU7028/HU775",
-          "route": "CAN → HAK → SYD (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "30m HSR + HAK ~1h 45m",
-          "dur": "13h 00m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → HRB (Jan 21) / SZX → SEA ($908 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklWbXhKTjFsbFdrSjFUa1ZCUmw5MmVFRkNSeTB0TFMwdExTMHRMWEJxWW1Ock0wRkJRVUZCUjNOMlYwUlZSSEpGU1U5QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → HRB (Jan 21) / CAN → JFK KE84 ($1,045 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTIxagcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklSMjFaZEV0bE9GTktYMWxCUjBkSVJVRkNSeTB0TFMwdExTMHRMWEJtWm1zeU1FRkJRVUZCUjNOMlYyVlJSR016TjA5QkVncExSVGcwZkV0Rk1UazNHZ3NJZ2JBR0VBSWFBMVZUUkRnZGNJR3dCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → HRB (Jan 21) / CAN → SYD HU ($1,696 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVZWSlJiVGxaTkVWUGNuTkJSMUJmVUdkQ1J5MHRMUzB0TFMwdExYQnFZbVZ5TTBGQlFVRkJSM04yVjJWUlRWWTVibWRCRWd4SVZUYzNObnhJVlRjd056TWFDd2pNckFvUUFob0RWVk5FT0Ixd3pLd0u6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 27 HO2376 ($732 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI3agcIARIDSFJCcgcIARIDU1pYQAFAAUABQAFIAVIDVVNEemxDalJJZFhWTlNXUldjbmRXTm5OQlJpMW9VMUZDUnkwdExTMHRMUzF3Wm1adE1TMXVNVUZCUVVGQlIzTjJWMFJaU2xwTlgxZEJFZ1pJVHpJek56WWFDd2p3dXdRUUFob0RWVk5FT0ROdzhMc0W6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    },
-    {
-      "id": "SZ-09",
-      "sourceId": "LIVE-DEC25-SZ09",
-      "dest": "Shenzhen + CAN HSR Return",
-      "label": "Lowest Cash · 2/4 Split · CAN Return Hack (Jan 27 Hop)",
-      "dates": "Jan 24–31",
-      "split": "2 Harbin · 4 Shenzhen",
-      "nights": 6,
-      "price": 4406.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": false,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": false,
-      "outOnlyHrs": false,
-      "seaH": 43.8,
-      "nycH": 63.3,
-      "sydH": 38.7,
-      "groupH": 184.5,
-      "trueGroupH": 184.5,
-      "sleepExclH": 0.0,
-      "ptoSea": 5,
-      "ptoNyc": 5,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "5 US PTO days (Jan 24–31).",
-      "extraSydNights": 0,
-      "sydReturnDate": "Jan 31 (via CAN · 0 extra nights)",
-      "groundEstUsd": 33,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "Korean Air & Shenzhen Airlines intl include checked bags; verify Juneyao HO2376 domestic 20kg bag allowance. +$33 est. HSR Shenzhen North→Guangzhou South (3×$11).",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "Cheapest live airfare of ALL Harbin+Shenzhen routes ($4,406 cash / $4,439 all-in): combines Jan 27 HO2376 ($732) with CAN return hack for NYC ($1,045) & SYD×2 ($1,721, 0 extra nights).",
-      "tier": "Lowest Cash Overall",
-      "tip": "Beats every pure-SZX route on cash ($4,406 air + $33 HSR = $4,439 all-in) with 0 extra SYD nights and only 5 US PTO days. NYC takes KE82 overnight; upgrade NYC to fast KE88 (+$200) or shift hop to Jan 28 (+$64) for 3/3.",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · US 240h TWOV ONLY if exiting to a 3rd country/region different from ICN (else China L-visa).",
-        "twovLikely": false,
-        "canadaEta": false,
-        "notes": "US passport holders flying ICN→HRB and exiting SZX/CAN→ICN return to the SAME country (South Korea), which does NOT qualify for 240h TWOV—US travelers need a China L-visa unless routing outbound/return via two different 3rd countries/regions (e.g., ICN out, HKG/TYO back)."
-      },
-      "cashBreakdown": {
-        "intlAir": 3674.0,
-        "regionalAir": 732.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1091.0,
-          "airCost": 1091.0,
-          "hours": 43.8,
-          "legs": 3
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1228.0,
-          "airCost": 1228.0,
-          "hours": 63.3,
-          "legs": 3
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2087.0,
-          "airCost": 2087.0,
-          "hours": 38.7,
-          "legs": 3
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE48/KE197",
-          "route": "SEA → ICN → HRB",
-          "dep": "Jan 24 00:10",
-          "arr": "Jan 25 13:35",
-          "layover": "ICN 7h 00m",
-          "dur": "21h 25m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE82/KE197",
-          "route": "JFK → ICN → HRB",
-          "dep": "Jan 24 12:00",
-          "arr": "Jan 26 13:35",
-          "layover": "ICN 18h 35m (overnight)",
-          "dur": "36h 35m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "Shenzhen Airlines",
-          "num": "ZH816/ZH9623",
-          "route": "SYD → SZX → HRB",
-          "dep": "Jan 24 22:10",
-          "arr": "Jan 25 18:50",
-          "layover": "SZX 10h 05m",
-          "dur": "23h 40m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 27 18:50",
-          "arr": "Jan 27 23:45",
-          "layover": "Nonstop",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE47",
-          "route": "SZX → ICN → SEA",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 20m",
-          "dur": "17h 30m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE866/KE87",
-          "route": "CAN → ICN → JFK (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "30m HSR + ICN ~4h",
-          "dur": "21h 50m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "Shenzhen Airlines",
-          "num": "ZH/CZ via CAN",
-          "route": "CAN → SYD (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "30m HSR from SZX",
-          "dur": "10h 05m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → HRB / SZX → SEA ($908 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklaSG8zYjB0d1VEVkJXVFJCUjBSME5YZENSeTB0TFMwdExTMHRMWEJtYTNNeE9VRkJRVUZCUjNOMlZuWlpUVGxRTld0QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → HRB / CAN → JFK KE82 ($1,045 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklTRVpPUm5WNVlWZHpRVWxCUjNaeFYyZENSeTB0TFMwdExTMHRMWEJxWW5KdE1rRkJRVUZCUjNOMlYwWkpSV3RaYkdWQkVncExSVGd5ZkV0Rk1UazNHZ3NJZ2JBR0VBSWFBMVZUUkRnZGNJR3dCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → HRB / CAN → SYD ZH ($1,721 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSWNIbHhkR3REWnpOd2NHZEJSemRNVW1kQ1J5MHRMUzB0TFMwdExYQm1ZWEl4TWtGQlFVRkJSM04yVjBaSlNrMDJRVXRCRWd4YVNEZ3hObnhhU0RrMk1qTWFDd2pFd0FvUUFob0RWVk5FT0Ixd3hNQUu6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 27 HO2376 ($732 for 4 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI3agcIARIDSFJCcgcIARIDU1pYQAFAAUABQAFIAVIDVVNEemxDalJJZFhWTlNXUldjbmRXTm5OQlJpMW9VMUZDUnkwdExTMHRMUzF3Wm1adE1TMXVNVUZCUVVGQlIzTjJWMFJaU2xwTlgxZEJFZ1pJVHpJek56WWFDd2p3dXdRUUFob0RWVk5FT0ROdzhMc0W6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    },
-    {
-      "id": "SZ-04",
-      "sourceId": "LIVE-DEC25-SZ04",
-      "dest": "Shenzhen (Pure SZX)",
-      "label": "Cheapest Pure SZX · 4/4 Split (Jan 21–31 · Live Re-Index)",
-      "dates": "Jan 21–31",
-      "split": "4 Harbin · 4 Shenzhen",
-      "nights": 8,
-      "price": 4444.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": false,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": false,
-      "outOnlyHrs": false,
-      "seaH": 43.8,
-      "nycH": 64.3,
-      "sydH": 35.9,
-      "groupH": 179.9,
-      "trueGroupH": 179.9,
-      "sleepExclH": 0.0,
-      "ptoSea": 7,
-      "ptoNyc": 7,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "Extended 8-night trip (7 US PTO days; Thu Jan 21 – Sun Jan 31).",
-      "extraSydNights": 0,
-      "sydReturnDate": "Jan 31 (0 extra nights)",
-      "groundEstUsd": 0,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "Korean Air & Hainan intl include checked bags; verify Juneyao HO2376 domestic 20kg bag allowance.",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "Live Dec 25 re-index of WA-54: dropped –$94 below old Dec 16 quote ($4,538 → $4,444)! Pure SZX return for all 4 travelers, 0 extra SYD nights, 8 shared nights (Jan 26 or Jan 27 HO2376 both $732).",
-      "tier": "Cheapest Pure SZX",
-      "tip": "Lowest all-in pure-SZX itinerary ($4,444, 0 HSR transfers, 0 extra SYD nights, 8 full nights). Trade-off: requires 7 US PTO days and NYC takes KE84 overnight (see SZ-05 for fast KE86 at $4,644).",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · US 240h TWOV ONLY if exiting to a 3rd country/region different from ICN (else China L-visa).",
-        "twovLikely": false,
-        "canadaEta": false,
-        "notes": "US passport holders flying ICN→HRB and exiting SZX/CAN→ICN return to the SAME country (South Korea), which does NOT qualify for 240h TWOV—US travelers need a China L-visa unless routing outbound/return via two different 3rd countries/regions (e.g., ICN out, HKG/TYO back)."
-      },
-      "cashBreakdown": {
-        "intlAir": 3712.0,
-        "regionalAir": 732.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1091.0,
-          "airCost": 1091.0,
-          "hours": 43.8,
-          "legs": 3
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1291.0,
-          "airCost": 1291.0,
-          "hours": 64.3,
-          "legs": 3
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2062.0,
-          "airCost": 2062.0,
-          "hours": 35.9,
-          "legs": 3
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE48/KE197",
-          "route": "SEA → ICN → HRB",
-          "dep": "Jan 21 00:10",
-          "arr": "Jan 22 13:35",
-          "layover": "ICN 7h 00m",
-          "dur": "21h 25m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE84/KE197",
-          "route": "JFK → ICN → HRB",
-          "dep": "Jan 21 10:30",
-          "arr": "Jan 23 13:35",
-          "layover": "ICN ~20h (overnight)",
-          "dur": "38h 05m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "Hainan Airlines",
-          "num": "HU776/HU7073",
-          "route": "SYD → HAK → HRB",
-          "dep": "Jan 21 21:00",
-          "arr": "Jan 22 12:00",
-          "layover": "HAK 3h 20m",
-          "dur": "18h 00m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 27 18:50",
-          "arr": "Jan 27 23:45",
-          "layover": "Nonstop (Jan 26 also $732)",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE47",
-          "route": "SZX → ICN → SEA",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 20m",
-          "dur": "17h 30m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE87",
-          "route": "SZX → ICN → JFK",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 05m",
-          "dur": "21h 20m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "Hainan Airlines",
-          "num": "HU7028/HU775",
-          "route": "SZX → HAK → SYD",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "HAK ~1h 45m",
-          "dur": "13h 00m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → HRB (Jan 21) / SZX → SEA (Jan 31) ($908 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklWbXhKTjFsbFdrSjFUa1ZCUmw5MmVFRkNSeTB0TFMwdExTMHRMWEJxWW1Ock0wRkJRVUZCUjNOMlYwUlZSSEpGU1U5QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → HRB (Jan 21) / SZX → JFK KE84 ($1,108 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTIxagcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklaa3hJY0VkblkycElZMk5CUmpSMlJuZENSeTB0TFMwdExTMHRjR3BpYTJjeE5FRkJRVUZCUjNOMlYwUlZTMXBITVZkQkVncExSVGcwZkV0Rk1UazNHZ3NJbmVFR0VBSWFBMVZUUkRnZGNKM2hCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → HRB (Jan 21) / SZX → SYD Hainan ($1,696 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVNqZHBPVXBQUmtnMFJGRkJSME5aU1dkQ1J5MHRMUzB0TFMwdGNHcGlibk15TUVGQlFVRkJSM04yVjBSWlFXTnJZbWxCRWd4SVZUYzNObnhJVlRjd056TWFDd2pNckFvUUFob0RWVk5FT0Ixd3pLd0u6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 27 HO2376 ($732 live · Jan 26 also $732)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI3agcIARIDSFJCcgcIARIDU1pYQAFAAUABQAFIAVIDVVNEemxDalJJZFhWTlNXUldjbmRXTm5OQlJpMW9VMUZDUnkwdExTMHRMUzF3Wm1adE1TMXVNVUZCUVVGQlIzTjJWMFJaU2xwTlgxZEJFZ1pJVHpJek56WWFDd2p3dXdRUUFob0RWVk5FT0ROdzhMc0W6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    },
-    {
-      "id": "SZ-06",
-      "sourceId": "LIVE-DEC25-SZ06",
-      "dest": "Shenzhen + CAN HSR Return",
-      "label": "Cheapest 3/3 Split · Zero Extra Nights via CAN Return",
-      "dates": "Jan 24–31",
-      "split": "3 Harbin · 3 Shenzhen",
-      "nights": 6,
-      "price": 4470.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": false,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": false,
-      "outOnlyHrs": false,
-      "seaH": 43.8,
-      "nycH": 63.3,
-      "sydH": 38.7,
-      "groupH": 184.5,
-      "trueGroupH": 184.5,
-      "sleepExclH": 0.0,
-      "ptoSea": 5,
-      "ptoNyc": 5,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "5 US PTO days (Jan 24–31).",
-      "extraSydNights": 0,
-      "sydReturnDate": "Jan 31 (via CAN · 0 extra nights)",
-      "groundEstUsd": 33,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "Korean Air & Shenzhen Airlines intl include checked bags; verify Juneyao HO2376 domestic 20kg bag allowance. +$33 est. HSR Shenzhen North→Guangzhou South (3×$11).",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "Cheapest 3/3 split with ZERO extra SYD nights ($4,470 air + $33 HSR = $4,503 all-in): saves $125 all-in vs pure-SZX SZ-02 ($4,628) while eliminating the extra Harbin pre-night for SYD.",
-      "tier": "Cheapest 3/3 Split",
-      "tip": "Best budget 3/3 Harbin+Shenzhen route: 5 US PTO days, 0 extra SYD nights, and $4,503 all-in. Only trade-off is NYC's KE82 Seoul overnight (upgrade to SZ-07 for +$200).",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · US 240h TWOV ONLY if exiting to a 3rd country/region different from ICN (else China L-visa).",
-        "twovLikely": false,
-        "canadaEta": false,
-        "notes": "US passport holders flying ICN→HRB and exiting SZX/CAN→ICN return to the SAME country (South Korea), which does NOT qualify for 240h TWOV—US travelers need a China L-visa unless routing outbound/return via two different 3rd countries/regions (e.g., ICN out, HKG/TYO back)."
-      },
-      "cashBreakdown": {
-        "intlAir": 3674.0,
-        "regionalAir": 796.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1107.0,
-          "airCost": 1107.0,
-          "hours": 43.8,
-          "legs": 3
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1244.0,
-          "airCost": 1244.0,
-          "hours": 63.3,
-          "legs": 3
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2119.0,
-          "airCost": 2119.0,
-          "hours": 38.7,
-          "legs": 3
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE48/KE197",
-          "route": "SEA → ICN → HRB",
-          "dep": "Jan 24 00:10",
-          "arr": "Jan 25 13:35",
-          "layover": "ICN 7h 00m",
-          "dur": "21h 25m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE82/KE197",
-          "route": "JFK → ICN → HRB",
-          "dep": "Jan 24 12:00",
-          "arr": "Jan 26 13:35",
-          "layover": "ICN 18h 35m (overnight)",
-          "dur": "36h 35m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "Shenzhen Airlines",
-          "num": "ZH816/ZH9623",
-          "route": "SYD → SZX → HRB",
-          "dep": "Jan 24 22:10",
-          "arr": "Jan 25 18:50",
-          "layover": "SZX 10h 05m",
-          "dur": "23h 40m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 28 18:50",
-          "arr": "Jan 28 23:45",
-          "layover": "Nonstop",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE47",
-          "route": "SZX → ICN → SEA",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 20m",
-          "dur": "17h 30m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE866/KE87",
-          "route": "CAN → ICN → JFK (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "30m HSR + ICN ~4h",
-          "dur": "21h 50m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "Shenzhen Airlines",
-          "num": "ZH/CZ via CAN",
-          "route": "CAN → SYD (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "30m HSR from SZX",
-          "dur": "10h 05m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → HRB / SZX → SEA ($908 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklaSG8zYjB0d1VEVkJXVFJCUjBSME5YZENSeTB0TFMwdExTMHRMWEJtYTNNeE9VRkJRVUZCUjNOMlZuWlpUVGxRTld0QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → HRB / CAN → JFK KE82 ($1,045 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklTRVpPUm5WNVlWZHpRVWxCUjNaeFYyZENSeTB0TFMwdExTMHRMWEJxWW5KdE1rRkJRVUZCUjNOMlYwWkpSV3RaYkdWQkVncExSVGd5ZkV0Rk1UazNHZ3NJZ2JBR0VBSWFBMVZUUkRnZGNJR3dCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → HRB / CAN → SYD ZH ($1,721 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSWNIbHhkR3REWnpOd2NHZEJSemRNVW1kQ1J5MHRMUzB0TFMwdExYQm1ZWEl4TWtGQlFVRkJSM04yVjBaSlNrMDJRVXRCRWd4YVNEZ3hObnhhU0RrMk1qTWFDd2pFd0FvUUFob0RWVk5FT0Ixd3hNQUu6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 28 HO2376 ($796 for 4 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhogEgoyMDI3LTAxLTI4KABqBwgBEgNIUkJyBwgBEgNTWlhAAUABQAFAAUgBUgNVU0R6bENqUklWVkpSYlRsWk5FVlBjbk5CUjA1eGFtZENSeTB0TFMwdExTMHRMWEJxWW1WeU0wRkJRVUZCUjNOMlZqQkJTMkZ6YnkxQkVnWklUekl6TnpZYUN3anc3UVFRQWhvRFZWTkVPRE53OE8wRboBBAgCEAI&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    },
-    {
-      "id": "SZ-05",
-      "sourceId": "LIVE-DEC25-SZ05",
-      "dest": "Shenzhen (Pure SZX)",
-      "label": "Best Value Pure SZX · Fast KE86 + 4/4 Split (Jan 21–31)",
-      "dates": "Jan 21–31",
-      "split": "4 Harbin · 4 Shenzhen",
-      "nights": 8,
-      "price": 4644.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": false,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": false,
-      "outOnlyHrs": false,
-      "seaH": 43.8,
-      "nycH": 51.8,
-      "sydH": 35.9,
-      "groupH": 167.4,
-      "trueGroupH": 167.4,
-      "sleepExclH": 0.0,
-      "ptoSea": 6,
-      "ptoNyc": 6,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "Extended 8-night trip (NYC departs Thu Jan 21 23:00 → 6 US PTO days).",
-      "extraSydNights": 0,
-      "sydReturnDate": "Jan 31 (0 extra nights)",
-      "groundEstUsd": 0,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "Korean Air & Hainan intl include checked bags; verify Juneyao HO2376 domestic 20kg bag allowance.",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "Upgrades SZ-04 with fast NYC KE86 ($1,308, departs Jan 21 23:00 — saves 12.5h & 1 PTO day vs KE84). Pure SZX return, 0 extra SYD nights, 8 full nights at $4,644.",
-      "tier": "Best Value Pure SZX",
-      "tip": "Strongest pure-SZX value ($4,644 cash, 167.4h, 0 extra SYD nights, 8 full nights). Ideal if US travelers can spare 6 PTO days (late Thu night departure).",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · US 240h TWOV ONLY if exiting to a 3rd country/region different from ICN (else China L-visa).",
-        "twovLikely": false,
-        "canadaEta": false,
-        "notes": "US passport holders flying ICN→HRB and exiting SZX/CAN→ICN return to the SAME country (South Korea), which does NOT qualify for 240h TWOV—US travelers need a China L-visa unless routing outbound/return via two different 3rd countries/regions (e.g., ICN out, HKG/TYO back)."
-      },
-      "cashBreakdown": {
-        "intlAir": 3912.0,
-        "regionalAir": 732.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1091.0,
-          "airCost": 1091.0,
-          "hours": 43.8,
-          "legs": 3
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1491.0,
-          "airCost": 1491.0,
-          "hours": 51.8,
-          "legs": 3
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2062.0,
-          "airCost": 2062.0,
-          "hours": 35.9,
-          "legs": 3
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE48/KE197",
-          "route": "SEA → ICN → HRB",
-          "dep": "Jan 21 00:10",
-          "arr": "Jan 22 13:35",
-          "layover": "ICN 7h 00m",
-          "dur": "21h 25m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE86/KE197",
-          "route": "JFK → ICN → HRB",
-          "dep": "Jan 21 23:00",
-          "arr": "Jan 23 13:35",
-          "layover": "ICN 7h 45m",
-          "dur": "25h 35m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "Hainan Airlines",
-          "num": "HU776/HU7073",
-          "route": "SYD → HAK → HRB",
-          "dep": "Jan 21 21:00",
-          "arr": "Jan 22 12:00",
-          "layover": "HAK 3h 20m",
-          "dur": "18h 00m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 27 18:50",
-          "arr": "Jan 27 23:45",
-          "layover": "Nonstop (Jan 26 also $732)",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE47",
-          "route": "SZX → ICN → SEA",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 20m",
-          "dur": "17h 30m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE87",
-          "route": "SZX → ICN → JFK",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 05m",
-          "dur": "21h 20m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "Hainan Airlines",
-          "num": "HU7028/HU775",
-          "route": "SZX → HAK → SYD",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "HAK ~1h 45m",
-          "dur": "13h 00m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → HRB (Jan 21) / SZX → SEA (Jan 31) ($908 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklWbXhKTjFsbFdrSjFUa1ZCUmw5MmVFRkNSeTB0TFMwdExTMHRMWEJxWW1Ock0wRkJRVUZCUjNOMlYwUlZSSEpGU1U5QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → HRB (Jan 21) / SZX → JFK KE86 ($1,308 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTIxagcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklaa3hJY0VkblkycElZMk5CUmpSMlJuZENSeTB0TFMwdExTMHRjR3BpYTJjeE5FRkJRVUZCUjNOMlYwUlZTMXBITVZkQkVncExSVGcwZkV0Rk1UazNHZ3NJbmVFR0VBSWFBMVZUUkRnZGNKM2hCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → HRB (Jan 21) / SZX → SYD Hainan ($1,696 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVNqZHBPVXBQUmtnMFJGRkJSME5aU1dkQ1J5MHRMUzB0TFMwdGNHcGlibk15TUVGQlFVRkJSM04yVjBSWlFXTnJZbWxCRWd4SVZUYzNObnhJVlRjd056TWFDd2pNckFvUUFob0RWVk5FT0Ixd3pLd0u6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 27 HO2376 ($732 live · Jan 26 also $732)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI3agcIARIDSFJCcgcIARIDU1pYQAFAAUABQAFIAVIDVVNEemxDalJJZFhWTlNXUldjbmRXTm5OQlJpMW9VMUZDUnkwdExTMHRMUzF3Wm1adE1TMXVNVUZCUVVGQlIzTjJWMFJaU2xwTlgxZEJFZ1pJVHpJek56WWFDd2p3dXdRUUFob0RWVk5FT0ROdzhMc0W6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    },
-    {
-      "id": "SZ-08",
-      "sourceId": "LIVE-DEC25-SZ08",
-      "dest": "Shenzhen + CAN HSR Return",
-      "label": "#1 Value Score · Fastest 3/3 · KE88 + CZ + CAN Return",
-      "dates": "Jan 24–31",
-      "split": "3 Harbin · 3 Shenzhen",
-      "nights": 6,
-      "price": 4905.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": false,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": false,
-      "outOnlyHrs": false,
-      "seaH": 43.8,
-      "nycH": 50.8,
-      "sydH": 30.3,
-      "groupH": 155.2,
-      "trueGroupH": 155.2,
-      "sleepExclH": 0.0,
-      "ptoSea": 5,
-      "ptoNyc": 5,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "5 US PTO days (Jan 24–31).",
-      "extraSydNights": 0,
-      "sydReturnDate": "Jan 31 (nonstop CAN→SYD · 0 extra nights)",
-      "groundEstUsd": 33,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "Korean Air & China Southern intl include checked bags; verify Juneyao HO2376 domestic 20kg bag allowance. +$33 est. HSR Shenzhen North→Guangzhou South (3×$11).",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "Fastest all-around 3/3 build at a $332 discount vs pure-SZX SZ-03 ($4,938 all-in vs $5,270): combines fast NYC KE88 (CAN $1,245) + fastest SYD China Southern CZ326/8325 (15h 15m out, nonstop CAN→SYD back, $1,956) + Jan 28 HO2376 ($796).",
-      "tier": "#1 Value 3/3",
-      "tip": "Wins #1 on pure $20/hr Value Score for 5-PTO-day 3/3 trips: 155.2h total door-to-door, 0 extra SYD nights, and saves $332 all-in vs pure-SZX SZ-03 via a 30-min HSR hop to CAN.",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · US 240h TWOV ONLY if exiting to a 3rd country/region different from ICN (else China L-visa).",
-        "twovLikely": false,
-        "canadaEta": false,
-        "notes": "US passport holders flying ICN→HRB and exiting SZX/CAN→ICN return to the SAME country (South Korea), which does NOT qualify for 240h TWOV—US travelers need a China L-visa unless routing outbound/return via two different 3rd countries/regions (e.g., ICN out, HKG/TYO back)."
-      },
-      "cashBreakdown": {
-        "intlAir": 4109.0,
-        "regionalAir": 796.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1107.0,
-          "airCost": 1107.0,
-          "hours": 43.8,
-          "legs": 3
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1444.0,
-          "airCost": 1444.0,
-          "hours": 50.8,
-          "legs": 3
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2354.0,
-          "airCost": 2354.0,
-          "hours": 30.3,
-          "legs": 3
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE48/KE197",
-          "route": "SEA → ICN → HRB",
-          "dep": "Jan 24 00:10",
-          "arr": "Jan 25 13:35",
-          "layover": "ICN 7h 00m",
-          "dur": "21h 25m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE88/KE197",
-          "route": "JFK → ICN → HRB",
-          "dep": "Jan 24 00:30",
-          "arr": "Jan 25 13:35",
-          "layover": "ICN 6h 10m",
-          "dur": "24h 05m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "China Southern",
-          "num": "CZ326/CZ8325",
-          "route": "SYD → CAN → HRB",
-          "dep": "Jan 24 11:25",
-          "arr": "Jan 24 23:40",
-          "layover": "CAN 1h 30m",
-          "dur": "15h 15m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 28 18:50",
-          "arr": "Jan 28 23:45",
-          "layover": "Nonstop",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE47",
-          "route": "SZX → ICN → SEA",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 20m",
-          "dur": "17h 30m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE866/KE87",
-          "route": "CAN → ICN → JFK (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "30m HSR + ICN ~4h",
-          "dur": "21h 50m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "China Southern",
-          "num": "CZ325",
-          "route": "CAN → SYD (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "30m HSR · Nonstop flight",
-          "dur": "10h 05m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → HRB / SZX → SEA ($908 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklaSG8zYjB0d1VEVkJXVFJCUjBSME5YZENSeTB0TFMwdExTMHRMWEJtYTNNeE9VRkJRVUZCUjNOMlZuWlpUVGxRTld0QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → HRB / CAN → JFK KE88 ($1,245 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklTRVpPUm5WNVlWZHpRVWxCUjNaeFYyZENSeTB0TFMwdExTMHRMWEJxWW5KdE1rRkJRVUZCUjNOMlYwWkpSV3RaYkdWQkVncExSVGd5ZkV0Rk1UazNHZ3NJZ2JBR0VBSWFBMVZUUkRnZGNJR3dCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → HRB / CAN → SYD CZ ($1,956 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSWNIbHhkR3REWnpOd2NHZEJSemRNVW1kQ1J5MHRMUzB0TFMwdExYQm1ZWEl4TWtGQlFVRkJSM04yVjBaSlNrMDJRVXRCRWd4YVNEZ3hObnhhU0RrMk1qTWFDd2pFd0FvUUFob0RWVk5FT0Ixd3hNQUu6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 28 HO2376 ($796 for 4 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhogEgoyMDI3LTAxLTI4KABqBwgBEgNIUkJyBwgBEgNTWlhAAUABQAFAAUgBUgNVU0R6bENqUklWVkpSYlRsWk5FVlBjbk5CUjA1eGFtZENSeTB0TFMwdExTMHRMWEJxWW1WeU0wRkJRVUZCUjNOMlZqQkJTMkZ6YnkxQkVnWklUekl6TnpZYUN3anc3UVFRQWhvRFZWTkVPRE53OE8wRboBBAgCEAI&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    },
-    {
-      "id": "SZ-07",
-      "sourceId": "LIVE-DEC25-SZ07",
-      "dest": "Shenzhen + CAN HSR Return",
-      "label": "Fast-NYC 3/3 Sweet Spot · KE88 + ZH + CAN Return",
-      "dates": "Jan 24–31",
-      "split": "3 Harbin · 3 Shenzhen",
-      "nights": 6,
-      "price": 4670.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": false,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": false,
-      "outOnlyHrs": false,
-      "seaH": 43.8,
-      "nycH": 50.8,
-      "sydH": 38.7,
-      "groupH": 172.0,
-      "trueGroupH": 172.0,
-      "sleepExclH": 0.0,
-      "ptoSea": 5,
-      "ptoNyc": 5,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "5 US PTO days (Jan 24–31).",
-      "extraSydNights": 0,
-      "sydReturnDate": "Jan 31 (via CAN · 0 extra nights)",
-      "groundEstUsd": 33,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "Korean Air & Shenzhen Airlines intl include checked bags; verify Juneyao HO2376 domestic 20kg bag allowance. +$33 est. HSR Shenzhen North→Guangzhou South (3×$11).",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "Balanced 3/3 build with fast NYC KE88 ($1,245 CAN) and budget SYD×2 Shenzhen Airlines ($1,721 CAN, 0 extra nights) = $4,670 air / $4,703 all-in.",
-      "tier": "Fast-NYC 3/3",
-      "tip": "Saves $125 all-in vs pure-SZX SZ-01 ($4,703 vs $4,828) with 0 extra SYD nights and fast NYC KE88. Upgrade SYD to CZ (+$235 → SZ-08) to cut 16.8 group hours.",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · US 240h TWOV ONLY if exiting to a 3rd country/region different from ICN (else China L-visa).",
-        "twovLikely": false,
-        "canadaEta": false,
-        "notes": "US passport holders flying ICN→HRB and exiting SZX/CAN→ICN return to the SAME country (South Korea), which does NOT qualify for 240h TWOV—US travelers need a China L-visa unless routing outbound/return via two different 3rd countries/regions (e.g., ICN out, HKG/TYO back)."
-      },
-      "cashBreakdown": {
-        "intlAir": 3874.0,
-        "regionalAir": 796.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1107.0,
-          "airCost": 1107.0,
-          "hours": 43.8,
-          "legs": 3
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1444.0,
-          "airCost": 1444.0,
-          "hours": 50.8,
-          "legs": 3
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2119.0,
-          "airCost": 2119.0,
-          "hours": 38.7,
-          "legs": 3
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE48/KE197",
-          "route": "SEA → ICN → HRB",
-          "dep": "Jan 24 00:10",
-          "arr": "Jan 25 13:35",
-          "layover": "ICN 7h 00m",
-          "dur": "21h 25m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE88/KE197",
-          "route": "JFK → ICN → HRB",
-          "dep": "Jan 24 00:30",
-          "arr": "Jan 25 13:35",
-          "layover": "ICN 6h 10m",
-          "dur": "24h 05m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "Shenzhen Airlines",
-          "num": "ZH816/ZH9623",
-          "route": "SYD → SZX → HRB",
-          "dep": "Jan 24 22:10",
-          "arr": "Jan 25 18:50",
-          "layover": "SZX 10h 05m",
-          "dur": "23h 40m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 28 18:50",
-          "arr": "Jan 28 23:45",
-          "layover": "Nonstop",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE47",
-          "route": "SZX → ICN → SEA",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 20m",
-          "dur": "17h 30m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE866/KE87",
-          "route": "CAN → ICN → JFK (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "30m HSR + ICN ~4h",
-          "dur": "21h 50m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "Shenzhen Airlines",
-          "num": "ZH/CZ via CAN",
-          "route": "CAN → SYD (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "30m HSR from SZX",
-          "dur": "10h 05m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → HRB / SZX → SEA ($908 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklaSG8zYjB0d1VEVkJXVFJCUjBSME5YZENSeTB0TFMwdExTMHRMWEJtYTNNeE9VRkJRVUZCUjNOMlZuWlpUVGxRTld0QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → HRB / CAN → JFK KE88 ($1,245 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklTRVpPUm5WNVlWZHpRVWxCUjNaeFYyZENSeTB0TFMwdExTMHRMWEJxWW5KdE1rRkJRVUZCUjNOMlYwWkpSV3RaYkdWQkVncExSVGd5ZkV0Rk1UazNHZ3NJZ2JBR0VBSWFBMVZUUkRnZGNJR3dCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → HRB / CAN → SYD ZH ($1,721 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSWNIbHhkR3REWnpOd2NHZEJSemRNVW1kQ1J5MHRMUzB0TFMwdExYQm1ZWEl4TWtGQlFVRkJSM04yVjBaSlNrMDJRVXRCRWd4YVNEZ3hObnhhU0RrMk1qTWFDd2pFd0FvUUFob0RWVk5FT0Ixd3hNQUu6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 28 HO2376 ($796 for 4 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhogEgoyMDI3LTAxLTI4KABqBwgBEgNIUkJyBwgBEgNTWlhAAUABQAFAAUgBUgNVU0R6bENqUklWVkpSYlRsWk5FVlBjbk5CUjA1eGFtZENSeTB0TFMwdExTMHRMWEJxWW1WeU0wRkJRVUZCUjNOMlZqQkJTMkZ6YnkxQkVnWklUekl6TnpZYUN3anc3UVFRQWhvRFZWTkVPRE53OE8wRboBBAgCEAI&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    },
-    {
-      "id": "SZ-01",
-      "sourceId": "LIVE-DEC25-SZ01",
-      "dest": "Shenzhen (Pure SZX)",
-      "label": "Pure SZX 3/3 · Fast KE88 + Hainan + HO2376",
-      "dates": "Jan 24–31",
-      "split": "3 Harbin · 3 Shenzhen",
-      "nights": 6,
-      "price": 4708.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": false,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": false,
-      "outOnlyHrs": false,
-      "seaH": 43.8,
-      "nycH": 50.3,
-      "sydH": 35.6,
-      "groupH": 165.3,
-      "trueGroupH": 165.3,
-      "sleepExclH": 0.0,
-      "ptoSea": 5,
-      "ptoNyc": 5,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "5 US PTO days (Jan 24–31).",
-      "extraSydNights": 1,
-      "sydReturnDate": "Jan 31 (arr HRB Jan 24)",
-      "groundEstUsd": 0,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "Korean Air & Hainan intl include checked bags; verify Juneyao HO2376 domestic 20kg bag allowance.",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "Best pure-SZX 3/3 balance (no HSR transfer needed): fast NYC KE88 ($1,308) + SEA ($908) + Jan 23 Hainan SYD×2 ($1,696, 1 pre-night HRB) + Jan 28 HO2376 ($796) = $4,708.",
-      "tier": "Pure SZX 3/3 Optimal",
-      "tip": "All 4 travelers fly out of SZX directly with 5 US PTO days and fast KE88 for NYC ($4,708 cash / $4,828 all-in w/ 1 SYD pre-night).",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · US 240h TWOV ONLY if exiting to a 3rd country/region different from ICN (else China L-visa).",
-        "twovLikely": false,
-        "canadaEta": false,
-        "notes": "US passport holders flying ICN→HRB and exiting SZX/CAN→ICN return to the SAME country (South Korea), which does NOT qualify for 240h TWOV—US travelers need a China L-visa unless routing outbound/return via two different 3rd countries/regions (e.g., ICN out, HKG/TYO back)."
-      },
-      "cashBreakdown": {
-        "intlAir": 3912.0,
-        "regionalAir": 796.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1107.0,
-          "airCost": 1107.0,
-          "hours": 43.8,
-          "legs": 3
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1507.0,
-          "airCost": 1507.0,
-          "hours": 50.3,
-          "legs": 3
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2094.0,
-          "airCost": 2094.0,
-          "hours": 35.6,
-          "legs": 3
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE48/KE197",
-          "route": "SEA → ICN → HRB",
-          "dep": "Jan 24 00:10",
-          "arr": "Jan 25 13:35",
-          "layover": "ICN 7h 00m",
-          "dur": "21h 25m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE88/KE197",
-          "route": "JFK → ICN → HRB",
-          "dep": "Jan 24 00:30",
-          "arr": "Jan 25 13:35",
-          "layover": "ICN 6h 10m",
-          "dur": "24h 05m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "Hainan Airlines",
-          "num": "HU776/HU7073",
-          "route": "SYD → HAK → HRB",
-          "dep": "Jan 23 21:00",
-          "arr": "Jan 24 11:40",
-          "layover": "HAK 3h 20m",
-          "dur": "17h 40m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 28 18:50",
-          "arr": "Jan 28 23:45",
-          "layover": "Nonstop",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE47",
-          "route": "SZX → ICN → SEA",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 20m",
-          "dur": "17h 30m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE87",
-          "route": "SZX → ICN → JFK",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 05m",
-          "dur": "21h 20m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "Hainan Airlines",
-          "num": "HU7028/HU775",
-          "route": "SZX → HAK → SYD",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "HAK ~1h 45m",
-          "dur": "13h 00m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → HRB / SZX → SEA ($908 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklaSG8zYjB0d1VEVkJXVFJCUjBSME5YZENSeTB0TFMwdExTMHRMWEJtYTNNeE9VRkJRVUZCUjNOMlZuWlpUVGxRTld0QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → HRB / SZX → JFK KE88 ($1,308 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUkljRmRSTkRKNWVDMHdTMjlCUjJOVFUyZENSeTB0TFMwdExTMHRMUzF3Wm1kNU1VRkJRVUZCUjNOMlZuWmpSVk5pZVVOQkVncExSVGd5ZkV0Rk1UazNHZ3NJbmVFR0VBSWFBMVZUUkRnZGNKM2hCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → HRB (Jan 23) / SZX → SYD (Jan 31) ($1,696 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIzagcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSWRsTllVWGRXUkdSd2FtZEJSblZMWjJkQ1J5MHRMUzB0TFMwdExYQnFlbW94TkVGQlFVRkJSM04yVmpCRlJVVXpSVmxCRWd4SVZUYzNObnhJVlRjd056TWFDd2pNckFvUUFob0RWVk5FT0Ixd3pLd0u6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 28 HO2376 ($796 for 4 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhogEgoyMDI3LTAxLTI4KABqBwgBEgNIUkJyBwgBEgNTWlhAAUABQAFAAUgBUgNVU0R6bENqUklWVkpSYlRsWk5FVlBjbk5CUjA1eGFtZENSeTB0TFMwdExTMHRMWEJxWW1WeU0wRkJRVUZCUjNOMlZqQkJTMkZ6YnkxQkVnWklUekl6TnpZYUN3anc3UVFRQWhvRFZWTkVPRE53OE8wRboBBAgCEAI&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    },
-    {
-      "id": "SZ-02",
-      "sourceId": "LIVE-DEC25-SZ02",
-      "dest": "Shenzhen (Pure SZX)",
-      "label": "Pure SZX 3/3 Budget · KE82 + Hainan + HO2376",
-      "dates": "Jan 24–31",
-      "split": "3 Harbin · 3 Shenzhen",
-      "nights": 6,
-      "price": 4508.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": false,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": false,
-      "outOnlyHrs": false,
-      "seaH": 43.8,
-      "nycH": 62.8,
-      "sydH": 35.6,
-      "groupH": 177.8,
-      "trueGroupH": 177.8,
-      "sleepExclH": 0.0,
-      "ptoSea": 5,
-      "ptoNyc": 5,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "5 US PTO days (Jan 24–31).",
-      "extraSydNights": 1,
-      "sydReturnDate": "Jan 31 (arr HRB Jan 24)",
-      "groundEstUsd": 0,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "Korean Air & Hainan intl include checked bags; verify Juneyao HO2376 domestic 20kg bag allowance.",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "Cheapest pure-SZX 5-PTO-day 3/3 build ($4,508 cash / $4,628 all-in): saves $200 vs SZ-01 by putting NYC on KE82 ($1,108, 18h 35m Seoul overnight).",
-      "tier": "Pure SZX 3/3 Budget",
-      "tip": "Pure SZX departure for all 4 travelers at $4,508 cash; compare against SZ-06 ($4,503 all-in, 0 extra SYD nights via CAN).",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · US 240h TWOV ONLY if exiting to a 3rd country/region different from ICN (else China L-visa).",
-        "twovLikely": false,
-        "canadaEta": false,
-        "notes": "US passport holders flying ICN→HRB and exiting SZX/CAN→ICN return to the SAME country (South Korea), which does NOT qualify for 240h TWOV—US travelers need a China L-visa unless routing outbound/return via two different 3rd countries/regions (e.g., ICN out, HKG/TYO back)."
-      },
-      "cashBreakdown": {
-        "intlAir": 3712.0,
-        "regionalAir": 796.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1107.0,
-          "airCost": 1107.0,
-          "hours": 43.8,
-          "legs": 3
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1307.0,
-          "airCost": 1307.0,
-          "hours": 62.8,
-          "legs": 3
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2094.0,
-          "airCost": 2094.0,
-          "hours": 35.6,
-          "legs": 3
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE48/KE197",
-          "route": "SEA → ICN → HRB",
-          "dep": "Jan 24 00:10",
-          "arr": "Jan 25 13:35",
-          "layover": "ICN 7h 00m",
-          "dur": "21h 25m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE82/KE197",
-          "route": "JFK → ICN → HRB",
-          "dep": "Jan 24 12:00",
-          "arr": "Jan 26 13:35",
-          "layover": "ICN 18h 35m (overnight)",
-          "dur": "36h 35m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "Hainan Airlines",
-          "num": "HU776/HU7073",
-          "route": "SYD → HAK → HRB",
-          "dep": "Jan 23 21:00",
-          "arr": "Jan 24 11:40",
-          "layover": "HAK 3h 20m",
-          "dur": "17h 40m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 28 18:50",
-          "arr": "Jan 28 23:45",
-          "layover": "Nonstop",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE47",
-          "route": "SZX → ICN → SEA",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 20m",
-          "dur": "17h 30m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE87",
-          "route": "SZX → ICN → JFK",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 05m",
-          "dur": "21h 20m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "Hainan Airlines",
-          "num": "HU7028/HU775",
-          "route": "SZX → HAK → SYD",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "HAK ~1h 45m",
-          "dur": "13h 00m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → HRB / SZX → SEA ($908 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklaSG8zYjB0d1VEVkJXVFJCUjBSME5YZENSeTB0TFMwdExTMHRMWEJtYTNNeE9VRkJRVUZCUjNOMlZuWlpUVGxRTld0QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → HRB / SZX → JFK KE82 ($1,108 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUkljRmRSTkRKNWVDMHdTMjlCUjJOVFUyZENSeTB0TFMwdExTMHRMUzF3Wm1kNU1VRkJRVUZCUjNOMlZuWmpSVk5pZVVOQkVncExSVGd5ZkV0Rk1UazNHZ3NJbmVFR0VBSWFBMVZUUkRnZGNKM2hCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → HRB (Jan 23) / SZX → SYD (Jan 31) ($1,696 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIzagcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSWRsTllVWGRXUkdSd2FtZEJSblZMWjJkQ1J5MHRMUzB0TFMwdExYQnFlbW94TkVGQlFVRkJSM04yVmpCRlJVVXpSVmxCRWd4SVZUYzNObnhJVlRjd056TWFDd2pNckFvUUFob0RWVk5FT0Ixd3pLd0u6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 28 HO2376 ($796 for 4 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhogEgoyMDI3LTAxLTI4KABqBwgBEgNIUkJyBwgBEgNTWlhAAUABQAFAAUgBUgNVU0R6bENqUklWVkpSYlRsWk5FVlBjbk5CUjA1eGFtZENSeTB0TFMwdExTMHRMWEJxWW1WeU0wRkJRVUZCUjNOMlZqQkJTMkZ6YnkxQkVnWklUekl6TnpZYUN3anc3UVFRQWhvRFZWTkVPRE53OE8wRboBBAgCEAI&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    },
-    {
-      "id": "SZ-10",
-      "sourceId": "LIVE-DEC25-SZ10",
-      "dest": "Shenzhen + HKG HSR Return",
-      "label": "3/3 Split · HKG 14-Min HSR Return for SYD (Zero Extra Nights)",
-      "dates": "Jan 24–31",
-      "split": "3 Harbin · 3 Shenzhen",
-      "nights": 6,
-      "price": 4879.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": false,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": false,
-      "outOnlyHrs": false,
-      "seaH": 43.8,
-      "nycH": 50.3,
-      "sydH": 38.3,
-      "groupH": 170.7,
-      "trueGroupH": 170.7,
-      "sleepExclH": 0.0,
-      "ptoSea": 5,
-      "ptoNyc": 5,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "5 US PTO days (Jan 24–31).",
-      "extraSydNights": 0,
-      "sydReturnDate": "Jan 31 (via HKG · 14-min HSR)",
-      "groundEstUsd": 22,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "Korean Air & Shenzhen Airlines intl include checked bags; verify Juneyao HO2376 domestic 20kg bag allowance. +$22 est. HSR Shenzhen Futian→Hong Kong West Kowloon (2×$11).",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "SYD returns from HKG (14-min HSR from Shenzhen Futian) at $1,867 for 2 pax (0 extra nights), while SEA ($908) & NYC ($1,308 KE88) depart pure SZX.",
-      "tier": "HKG 14-Min HSR Option",
-      "tip": "Great if SYD travelers want a quick Hong Kong stopover or easier 14-min Futian HSR transfer ($4,901 all-in). CAN return (SZ-07/SZ-08) is cheaper or faster.",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · Exiting Shenzhen via HKG (3rd region) can enable 240h TWOV for US passports if entering via ICN (verify exact port rules).",
-        "twovLikely": true,
-        "canadaEta": false,
-        "notes": "In SZ-10, SYD exits via HKG (14-min HSR from Shenzhen Futian). US travelers flying ICN→HRB and SZX→ICN still return to Korea (L-visa unless they also exit via HKG/TYO)."
-      },
-      "cashBreakdown": {
-        "intlAir": 4083.0,
-        "regionalAir": 796.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1107.0,
-          "airCost": 1107.0,
-          "hours": 43.8,
-          "legs": 3
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1507.0,
-          "airCost": 1507.0,
-          "hours": 50.3,
-          "legs": 3
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2265.0,
-          "airCost": 2265.0,
-          "hours": 38.3,
-          "legs": 3
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE48/KE197",
-          "route": "SEA → ICN → HRB",
-          "dep": "Jan 24 00:10",
-          "arr": "Jan 25 13:35",
-          "layover": "ICN 7h 00m",
-          "dur": "21h 25m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE88/KE197",
-          "route": "JFK → ICN → HRB",
-          "dep": "Jan 24 00:30",
-          "arr": "Jan 25 13:35",
-          "layover": "ICN 6h 10m",
-          "dur": "24h 05m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "Shenzhen Airlines",
-          "num": "ZH816/ZH9623",
-          "route": "SYD → SZX → HRB",
-          "dep": "Jan 24 22:10",
-          "arr": "Jan 25 18:50",
-          "layover": "SZX 10h 05m",
-          "dur": "23h 40m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 28 18:50",
-          "arr": "Jan 28 23:45",
-          "layover": "Nonstop",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE47",
-          "route": "SZX → ICN → SEA",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 20m",
-          "dur": "17h 30m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE87",
-          "route": "SZX → ICN → JFK",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 05m",
-          "dur": "21h 20m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "Shenzhen Airlines / CX",
-          "num": "HKG → SYD",
-          "route": "HKG → SYD (+14m HSR)",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "14m HSR Futian→HKG",
-          "dur": "9h 40m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → HRB / SZX → SEA ($908 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklaSG8zYjB0d1VEVkJXVFJCUjBSME5YZENSeTB0TFMwdExTMHRMWEJtYTNNeE9VRkJRVUZCUjNOMlZuWlpUVGxRTld0QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → HRB / SZX → JFK KE88 ($1,308 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUkljRmRSTkRKNWVDMHdTMjlCUjJOVFUyZENSeTB0TFMwdExTMHRMUzF3Wm1kNU1VRkJRVUZCUjNOMlZuWmpSVk5pZVVOQkVncExSVGd5ZkV0Rk1UazNHZ3NJbmVFR0VBSWFBMVZUUkRnZGNKM2hCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → HRB / HKG → SYD ZH ($1,867 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNIS0dyBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVNFWk9SblY1WVZkelFVbEJSM1pxV1ZGQ1J5MHRMUzB0TFMwdExYQnFZbkp0TWtGQlFVRkJSM04yVjBSUlRGbHRSVTlCRWd4YVNEZ3hObnhhU0RrMk1qTWFDd2pNc2dzUUFob0RWVk5FT0Ixd3pMSUy6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 28 HO2376 ($796 for 4 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhogEgoyMDI3LTAxLTI4KABqBwgBEgNIUkJyBwgBEgNTWlhAAUABQAFAAUgBUgNVU0R6bENqUklWVkpSYlRsWk5FVlBjbk5CUjA1eGFtZENSeTB0TFMwdExTMHRMWEJxWW1WeU0wRkJRVUZCUjNOMlZqQkJTMkZ6YnkxQkVnWklUekl6TnpZYUN3anc3UVFRQWhvRFZWTkVPRE53OE8wRboBBAgCEAI&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    },
-    {
-      "id": "SZ-03",
-      "sourceId": "LIVE-DEC25-SZ03",
-      "dest": "Shenzhen (Pure SZX)",
-      "label": "Fastest Pure SZX 3/3 · Zero Extra Nights (Nonstop CZ3071)",
-      "dates": "Jan 24–31",
-      "split": "3 Harbin · 3 Shenzhen",
-      "nights": 6,
-      "price": 5270.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": false,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": false,
-      "outOnlyHrs": false,
-      "seaH": 43.8,
-      "nycH": 50.3,
-      "sydH": 29.8,
-      "groupH": 153.7,
-      "trueGroupH": 153.7,
-      "sleepExclH": 0.0,
-      "ptoSea": 5,
-      "ptoNyc": 5,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "5 US PTO days (Jan 24–31).",
-      "extraSydNights": 0,
-      "sydReturnDate": "Jan 31 (nonstop SZX→SYD)",
-      "groundEstUsd": 0,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "Korean Air & China Southern intl include checked bags; verify Juneyao HO2376 domestic 20kg bag allowance.",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "Fastest pure-SZX option (153.7h) with ZERO extra SYD nights and zero HSR transfers: SYD flies CZ326/8325 Jan 24 and nonstop CZ3071 SZX→SYD Jan 31 ($2,258).",
-      "tier": "Fastest Pure SZX",
-      "tip": "Shortest door-to-door clock (153.7h) with zero HSR hops; costs +$332 all-in vs SZ-08 ($4,938) which uses a 30-min HSR to CAN.",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · US 240h TWOV ONLY if exiting to a 3rd country/region different from ICN (else China L-visa).",
-        "twovLikely": false,
-        "canadaEta": false,
-        "notes": "US passport holders flying ICN→HRB and exiting SZX/CAN→ICN return to the SAME country (South Korea), which does NOT qualify for 240h TWOV—US travelers need a China L-visa unless routing outbound/return via two different 3rd countries/regions (e.g., ICN out, HKG/TYO back)."
-      },
-      "cashBreakdown": {
-        "intlAir": 4474.0,
-        "regionalAir": 796.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1107.0,
-          "airCost": 1107.0,
-          "hours": 43.8,
-          "legs": 3
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1507.0,
-          "airCost": 1507.0,
-          "hours": 50.3,
-          "legs": 3
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2656.0,
-          "airCost": 2656.0,
-          "hours": 29.8,
-          "legs": 3
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE48/KE197",
-          "route": "SEA → ICN → HRB",
-          "dep": "Jan 24 00:10",
-          "arr": "Jan 25 13:35",
-          "layover": "ICN 7h 00m",
-          "dur": "21h 25m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE88/KE197",
-          "route": "JFK → ICN → HRB",
-          "dep": "Jan 24 00:30",
-          "arr": "Jan 25 13:35",
-          "layover": "ICN 6h 10m",
-          "dur": "24h 05m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "China Southern",
-          "num": "CZ326/CZ8325",
-          "route": "SYD → CAN → HRB",
-          "dep": "Jan 24 11:25",
-          "arr": "Jan 24 23:40",
-          "layover": "CAN 1h 30m",
-          "dur": "15h 15m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 28 18:50",
-          "arr": "Jan 28 23:45",
-          "layover": "Nonstop",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE47",
-          "route": "SZX → ICN → SEA",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 20m",
-          "dur": "17h 30m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE836/KE87",
-          "route": "SZX → ICN → JFK",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "ICN ~4h 05m",
-          "dur": "21h 20m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "China Southern",
-          "num": "CZ3071",
-          "route": "SZX → SYD",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "Nonstop",
-          "dur": "9h 35m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → HRB / SZX → SEA ($908 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklaSG8zYjB0d1VEVkJXVFJCUjBSME5YZENSeTB0TFMwdExTMHRMWEJtYTNNeE9VRkJRVUZCUjNOMlZuWlpUVGxRTld0QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → HRB / SZX → JFK KE88 ($1,308 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUkljRmRSTkRKNWVDMHdTMjlCUjJOVFUyZENSeTB0TFMwdExTMHRMUzF3Wm1kNU1VRkJRVUZCUjNOMlZuWmpSVk5pZVVOQkVncExSVGd5ZkV0Rk1UazNHZ3NJbmVFR0VBSWFBMVZUUkRnZGNKM2hCZz09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → HRB (Jan 24) / SZX → SYD (Jan 31) ($2,258 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSWNtNDBka2x1UkdORFFtOUJSbHB5Ym5kQ1J5MHRMUzB0TFMwdExTMXdhbWw2T1VGQlFVRkJSM04yVm5aalMwZEljakJCRWd4RFdqTXdNbnhEV2pVek1ERWFDd2oyNHcwUUFob0RWVk5FT0Ixdzl1TU66AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 28 HO2376 ($796 for 4 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhogEgoyMDI3LTAxLTI4KABqBwgBEgNIUkJyBwgBEgNTWlhAAUABQAFAAUgBUgNVU0R6bENqUklWVkpSYlRsWk5FVlBjbk5CUjA1eGFtZENSeTB0TFMwdExTMHRMWEJxWW1WeU0wRkJRVUZCUjNOMlZqQkJTMkZ6YnkxQkVnWklUekl6TnpZYUN3anc3UVFRQWhvRFZWTkVPRE53OE8wRboBBAgCEAI&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    },
-    {
-      "id": "SZ-13",
-      "sourceId": "LIVE-DEC25-SZ13",
-      "dest": "Beijing + Harbin + Shenzhen (CAN HSR)",
-      "label": "3-City Bonus: Meet in BEIJING (PEK) + Harbin + Shenzhen · HSR (5 PTO)",
-      "dates": "Jan 24–31",
-      "split": "1 Beijing · 2 Harbin · 3 Shenzhen",
-      "nights": 6,
-      "price": 4482.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": true,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": false,
-      "outOnlyHrs": false,
-      "seaH": 43.4,
-      "nycH": 51.1,
-      "sydH": 35.3,
-      "groupH": 165.1,
-      "trueGroupH": 165.1,
-      "sleepExclH": 0.0,
-      "ptoSea": 5,
-      "ptoNyc": 5,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "5 US PTO days (Jan 24–31) · Meet in Beijing Jan 25, G-train to Harbin Jan 26, fly to Shenzhen Jan 28.",
-      "extraSydNights": 0,
-      "sydReturnDate": "Jan 31 (via CAN · 0 extra nights)",
-      "groundEstUsd": 364,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "AC, KE & ZH intl include checked bags; verify HO2376 domestic 20kg bag allowance. +$364 est. HSR ($320 Beijing Chaoyang→Harbin West 4×$80 + $44 Shenzhen North→Guangzhou South 4×$11).",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "BEST 3-CITY BONUS ($4,482 air + $364 HSR = $4,846 all-in): Cuts NYC outbound to 19h 55m ($974 KE88/851, saving $271–$334!) and SEA to 16h 10m ($991 AC29). Meet in Beijing Jan 25, take 4.5h G-train to Harbin Jan 26, fly HO2376 to Shenzhen Jan 28!",
-      "tier": "3-City Bonus: Beijing",
-      "tip": "Gets Beijing + Harbin + Shenzhen in 5 US PTO days with 0 extra SYD nights for $4,846 all-in — cheaper all-in than SZ-08 ($4,938) and slashes NYC outbound to 19h 55m!",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · SEA enters via YVR and exits via YVR (same country → L-visa unless routing via HKG/TYO); NYC enters/exits via ICN (L-visa). See SZ-14 for HKG TWOV.",
-        "twovLikely": false,
-        "canadaEta": false,
-        "notes": "Both SEA (AC via YVR) and NYC (KE via ICN) transit the same country outbound and home, so US passports need a China L-visa (~$185 each) unless switching return gateway to HKG (SZ-14)."
-      },
-      "cashBreakdown": {
-        "intlAir": 3686.0,
-        "regionalAir": 796.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1190.0,
-          "airCost": 1190.0,
-          "hours": 43.4,
-          "legs": 4
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1173.0,
-          "airCost": 1173.0,
-          "hours": 51.1,
-          "legs": 4
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2119.0,
-          "airCost": 2119.0,
-          "hours": 35.3,
-          "legs": 4
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Air Canada",
-          "num": "AC8803/AC29",
-          "route": "SEA → YVR → PEK",
-          "dep": "Jan 24",
-          "arr": "Jan 25 18:20",
-          "layover": "YVR ~2h 15m",
-          "dur": "16h 10m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE88/KE851",
-          "route": "JFK → ICN → PEK",
-          "dep": "Jan 24 00:30",
-          "arr": "Jan 25 09:25",
-          "layover": "ICN ~2h 20m",
-          "dur": "19h 55m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "Shenzhen Airlines",
-          "num": "ZH816/ZH9101",
-          "route": "SYD → SZX → PEK",
-          "dep": "Jan 24 22:10",
-          "arr": "Jan 25 11:00",
-          "layover": "SZX ~2h 30m",
-          "dur": "15h 50m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "China Railway HSR",
-          "num": "G-Train (est. $320)",
-          "route": "Beijing Chaoyang → Harbin West",
-          "dep": "Jan 26 AM",
-          "arr": "Jan 26 PM",
-          "layover": "Direct HSR (~$80/pax)",
-          "dur": "4h 30m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 28 18:50",
-          "arr": "Jan 28 23:45",
-          "layover": "Nonstop",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Air Canada",
-          "num": "CAN → YVR → SEA",
-          "route": "CAN → YVR → SEA (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "30m HSR + YVR",
-          "dur": "17h 50m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE866/KE87",
-          "route": "CAN → ICN → JFK (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "30m HSR + ICN ~4h",
-          "dur": "21h 50m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "Shenzhen Airlines",
-          "num": "ZH/CZ via CAN",
-          "route": "CAN → SYD (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "30m HSR from SZX",
-          "dur": "10h 05m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → PEK / CAN → SEA AC29 ($991 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDUEVLGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTRUFAAUgBUgNVU0R6dENqUklZM1p1ZWtOdmFrTXlhakJCUm5adWVWRkNSeTB0TFMwdExTMHRjR3BpWjJReE1FRkJRVUZCUjNOMlYyVkJRbkJTZVhkQkVndEJRemc0TURkOFFVTXlPUm9MQ1BDNEJSQUNHZ05WVTBRNEhYRHd1QVU9ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → PEK / CAN → JFK KE88/851 ($974 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDUEVLGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklkWFZOU1dSV2NuZFdObk5CUmw4NVEyZENSeTB0TFMwdExTMXdabVp0TVMxdU1VRkJRVUZCUjNOMlYyVkJTbXA0UlRSQkVncExSVGd5ZkV0Rk9EWXpHZ3NJeGZnRkVBSWFBMVZUUkRnZGNNWDRCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → PEK / CAN → SYD ZH ($1,721 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDUEVLGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVZuSjVjbmQxZVV0aVlXOUJSM1ZhYkdkQ1J5MHRMUzB0TFMwdGNHcGliSEl4TkVGQlFVRkJSM04yVjJWRlEwbDRSRlZCRWd4YVNEZ3hObnhEUVRFek16UWFDd2pFd0FvUUFob0RWVk5FT0Ixd3hNQUu6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 28 HO2376 ($796 for 4 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhogEgoyMDI3LTAxLTI4KABqBwgBEgNIUkJyBwgBEgNTWlhAAUABQAFAAUgBUgNVU0R6bENqUklWVkpSYlRsWk5FVlBjbk5CUjA1eGFtZENSeTB0TFMwdExTMHRMWEJxWW1WeU0wRkJRVUZCUjNOMlZqQkJTMkZ6YnkxQkVnWklUekl6TnpZYUN3anc3UVFRQWhvRFZWTkVPRE53OE8wRboBBAgCEAI&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    },
-    {
-      "id": "SZ-14",
-      "sourceId": "LIVE-DEC25-SZ14",
-      "dest": "Beijing + Harbin + Shenzhen (HKG TWOV)",
-      "label": "3-City Bonus: BEIJING + Harbin + Shenzhen · HKG 240h TWOV Visa-Free (5 PTO)",
-      "dates": "Jan 24–31",
-      "split": "1 Beijing · 2 Harbin · 3 Shenzhen",
-      "nights": 6,
-      "price": 4820.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": true,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": false,
-      "outOnlyHrs": false,
-      "seaH": 42.5,
-      "nycH": 50.3,
-      "sydH": 34.9,
-      "groupH": 162.6,
-      "trueGroupH": 162.6,
-      "sleepExclH": 0.0,
-      "ptoSea": 5,
-      "ptoNyc": 5,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "5 US PTO days (Jan 24–31) · 240h TWOV candidate saves ~$370 in China L-visas for 2 US passports.",
-      "extraSydNights": 0,
-      "sydReturnDate": "Jan 31 (via HKG · 14-min HSR · 0 extra nights)",
-      "groundEstUsd": 364,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "AC, KE & ZH intl include checked bags; verify HO2376 domestic 20kg bag allowance. +$364 est. HSR ($320 PEK→HRB 4×$80 + $44 Shenzhen Futian→HK West Kowloon 4×$11).",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "3-CITY VISA-FREE TWOV HACK ($4,820 air + $364 HSR = $5,184 all-in, or ~$4,814 net after ~$370 US China L-visa savings!): SEA enters via YVR & exits via HKG; NYC enters via ICN & exits via HKG.",
-      "tier": "3-City Bonus: HKG TWOV",
-      "tip": "If US travelers don't have China L-visas (~$185 each), exiting via Hong Kong (14-min HSR from Shenzhen Futian) unlocks 240h TWOV — making net cost ~$4,814 with 3 cities + HKG bonus!",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · STRONG 240h TWOV visa-free candidate for US passports (enter via YVR/ICN, exit via HKG 3rd region — saves up to ~$370 in L-visas!).",
-        "twovLikely": true,
-        "canadaEta": false,
-        "notes": "SEA enters PEK via Canada (YVR) and exits via Hong Kong (HKG); NYC enters PEK via South Korea (ICN) and exits via HKG. Because entry and exit are distinct third countries/regions and stay is ≤240h across eligible provinces (Beijing, Heilongjiang/Harbin, Guangdong/Shenzhen), verify current 240h TWOV exit-port rules (e.g. Shekou/West Kowloon HSR or HKG air) before skipping L-visas."
-      },
-      "cashBreakdown": {
-        "intlAir": 4024.0,
-        "regionalAir": 796.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1213.0,
-          "airCost": 1213.0,
-          "hours": 42.5,
-          "legs": 4
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1342.0,
-          "airCost": 1342.0,
-          "hours": 50.3,
-          "legs": 4
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2265.0,
-          "airCost": 2265.0,
-          "hours": 34.9,
-          "legs": 4
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Air Canada",
-          "num": "AC8803/AC29",
-          "route": "SEA → YVR → PEK",
-          "dep": "Jan 24",
-          "arr": "Jan 25 18:20",
-          "layover": "YVR ~2h 15m",
-          "dur": "16h 10m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE88/KE851",
-          "route": "JFK → ICN → PEK",
-          "dep": "Jan 24 00:30",
-          "arr": "Jan 25 09:25",
-          "layover": "ICN ~2h 20m",
-          "dur": "19h 55m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "Shenzhen Airlines",
-          "num": "ZH816/ZH9101",
-          "route": "SYD → SZX → PEK",
-          "dep": "Jan 24 22:10",
-          "arr": "Jan 25 11:00",
-          "layover": "SZX ~2h 30m",
-          "dur": "15h 50m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "China Railway HSR",
-          "num": "G-Train (est. $320)",
-          "route": "Beijing Chaoyang → Harbin West",
-          "dep": "Jan 26 AM",
-          "arr": "Jan 26 PM",
-          "layover": "Direct HSR (~$80/pax)",
-          "dur": "4h 30m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 28 18:50",
-          "arr": "Jan 28 23:45",
-          "layover": "Nonstop",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Air Canada",
-          "num": "HKG → YVR → SEA",
-          "route": "HKG → YVR → SEA (+14m HSR)",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "14m HSR Futian→HKG",
-          "dur": "16h 55m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "HKG → ICN → JFK",
-          "route": "HKG → ICN → JFK (+14m HSR)",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "14m HSR Futian→HKG",
-          "dur": "21h 00m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "Shenzhen Airlines / CX",
-          "num": "HKG → SYD",
-          "route": "HKG → SYD (+14m HSR)",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "14m HSR Futian→HKG",
-          "dur": "9h 40m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → PEK / HKG → SEA AC29 ($1,014 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDUEVLGh4SCjIwMjctMDEtMzFqBwgBEgNIS0dyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklhREZqVmpOVlpIVmlaVzlCUjBFdGNYZENSeTB0TFMwdExTMHRMUzF3YW1kME1rRkJRVUZCUjNOMlYyZFJSek5NYlhWQkVndEJRemc0TURkOFFVTXlPUm9MQ01TZEJSQUNHZ05WVTBRNEhYREVuUVU9ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → PEK / HKG → JFK KE88/851 ($1,143 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDUEVLGjASCjIwMjctMDEtMzFqBwgBEgNIS0dyBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6fENqUklkWFZOU1dSV2NuZFdObk5CUjBGR1ptZENSeTB0TFMwdExTMXdabVp0TVMxdU1VRkJRVUZCUjNOMlYyZFJUelZ1V0RCQkVoQkJRemN5Tlh4QlF6RXdNM3hCUXpJNUdnc0k0TElHRUFJYUExVlRSRGdkY09DeUJnPT26AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → PEK / HKG → SYD ZH ($1,867 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDUEVLGh4SCjIwMjctMDEtMzFqBwgBEgNIS0dyBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVpreEljRWRuWTJwSVkyTkJSalpUZDJkQ1J5MHRMUzB0TFMwdGNHcGlhMmN4TkVGQlFVRkJSM04yVjJkVlNHcGlWazFCRWd4YVNEZ3hObnhEUVRFek16UWFDd2pNc2dzUUFob0RWVk5FT0Ixd3pMSUy6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 28 HO2376 ($796 for 4 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhogEgoyMDI3LTAxLTI4KABqBwgBEgNIUkJyBwgBEgNTWlhAAUABQAFAAUgBUgNVU0R6bENqUklWVkpSYlRsWk5FVlBjbk5CUjA1eGFtZENSeTB0TFMwdExTMHRMWEJxWW1WeU0wRkJRVUZCUjNOMlZqQkJTMkZ6YnkxQkVnWklUekl6TnpZYUN3anc3UVFRQWhvRFZWTkVPRE53OE8wRboBBAgCEAI&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    },
-    {
-      "id": "SZ-15",
-      "sourceId": "LIVE-DEC25-SZ15",
-      "dest": "Beijing + Harbin + Shenzhen (CAN HSR)",
-      "label": "3-City Bonus: BEIJING + Harbin + Shenzhen · All-Air 3U6030 (5 PTO)",
-      "dates": "Jan 24–31",
-      "split": "1 Beijing · 2 Harbin · 3 Shenzhen",
-      "nights": 6,
-      "price": 5050.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": false,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": false,
-      "outOnlyHrs": false,
-      "seaH": 41.0,
-      "nycH": 48.7,
-      "sydH": 32.9,
-      "groupH": 155.5,
-      "trueGroupH": 155.5,
-      "sleepExclH": 0.0,
-      "ptoSea": 5,
-      "ptoNyc": 5,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "5 US PTO days (Jan 24–31) · All-air version of SZ-13 using nonstop 2h 05m PEK→HRB flight.",
-      "extraSydNights": 0,
-      "sydReturnDate": "Jan 31 (via CAN · 0 extra nights)",
-      "groundEstUsd": 44,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "AC, KE & ZH intl include checked bags; verify 3U6030 & HO2376 domestic 20kg bag allowance. +$44 est. HSR Shenzhen North→Guangzhou South (4×$11).",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "All-air 3-city Beijing + Harbin + Shenzhen ($5,050 air + $44 HSR = $5,094 all-in, 155.5h): replaces 4.5h HSR with nonstop Sichuan 3U6030 ($568 for 4, 2h 05m). Daytime CA1621/CN7139 is +$140 ($708).",
-      "tier": "3-City Bonus: All-Air PEK",
-      "tip": "Saves 9.6 group hours vs SZ-13 HSR for +$248 all-in; NYC total travel time drops to just 48.7h across all 4 legs!",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · SEA enters via YVR and exits via YVR (same country → L-visa unless routing via HKG/TYO); NYC enters/exits via ICN (L-visa). See SZ-14 for HKG TWOV.",
-        "twovLikely": false,
-        "canadaEta": false,
-        "notes": "Both SEA (AC via YVR) and NYC (KE via ICN) transit the same country outbound and home, so US passports need a China L-visa (~$185 each) unless switching return gateway to HKG (SZ-14)."
-      },
-      "cashBreakdown": {
-        "intlAir": 3686.0,
-        "regionalAir": 1364.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1332.0,
-          "airCost": 1332.0,
-          "hours": 41.0,
-          "legs": 4
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1315.0,
-          "airCost": 1315.0,
-          "hours": 48.7,
-          "legs": 4
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2403.0,
-          "airCost": 2403.0,
-          "hours": 32.9,
-          "legs": 4
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Air Canada",
-          "num": "AC8803/AC29",
-          "route": "SEA → YVR → PEK",
-          "dep": "Jan 24",
-          "arr": "Jan 25 18:20",
-          "layover": "YVR ~2h 15m",
-          "dur": "16h 10m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE88/KE851",
-          "route": "JFK → ICN → PEK",
-          "dep": "Jan 24 00:30",
-          "arr": "Jan 25 09:25",
-          "layover": "ICN ~2h 20m",
-          "dur": "19h 55m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "Shenzhen Airlines",
-          "num": "ZH816/ZH9101",
-          "route": "SYD → SZX → PEK",
-          "dep": "Jan 24 22:10",
-          "arr": "Jan 25 11:00",
-          "layover": "SZX ~2h 30m",
-          "dur": "15h 50m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Sichuan Airlines",
-          "num": "3U6030",
-          "route": "PEK → HRB",
-          "dep": "Jan 26 23:20",
-          "arr": "Jan 27 01:25",
-          "layover": "Nonstop (Daytime CA1621 $708)",
-          "dur": "2h 05m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 28 18:50",
-          "arr": "Jan 28 23:45",
-          "layover": "Nonstop",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Air Canada",
-          "num": "CAN → YVR → SEA",
-          "route": "CAN → YVR → SEA (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "30m HSR + YVR",
-          "dur": "17h 50m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE866/KE87",
-          "route": "CAN → ICN → JFK (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "30m HSR + ICN ~4h",
-          "dur": "21h 50m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "Shenzhen Airlines",
-          "num": "ZH/CZ via CAN",
-          "route": "CAN → SYD (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "30m HSR from SZX",
-          "dur": "10h 05m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → PEK / CAN → SEA AC29 ($991 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDUEVLGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTRUFAAUgBUgNVU0R6dENqUklZM1p1ZWtOdmFrTXlhakJCUm5adWVWRkNSeTB0TFMwdExTMHRjR3BpWjJReE1FRkJRVUZCUjNOMlYyVkJRbkJTZVhkQkVndEJRemc0TURkOFFVTXlPUm9MQ1BDNEJSQUNHZ05WVTBRNEhYRHd1QVU9ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → PEK / CAN → JFK KE88/851 ($974 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDUEVLGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklkWFZOU1dSV2NuZFdObk5CUmw4NVEyZENSeTB0TFMwdExTMXdabVp0TVMxdU1VRkJRVUZCUjNOMlYyVkJTbXA0UlRSQkVncExSVGd5ZkV0Rk9EWXpHZ3NJeGZnRkVBSWFBMVZUUkRnZGNNWDRCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → PEK / CAN → SYD ZH ($1,721 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDUEVLGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVZuSjVjbmQxZVV0aVlXOUJSM1ZhYkdkQ1J5MHRMUzB0TFMwdGNHcGliSEl4TkVGQlFVRkJSM04yVjJWRlEwbDRSRlZCRWd4YVNEZ3hObnhEUVRFek16UWFDd2pFd0FvUUFob0RWVk5FT0Ixd3hNQUu6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "PEK → HRB Jan 26 3U6030 ($568 for 4 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI2agcIARIDUEVLcgcIARIDSFJCQAFAAUABQAFIAVIDVVNEemxDalJJTkhwdWFHOUhhRkJVUlc5QlIzazBaVkZDUnkwdExTMHRMUzB0TFhCcVluRjROVUZCUVVGQlIzTjJWMlZGU2s5b05HMUJFZ1l6VlRZd016QWFDd2pndXdNUUFob0RWVk5FT0ROdzRMc0S6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 28 HO2376 ($796 for 4 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhogEgoyMDI3LTAxLTI4KABqBwgBEgNIUkJyBwgBEgNTWlhAAUABQAFAAUgBUgNVU0R6bENqUklWVkpSYlRsWk5FVlBjbk5CUjA1eGFtZENSeTB0TFMwdExTMHRMWEJxWW1WeU0wRkJRVUZCUjNOMlZqQkJTMkZ6YnkxQkVnWklUekl6TnpZYUN3anc3UVFRQWhvRFZWTkVPRE53OE8wRboBBAgCEAI&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    },
-    {
-      "id": "SZ-16",
-      "sourceId": "LIVE-DEC25-SZ16",
-      "dest": "Shanghai + Harbin + Shenzhen (CAN HSR)",
-      "label": "3-City Bonus: Meet in SHANGHAI (PVG) + Harbin + Shenzhen · Nonstop DL281 (5 PTO)",
-      "dates": "Jan 24–31",
-      "split": "1 Shanghai · 2 Harbin · 3 Shenzhen",
-      "nights": 6,
-      "price": 5547.0,
-      "approx": false,
-      "isComplete": true,
-      "isFeb": false,
-      "cnyWarning": false,
-      "thawRisk": false,
-      "hasRail": false,
-      "hasReturnLegs": true,
-      "isIntlOnly": false,
-      "isNonstop": true,
-      "outOnlyHrs": false,
-      "seaH": 38.3,
-      "nycH": 49.0,
-      "sydH": 33.7,
-      "groupH": 154.7,
-      "trueGroupH": 154.7,
-      "sleepExclH": 0.0,
-      "ptoSea": 5,
-      "ptoNyc": 5,
-      "holidayAdj": false,
-      "holidayName": "",
-      "ptoNote": "5 US PTO days (Jan 24–31) · Nonstop Delta DL281 (13h 00m!) for SEA; 19h 25m KE82/891 for NYC.",
-      "extraSydNights": 0,
-      "sydReturnDate": "Jan 31 (via CAN · 0 extra nights)",
-      "groundEstUsd": 44,
-      "baggageEstPerPax": 0,
-      "baggageStatus": "verified",
-      "baggageNote": "Delta, KE & ZH intl include checked bags; verify MU3202/3U6004 & HO2376 domestic 20kg bag allowance. +$44 est. HSR Shenzhen North→Guangzhou South (4×$11).",
-      "pendingLegCount": 0,
-      "dataQuality": "verified-complete",
-      "provenance": "Live Google Flights · Dec 25, 2026",
-      "quotedAt": "Dec 25, 2026",
-      "sourceNote": "FASTEST SEA (38.3h) & NYC (49.0h) 3-CITY OPTION ($5,547 air / $5,591 all-in): SEA flies NONSTOP Delta DL281 (13h 00m!) at $936 ($869 via HKG!) and NYC flies KE82/891 (19h 25m) at $974. Pricier due to PVG→HRB domestic ($1,068).",
-      "tier": "3-City Bonus: Shanghai",
-      "tip": "Unbeatable SEA convenience (nonstop 13h Delta DL281!) and 154.7h total clock, though PVG→HRB domestic flights ($1,068) make Beijing 3-city (SZ-13 $4,846) $745 cheaper.",
-      "visa": {
-        "summary": "Passports unconfirmed: AU visa-free (verify) · SEA enters via YVR and exits via YVR (same country → L-visa unless routing via HKG/TYO); NYC enters/exits via ICN (L-visa). See SZ-14 for HKG TWOV.",
-        "twovLikely": false,
-        "canadaEta": false,
-        "notes": "Both SEA (AC via YVR) and NYC (KE via ICN) transit the same country outbound and home, so US passports need a China L-visa (~$185 each) unless switching return gateway to HKG (SZ-14)."
-      },
-      "cashBreakdown": {
-        "intlAir": 3683.0,
-        "regionalAir": 1864.0,
-        "railShuttle": 0.0,
-        "groundAdj": 0.0
-      },
-      "travelers": [
-        {
-          "code": "SEA",
-          "label": "Seattle (SEA)",
-          "cost": 1402.0,
-          "airCost": 1402.0,
-          "hours": 38.3,
-          "legs": 4
-        },
-        {
-          "code": "NYC",
-          "label": "New York (JFK/EWR)",
-          "cost": 1440.0,
-          "airCost": 1440.0,
-          "hours": 49.0,
-          "legs": 4
-        },
-        {
-          "code": "SYD",
-          "label": "Sydney ×2 (SYD)",
-          "cost": 2705.0,
-          "airCost": 2705.0,
-          "hours": 33.7,
-          "legs": 4
-        }
-      ],
-      "legs": [
-        {
-          "traveler": "SEA",
-          "dir": "Out",
-          "operator": "Delta Air Lines",
-          "num": "DL281",
-          "route": "SEA → PVG",
-          "dep": "Jan 24",
-          "arr": "Jan 25",
-          "layover": "Nonstop",
-          "dur": "13h 00m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Out",
-          "operator": "Korean Air",
-          "num": "KE82/KE891",
-          "route": "JFK → ICN → PVG",
-          "dep": "Jan 24",
-          "arr": "Jan 25",
-          "layover": "ICN ~2h 10m",
-          "dur": "19h 25m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Out",
-          "operator": "Shenzhen Airlines",
-          "num": "ZH816/ZH9511",
-          "route": "SYD → SZX → PVG",
-          "dep": "Jan 24",
-          "arr": "Jan 25",
-          "layover": "SZX ~2h 30m",
-          "dur": "15h 50m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "China Eastern / Sichuan",
-          "num": "MU3202",
-          "route": "PVG → HRB",
-          "dep": "Jan 26 22:00",
-          "arr": "Jan 27 00:55",
-          "layover": "Nonstop (Daytime 9C6803 $1,104)",
-          "dur": "2h 55m"
-        },
-        {
-          "traveler": "All 4",
-          "dir": "Mid",
-          "operator": "Juneyao Airlines",
-          "num": "HO2376",
-          "route": "HRB → SZX",
-          "dep": "Jan 28 18:50",
-          "arr": "Jan 28 23:45",
-          "layover": "Nonstop",
-          "dur": "4h 55m"
-        },
-        {
-          "traveler": "SEA",
-          "dir": "Home",
-          "operator": "Delta / KE",
-          "num": "CAN → ICN → SEA",
-          "route": "CAN → ICN → SEA (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "30m HSR + ICN",
-          "dur": "17h 30m"
-        },
-        {
-          "traveler": "NYC",
-          "dir": "Home",
-          "operator": "Korean Air",
-          "num": "KE866/KE87",
-          "route": "CAN → ICN → JFK (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Jan 31",
-          "layover": "30m HSR + ICN ~4h",
-          "dur": "21h 50m"
-        },
-        {
-          "traveler": "SYD ×2",
-          "dir": "Home",
-          "operator": "Shenzhen Airlines",
-          "num": "ZH/CZ via CAN",
-          "route": "CAN → SYD (+30m HSR)",
-          "dep": "Jan 31",
-          "arr": "Feb 1",
-          "layover": "30m HSR from SZX",
-          "dur": "10h 05m"
-        }
-      ],
-      "bookingLinks": [
-        {
-          "traveler": "SEA",
-          "label": "SEA → PVG / CAN → SEA Nonstop DL281 ($936 live · HKG $869)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDUFZHGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTRUFAAUgBUgNVU0R6bENqUklTRVpPUm5WNVlWZHpRVWxCUjNoUlUzZENSeTB0TFMwdExTMHRMWEJxWW5KdE1rRkJRVUZCUjNOMlYyVkpSRk56Y21sQkVnVkVUREk0TVJvTENLRGJCUkFDR2dOVlUwUTRIWENnMndVPboBBAgCEAI&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "NYC",
-          "label": "JFK → PVG / CAN → JFK KE82/891 ($974 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDUFZHGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUkljSGx4ZEd0RFp6TndjR2RCUnpodlpWRkNSeTB0TFMwdExTMHRMWEJtWVhJeE1rRkJRVUZCUjNOMlYyVkpTWGRMVWkxQkVncExSVGd5ZkV0Rk9Ea3hHZ3NJeGZnRkVBSWFBMVZUUkRnZGNNWDRCUT09ugEECAIQAg&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "SYD ×2",
-          "label": "SYD → PVG / CAN → SYD ZH ($1,773 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDUFZHGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVNFWk9SblY1WVZkelFVbEJSM2hSYVdkQ1J5MHRMUzB0TFMwdExYQnFZbkp0TWtGQlFVRkJSM04yVjJWTlFqWndSREpCRWd4YVNEZ3hObnhEUVRFNE9UUWFDd2lVNlFvUUFob0RWVk5FT0Ixd2xPa0u6AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "PVG → HRB Jan 26 MU3202 ($1,068 for 4 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI2agcIARIDUFZHcgcIARIDSFJCQAFAAUABQAFIAVIDVVNEenhDalJJVm14Sk4xbGxXa0oxVGtWQlIwSk9jRUZDUnkwdExTMHRMUzB0TFhCcVltTnJNMEZCUVVGQlIzTjJWMlZOU2tkVVFqSkJFZzFOVlRrd01qVjhUVlUxTkRrd0dnc0lnS0FHRUFJYUExVlRSRGd6Y0lDZ0JnPT26AQQIAhAC&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        },
-        {
-          "traveler": "All 4",
-          "label": "HRB → SZX Jan 28 HO2376 ($796 for 4 live)",
-          "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhogEgoyMDI3LTAxLTI4KABqBwgBEgNIUkJyBwgBEgNTWlhAAUABQAFAAUgBUgNVU0R6bENqUklWVkpSYlRsWk5FVlBjbk5CUjA1eGFtZENSeTB0TFMwdExTMHRMWEJxWW1WeU0wRkJRVUZCUjNOMlZqQkJTMkZ6YnkxQkVnWklUekl6TnpZYUN3anc3UVFRQWhvRFZWTkVPRE53OE8wRboBBAgCEAI&curr=USD&gl=US&hl=en&source=gemini",
-          "verified": true
-        }
-      ]
-    }
-  ]
+  "CAN": {
+   "hrs": 1.5,
+   "usd": 15,
+   "name": "Guangzhou",
+   "estimated": true
+  },
+  "HKG": {
+   "hrs": 1.0,
+   "usd": 24,
+   "name": "Hong Kong",
+   "estimated": true
+  }
+ },
+ "fares": [
+  {
+   "id": "S1",
+   "who": "SEA",
+   "pax": 1,
+   "price": 908,
+   "enter": "HRB",
+   "exit": "SZX",
+   "airline": "Korean Air",
+   "out": {
+    "flights": "KE48 + KE197",
+    "via": "ICN",
+    "dep": "2027-01-21T00:10",
+    "arr": "2027-01-22T13:35",
+    "hrs": 21.42
+   },
+   "home": {
+    "flights": "KE836 + KE47",
+    "via": "ICN",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 17.5,
+    "estimated": true
+   },
+   "from_region": "KR",
+   "to_region": "KR",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklWbXhKTjFsbFdrSjFUa1ZCUmw5MmVFRkNSeTB0TFMwdExTMHRMWEJxWW1Ock0wRkJRVUZCUjNOMlYwUlZSSEpGU1U5QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "S2",
+   "who": "SEA",
+   "pax": 1,
+   "price": 908,
+   "enter": "HRB",
+   "exit": "SZX",
+   "airline": "Korean Air",
+   "out": {
+    "flights": "KE48 + KE197",
+    "via": "ICN",
+    "dep": "2027-01-24T00:10",
+    "arr": "2027-01-25T13:35",
+    "hrs": 21.42
+   },
+   "home": {
+    "flights": "KE836 + KE47",
+    "via": "ICN",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 17.5,
+    "estimated": true
+   },
+   "from_region": "KR",
+   "to_region": "KR",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklaSG8zYjB0d1VEVkJXVFJCUjBSME5YZENSeTB0TFMwdExTMHRMWEJtYTNNeE9VRkJRVUZCUjNOMlZuWlpUVGxRTld0QkVncExSVFF5ZkV0Rk1UazNHZ3NJL2NRRkVBSWFBMVZUUkRnZGNQM0VCUT09ugEECAIQAg&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "S3",
+   "who": "SEA",
+   "pax": 1,
+   "price": 991,
+   "enter": "PEK",
+   "exit": "CAN",
+   "airline": "Air Canada",
+   "out": {
+    "flights": "AC8803 + AC29",
+    "via": "YVR",
+    "dep": "2027-01-24T10:10",
+    "arr": "2027-01-25T18:20",
+    "hrs": 16.17
+   },
+   "home": {
+    "flights": "Air Canada",
+    "via": "YVR",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 17.33,
+    "estimated": true
+   },
+   "from_region": "CA",
+   "to_region": "CA",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDUEVLGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTRUFAAUgBUgNVU0R6dENqUklZM1p1ZWtOdmFrTXlhakJCUm5adWVWRkNSeTB0TFMwdExTMHRjR3BpWjJReE1FRkJRVUZCUjNOMlYyVkJRbkJTZVhkQkVndEJRemc0TURkOFFVTXlPUm9MQ1BDNEJSQUNHZ05WVTBRNEhYRHd1QVU9ugEECAIQAg&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "S4",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1014,
+   "enter": "PEK",
+   "exit": "HKG",
+   "airline": "Air Canada",
+   "out": {
+    "flights": "AC8803 + AC29",
+    "via": "YVR",
+    "dep": "2027-01-24T10:10",
+    "arr": "2027-01-25T18:20",
+    "hrs": 16.17
+   },
+   "home": {
+    "flights": "Air Canada",
+    "via": "YVR",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 16.68,
+    "estimated": true
+   },
+   "from_region": "CA",
+   "to_region": "HK",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDUEVLGh4SCjIwMjctMDEtMzFqBwgBEgNIS0dyBwgBEgNTRUFAAUgBUgNVU0R6dENqUklhREZqVmpOVlpIVmlaVzlCUjBFdGNYZENSeTB0TFMwdExTMHRMUzF3YW1kME1rRkJRVUZCUjNOMlYyZFJSek5NYlhWQkVndEJRemc0TURkOFFVTXlPUm9MQ01TZEJSQUNHZ05WVTBRNEhYREVuUVU9ugEECAIQAg&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "S5",
+   "who": "SEA",
+   "pax": 1,
+   "price": 936,
+   "enter": "PVG",
+   "exit": "CAN",
+   "airline": "Delta / Korean Air",
+   "out": {
+    "flights": "DL281",
+    "via": "",
+    "dep": "2027-01-24",
+    "arr": "2027-01-25",
+    "hrs": 13.0
+   },
+   "home": {
+    "flights": "Delta / Korean Air",
+    "via": "ICN",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 17.0,
+    "estimated": true
+   },
+   "from_region": "US",
+   "to_region": "KR",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU0VBcgcIARIDUFZHGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTRUFAAUgBUgNVU0R6bENqUklTRVpPUm5WNVlWZHpRVWxCUjNoUlUzZENSeTB0TFMwdExTMHRMWEJxWW5KdE1rRkJRVUZCUjNOMlYyVkpSRk56Y21sQkVnVkVUREk0TVJvTENLRGJCUkFDR2dOVlUwUTRIWENnMndVPboBBAgCEAI&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "N1",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1045,
+   "enter": "HRB",
+   "exit": "CAN",
+   "airline": "Korean Air",
+   "out": {
+    "flights": "KE84 + KE197",
+    "via": "ICN",
+    "dep": "2027-01-21T10:30",
+    "arr": "2027-01-23T13:35",
+    "hrs": 38.08
+   },
+   "home": {
+    "flights": "KE866 + KE87",
+    "via": "ICN",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 21.33,
+    "estimated": true
+   },
+   "from_region": "KR",
+   "to_region": "KR",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTIxagcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklSMjFaZEV0bE9GTktYMWxCUjBkSVJVRkNSeTB0TFMwdExTMHRMWEJtWm1zeU1FRkJRVUZCUjNOMlYyVlJSR016TjA5QkVncExSVGcwZkV0Rk1UazNHZ3NJZ2JBR0VBSWFBMVZUUkRnZGNJR3dCZz09ugEECAIQAg&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "N2",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1245,
+   "enter": "HRB",
+   "exit": "CAN",
+   "airline": "Korean Air",
+   "out": {
+    "flights": "KE86 + KE197",
+    "via": "ICN",
+    "dep": "2027-01-21T23:00",
+    "arr": "2027-01-23T13:35",
+    "hrs": 25.58
+   },
+   "home": {
+    "flights": "KE866 + KE87",
+    "via": "ICN",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 21.33,
+    "estimated": true
+   },
+   "from_region": "KR",
+   "to_region": "KR",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTIxagcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklSMjFaZEV0bE9GTktYMWxCUjBkSVJVRkNSeTB0TFMwdExTMHRMWEJtWm1zeU1FRkJRVUZCUjNOMlYyVlJSR016TjA5QkVncExSVGcwZkV0Rk1UazNHZ3NJZ2JBR0VBSWFBMVZUUkRnZGNJR3dCZz09ugEECAIQAg&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "N3",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1108,
+   "enter": "HRB",
+   "exit": "SZX",
+   "airline": "Korean Air",
+   "out": {
+    "flights": "KE84 + KE197",
+    "via": "ICN",
+    "dep": "2027-01-21T10:30",
+    "arr": "2027-01-23T13:35",
+    "hrs": 38.08
+   },
+   "home": {
+    "flights": "KE836 + KE87",
+    "via": "ICN",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 21.33,
+    "estimated": true
+   },
+   "from_region": "KR",
+   "to_region": "KR",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTIxagcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklaa3hJY0VkblkycElZMk5CUmpSMlJuZENSeTB0TFMwdExTMHRjR3BpYTJjeE5FRkJRVUZCUjNOMlYwUlZTMXBITVZkQkVncExSVGcwZkV0Rk1UazNHZ3NJbmVFR0VBSWFBMVZUUkRnZGNKM2hCZz09ugEECAIQAg&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "N4",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1308,
+   "enter": "HRB",
+   "exit": "SZX",
+   "airline": "Korean Air",
+   "out": {
+    "flights": "KE86 + KE197",
+    "via": "ICN",
+    "dep": "2027-01-21T23:00",
+    "arr": "2027-01-23T13:35",
+    "hrs": 25.58
+   },
+   "home": {
+    "flights": "KE836 + KE87",
+    "via": "ICN",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 21.33,
+    "estimated": true
+   },
+   "from_region": "KR",
+   "to_region": "KR",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTIxagcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklaa3hJY0VkblkycElZMk5CUmpSMlJuZENSeTB0TFMwdExTMHRjR3BpYTJjeE5FRkJRVUZCUjNOMlYwUlZTMXBITVZkQkVncExSVGcwZkV0Rk1UazNHZ3NJbmVFR0VBSWFBMVZUUkRnZGNKM2hCZz09ugEECAIQAg&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "N5",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1045,
+   "enter": "HRB",
+   "exit": "CAN",
+   "airline": "Korean Air",
+   "out": {
+    "flights": "KE82 + KE197",
+    "via": "ICN",
+    "dep": "2027-01-24T12:00",
+    "arr": "2027-01-26T13:35",
+    "hrs": 36.58
+   },
+   "home": {
+    "flights": "KE866 + KE87",
+    "via": "ICN",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 21.33,
+    "estimated": true
+   },
+   "from_region": "KR",
+   "to_region": "KR",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklTRVpPUm5WNVlWZHpRVWxCUjNaeFYyZENSeTB0TFMwdExTMHRMWEJxWW5KdE1rRkJRVUZCUjNOMlYwWkpSV3RaYkdWQkVncExSVGd5ZkV0Rk1UazNHZ3NJZ2JBR0VBSWFBMVZUUkRnZGNJR3dCZz09ugEECAIQAg&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "N6",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1245,
+   "enter": "HRB",
+   "exit": "CAN",
+   "airline": "Korean Air",
+   "out": {
+    "flights": "KE88 + KE197",
+    "via": "ICN",
+    "dep": "2027-01-24T00:30",
+    "arr": "2027-01-25T13:35",
+    "hrs": 24.08
+   },
+   "home": {
+    "flights": "KE866 + KE87",
+    "via": "ICN",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 21.33,
+    "estimated": true
+   },
+   "from_region": "KR",
+   "to_region": "KR",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklTRVpPUm5WNVlWZHpRVWxCUjNaeFYyZENSeTB0TFMwdExTMHRMWEJxWW5KdE1rRkJRVUZCUjNOMlYwWkpSV3RaYkdWQkVncExSVGd5ZkV0Rk1UazNHZ3NJZ2JBR0VBSWFBMVZUUkRnZGNJR3dCZz09ugEECAIQAg&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "N7",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1108,
+   "enter": "HRB",
+   "exit": "SZX",
+   "airline": "Korean Air",
+   "out": {
+    "flights": "KE82 + KE197",
+    "via": "ICN",
+    "dep": "2027-01-24T12:00",
+    "arr": "2027-01-26T13:35",
+    "hrs": 36.58
+   },
+   "home": {
+    "flights": "KE836 + KE87",
+    "via": "ICN",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 21.33,
+    "estimated": true
+   },
+   "from_region": "KR",
+   "to_region": "KR",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUkljRmRSTkRKNWVDMHdTMjlCUjJOVFUyZENSeTB0TFMwdExTMHRMUzF3Wm1kNU1VRkJRVUZCUjNOMlZuWmpSVk5pZVVOQkVncExSVGd5ZkV0Rk1UazNHZ3NJbmVFR0VBSWFBMVZUUkRnZGNKM2hCZz09ugEECAIQAg&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "N8",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1308,
+   "enter": "HRB",
+   "exit": "SZX",
+   "airline": "Korean Air",
+   "out": {
+    "flights": "KE88 + KE197",
+    "via": "ICN",
+    "dep": "2027-01-24T00:30",
+    "arr": "2027-01-25T13:35",
+    "hrs": 24.08
+   },
+   "home": {
+    "flights": "KE836 + KE87",
+    "via": "ICN",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 21.33,
+    "estimated": true
+   },
+   "from_region": "KR",
+   "to_region": "KR",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDSFJCGjASCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUkljRmRSTkRKNWVDMHdTMjlCUjJOVFUyZENSeTB0TFMwdExTMHRMUzF3Wm1kNU1VRkJRVUZCUjNOMlZuWmpSVk5pZVVOQkVncExSVGd5ZkV0Rk1UazNHZ3NJbmVFR0VBSWFBMVZUUkRnZGNKM2hCZz09ugEECAIQAg&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "N9",
+   "who": "NYC",
+   "pax": 1,
+   "price": 974,
+   "enter": "PEK",
+   "exit": "CAN",
+   "airline": "Korean Air",
+   "out": {
+    "flights": "KE88 + KE851",
+    "via": "ICN",
+    "dep": "2027-01-24T00:30",
+    "arr": "2027-01-25T09:25",
+    "hrs": 19.92
+   },
+   "home": {
+    "flights": "KE866 + KE87",
+    "via": "ICN",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 21.33,
+    "estimated": true
+   },
+   "from_region": "KR",
+   "to_region": "KR",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDUEVLGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUklkWFZOU1dSV2NuZFdObk5CUmw4NVEyZENSeTB0TFMwdExTMXdabVp0TVMxdU1VRkJRVUZCUjNOMlYyVkJTbXA0UlRSQkVncExSVGd5ZkV0Rk9EWXpHZ3NJeGZnRkVBSWFBMVZUUkRnZGNNWDRCUT09ugEECAIQAg&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "N10",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1143,
+   "enter": "PEK",
+   "exit": "HKG",
+   "airline": "Korean Air",
+   "out": {
+    "flights": "KE88 + KE851",
+    "via": "ICN",
+    "dep": "2027-01-24T00:30",
+    "arr": "2027-01-25T09:25",
+    "hrs": 19.92
+   },
+   "home": {
+    "flights": "Korean Air",
+    "via": "ICN",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 20.77,
+    "estimated": true
+   },
+   "from_region": "KR",
+   "to_region": "HK",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDUEVLGjASCjIwMjctMDEtMzFqBwgBEgNIS0dyBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6fENqUklkWFZOU1dSV2NuZFdObk5CUjBGR1ptZENSeTB0TFMwdExTMXdabVp0TVMxdU1VRkJRVUZCUjNOMlYyZFJUelZ1V0RCQkVoQkJRemN5Tlh4QlF6RXdNM3hCUXpJNUdnc0k0TElHRUFJYUExVlRSRGdkY09DeUJnPT26AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "N11",
+   "who": "NYC",
+   "pax": 1,
+   "price": 974,
+   "enter": "PVG",
+   "exit": "CAN",
+   "airline": "Korean Air",
+   "out": {
+    "flights": "KE82 + KE891",
+    "via": "ICN",
+    "dep": "2027-01-24",
+    "arr": "2027-01-25",
+    "hrs": 19.42
+   },
+   "home": {
+    "flights": "KE866 + KE87",
+    "via": "ICN",
+    "dep": "2027-01-31",
+    "arr": "2027-01-31",
+    "hrs": 21.33,
+    "estimated": true
+   },
+   "from_region": "KR",
+   "to_region": "KR",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhowEgoyMDI3LTAxLTI0agcIARIDRVdSagcIARIDSkZLagcIARIDTEdBcgcIARIDUFZHGjASCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNFV1JyBwgBEgNKRktyBwgBEgNMR0FAAUgBUgNVU0R6dENqUkljSGx4ZEd0RFp6TndjR2RCUnpodlpWRkNSeTB0TFMwdExTMHRMWEJtWVhJeE1rRkJRVUZCUjNOMlYyVkpTWGRMVWkxQkVncExSVGd5ZkV0Rk9Ea3hHZ3NJeGZnRkVBSWFBMVZUUkRnZGNNWDRCUT09ugEECAIQAg&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "Y1",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1696,
+   "enter": "HRB",
+   "exit": "CAN",
+   "airline": "Hainan Airlines",
+   "out": {
+    "flights": "HU776 + HU7073",
+    "via": "HAK",
+    "dep": "2027-01-21T21:00",
+    "arr": "2027-01-22T12:00",
+    "hrs": 18.0
+   },
+   "home": {
+    "flights": "HU7028 + HU775",
+    "via": "HAK",
+    "dep": "2027-01-31",
+    "arr": "2027-02-01",
+    "hrs": 12.5,
+    "estimated": true
+   },
+   "from_region": "AU",
+   "to_region": "AU",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVZWSlJiVGxaTkVWUGNuTkJSMUJmVUdkQ1J5MHRMUzB0TFMwdExYQnFZbVZ5TTBGQlFVRkJSM04yVjJWUlRWWTVibWRCRWd4SVZUYzNObnhJVlRjd056TWFDd2pNckFvUUFob0RWVk5FT0Ixd3pLd0u6AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "Y2",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1696,
+   "enter": "HRB",
+   "exit": "SZX",
+   "airline": "Hainan Airlines",
+   "out": {
+    "flights": "HU776 + HU7073",
+    "via": "HAK",
+    "dep": "2027-01-21T21:00",
+    "arr": "2027-01-22T12:00",
+    "hrs": 18.0
+   },
+   "home": {
+    "flights": "HU7028 + HU775",
+    "via": "HAK",
+    "dep": "2027-01-31",
+    "arr": "2027-02-01",
+    "hrs": 13.0,
+    "estimated": true
+   },
+   "from_region": "AU",
+   "to_region": "AU",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVNqZHBPVXBQUmtnMFJGRkJSME5aU1dkQ1J5MHRMUzB0TFMwdGNHcGlibk15TUVGQlFVRkJSM04yVjBSWlFXTnJZbWxCRWd4SVZUYzNObnhJVlRjd056TWFDd2pNckFvUUFob0RWVk5FT0Ixd3pLd0u6AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "Y3",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1778,
+   "enter": "HRB",
+   "exit": "CAN",
+   "airline": "China Southern",
+   "out": {
+    "flights": "CZ326 + CZ8325",
+    "via": "CAN",
+    "dep": "2027-01-21T11:25",
+    "arr": "2027-01-21T23:40",
+    "hrs": 15.25
+   },
+   "home": {
+    "flights": "CZ325",
+    "via": "",
+    "dep": "2027-01-31",
+    "arr": "2027-02-01",
+    "hrs": 9.58,
+    "estimated": true
+   },
+   "from_region": "AU",
+   "to_region": "AU",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIxagcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVZWSlJiVGxaTkVWUGNuTkJSMUJmVUdkQ1J5MHRMUzB0TFMwdExYQnFZbVZ5TTBGQlFVRkJSM04yVjJWUlRWWTVibWRCRWd4SVZUYzNObnhJVlRjd056TWFDd2pNckFvUUFob0RWVk5FT0Ixd3pLd0u6AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "Y4",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1696,
+   "enter": "HRB",
+   "exit": "SZX",
+   "airline": "Hainan Airlines",
+   "out": {
+    "flights": "HU776 + HU7073",
+    "via": "HAK",
+    "dep": "2027-01-23T21:00",
+    "arr": "2027-01-24T11:40",
+    "hrs": 17.67
+   },
+   "home": {
+    "flights": "HU7028 + HU775",
+    "via": "HAK",
+    "dep": "2027-01-31",
+    "arr": "2027-02-01",
+    "hrs": 13.0,
+    "estimated": true
+   },
+   "from_region": "AU",
+   "to_region": "AU",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTIzagcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSWRsTllVWGRXUkdSd2FtZEJSblZMWjJkQ1J5MHRMUzB0TFMwdExYQnFlbW94TkVGQlFVRkJSM04yVmpCRlJVVXpSVmxCRWd4SVZUYzNObnhJVlRjd056TWFDd2pNckFvUUFob0RWVk5FT0Ixd3pLd0u6AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "Y5",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1721,
+   "enter": "HRB",
+   "exit": "CAN",
+   "airline": "Shenzhen Airlines",
+   "out": {
+    "flights": "ZH816 + ZH9623",
+    "via": "SZX",
+    "dep": "2027-01-24T22:10",
+    "arr": "2027-01-25T18:50",
+    "hrs": 23.67
+   },
+   "home": {
+    "flights": "Return flight to confirm",
+    "via": "",
+    "dep": "2027-01-31",
+    "arr": "2027-02-01",
+    "hrs": 9.58,
+    "estimated": true
+   },
+   "from_region": "AU",
+   "to_region": "AU",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSWNIbHhkR3REWnpOd2NHZEJSemRNVW1kQ1J5MHRMUzB0TFMwdExYQm1ZWEl4TWtGQlFVRkJSM04yVjBaSlNrMDJRVXRCRWd4YVNEZ3hObnhhU0RrMk1qTWFDd2pFd0FvUUFob0RWVk5FT0Ixd3hNQUu6AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "Y6",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1956,
+   "enter": "HRB",
+   "exit": "CAN",
+   "airline": "China Southern",
+   "out": {
+    "flights": "CZ326 + CZ8325",
+    "via": "CAN",
+    "dep": "2027-01-24T11:25",
+    "arr": "2027-01-24T23:40",
+    "hrs": 15.25
+   },
+   "home": {
+    "flights": "CZ325",
+    "via": "",
+    "dep": "2027-01-31",
+    "arr": "2027-02-01",
+    "hrs": 9.58,
+    "estimated": true
+   },
+   "from_region": "AU",
+   "to_region": "AU",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSWNIbHhkR3REWnpOd2NHZEJSemRNVW1kQ1J5MHRMUzB0TFMwdExYQm1ZWEl4TWtGQlFVRkJSM04yVjBaSlNrMDJRVXRCRWd4YVNEZ3hObnhhU0RrMk1qTWFDd2pFd0FvUUFob0RWVk5FT0Ixd3hNQUu6AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "Y7",
+   "who": "SYD",
+   "pax": 2,
+   "price": 2258,
+   "enter": "HRB",
+   "exit": "SZX",
+   "airline": "China Southern",
+   "out": {
+    "flights": "CZ326 + CZ8325",
+    "via": "CAN",
+    "dep": "2027-01-24T11:25",
+    "arr": "2027-01-24T23:40",
+    "hrs": 15.25
+   },
+   "home": {
+    "flights": "CZ3071",
+    "via": "",
+    "dep": "2027-01-31",
+    "arr": "2027-02-01",
+    "hrs": 9.58,
+    "estimated": true
+   },
+   "from_region": "AU",
+   "to_region": "AU",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNTWlhyBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSWNtNDBka2x1UkdORFFtOUJSbHB5Ym5kQ1J5MHRMUzB0TFMwdExTMXdhbWw2T1VGQlFVRkJSM04yVm5aalMwZEljakJCRWd4RFdqTXdNbnhEV2pVek1ERWFDd2oyNHcwUUFob0RWVk5FT0Ixdzl1TU66AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "Y8",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1867,
+   "enter": "HRB",
+   "exit": "HKG",
+   "airline": "Shenzhen Airlines",
+   "out": {
+    "flights": "ZH816 + ZH9623",
+    "via": "SZX",
+    "dep": "2027-01-24T22:10",
+    "arr": "2027-01-25T18:50",
+    "hrs": 23.67
+   },
+   "home": {
+    "flights": "Return flight to confirm",
+    "via": "",
+    "dep": "2027-01-31",
+    "arr": "2027-02-01",
+    "hrs": 9.43,
+    "estimated": true
+   },
+   "from_region": "AU",
+   "to_region": "AU",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDSFJCGh4SCjIwMjctMDEtMzFqBwgBEgNIS0dyBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVNFWk9SblY1WVZkelFVbEJSM1pxV1ZGQ1J5MHRMUzB0TFMwdExYQnFZbkp0TWtGQlFVRkJSM04yVjBSUlRGbHRSVTlCRWd4YVNEZ3hObnhhU0RrMk1qTWFDd2pNc2dzUUFob0RWVk5FT0Ixd3pMSUy6AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "Y9",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1721,
+   "enter": "PEK",
+   "exit": "CAN",
+   "airline": "Shenzhen Airlines",
+   "out": {
+    "flights": "ZH816 + ZH9101",
+    "via": "SZX",
+    "dep": "2027-01-24T22:10",
+    "arr": "2027-01-25T11:00",
+    "hrs": 15.83
+   },
+   "home": {
+    "flights": "Return flight to confirm",
+    "via": "",
+    "dep": "2027-01-31",
+    "arr": "2027-02-01",
+    "hrs": 9.58,
+    "estimated": true
+   },
+   "from_region": "AU",
+   "to_region": "AU",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDUEVLGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVZuSjVjbmQxZVV0aVlXOUJSM1ZhYkdkQ1J5MHRMUzB0TFMwdGNHcGliSEl4TkVGQlFVRkJSM04yVjJWRlEwbDRSRlZCRWd4YVNEZ3hObnhEUVRFek16UWFDd2pFd0FvUUFob0RWVk5FT0Ixd3hNQUu6AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "Y10",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1867,
+   "enter": "PEK",
+   "exit": "HKG",
+   "airline": "Shenzhen Airlines",
+   "out": {
+    "flights": "ZH816 + ZH9101",
+    "via": "SZX",
+    "dep": "2027-01-24T22:10",
+    "arr": "2027-01-25T11:00",
+    "hrs": 15.83
+   },
+   "home": {
+    "flights": "Return flight to confirm",
+    "via": "",
+    "dep": "2027-01-31",
+    "arr": "2027-02-01",
+    "hrs": 9.43,
+    "estimated": true
+   },
+   "from_region": "AU",
+   "to_region": "AU",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDUEVLGh4SCjIwMjctMDEtMzFqBwgBEgNIS0dyBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVpreEljRWRuWTJwSVkyTkJSalpUZDJkQ1J5MHRMUzB0TFMwdGNHcGlhMmN4TkVGQlFVRkJSM04yVjJkVlNHcGlWazFCRWd4YVNEZ3hObnhEUVRFek16UWFDd2pNc2dzUUFob0RWVk5FT0Ixd3pMSUy6AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  },
+  {
+   "id": "Y11",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1773,
+   "enter": "PVG",
+   "exit": "CAN",
+   "airline": "Shenzhen Airlines",
+   "out": {
+    "flights": "ZH816 + ZH9511",
+    "via": "SZX",
+    "dep": "2027-01-24",
+    "arr": "2027-01-25",
+    "hrs": 15.83
+   },
+   "home": {
+    "flights": "Return flight to confirm",
+    "via": "",
+    "dep": "2027-01-31",
+    "arr": "2027-02-01",
+    "hrs": 9.58,
+    "estimated": true
+   },
+   "from_region": "AU",
+   "to_region": "AU",
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI0agcIARIDU1lEcgcIARIDUFZHGh4SCjIwMjctMDEtMzFqBwgBEgNDQU5yBwgBEgNTWURAAUABSAFSA1VTRHp0Q2pSSVNFWk9SblY1WVZkelFVbEJSM2hSYVdkQ1J5MHRMUzB0TFMwdExYQnFZbkp0TWtGQlFVRkJSM04yVjJWTlFqWndSREpCRWd4YVNEZ3hObnhEUVRFNE9UUWFDd2lVNlFvUUFob0RWVk5FT0Ixd2xPa0u6AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25",
+   "source": "Google Flights"
+  }
+ ],
+ "legs": [
+  {
+   "id": "M26",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 732,
+   "airline": "Juneyao Airlines",
+   "flights": "HO2376",
+   "dep": "2027-01-26T18:50",
+   "arr": "2027-01-26T23:45",
+   "hrs": 4.92,
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI2agcIARIDSFJCcgcIARIDU1pYQAFAAUABQAFIAVIDVVNEemxDalJJZGxOWVVYZFdSR1J3YW1kQlJuWkJWa0ZDUnkwdExTMHRMUzB0TFhCcWVtb3hORUZCUVVGQlIzTjJWMFJaU0ZSRGRqQkJFZ1pJVHpJek56WWFDd2p3dXdRUUFob0RWVk5FT0ROdzhMc0W6AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25"
+  },
+  {
+   "id": "M27",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 732,
+   "airline": "Juneyao Airlines",
+   "flights": "HO2376",
+   "dep": "2027-01-27T18:50",
+   "arr": "2027-01-27T23:45",
+   "hrs": 4.92,
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI3agcIARIDSFJCcgcIARIDU1pYQAFAAUABQAFIAVIDVVNEemxDalJJZFhWTlNXUldjbmRXTm5OQlJpMW9VMUZDUnkwdExTMHRMUzF3Wm1adE1TMXVNVUZCUVVGQlIzTjJWMFJaU2xwTlgxZEJFZ1pJVHpJek56WWFDd2p3dXdRUUFob0RWVk5FT0ROdzhMc0W6AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25"
+  },
+  {
+   "id": "M28",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 796,
+   "airline": "Juneyao Airlines",
+   "flights": "HO2376",
+   "dep": "2027-01-28T18:50",
+   "arr": "2027-01-28T23:45",
+   "hrs": 4.92,
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhogEgoyMDI3LTAxLTI4KABqBwgBEgNIUkJyBwgBEgNTWlhAAUABQAFAAUgBUgNVU0R6bENqUklWVkpSYlRsWk5FVlBjbk5CUjA1eGFtZENSeTB0TFMwdExTMHRMWEJxWW1WeU0wRkJRVUZCUjNOMlZqQkJTMkZ6YnkxQkVnWklUekl6TnpZYUN3anc3UVFRQWhvRFZWTkVPRE53OE8wRboBBAgCEAI&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25"
+  },
+  {
+   "id": "M29",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 2536,
+   "airline": "Cheapest quoted",
+   "flights": "",
+   "dep": "2027-01-29T18:50",
+   "arr": "2027-01-29T23:45",
+   "hrs": 4.92,
+   "url": null,
+   "quoted": "2026-12-25"
+  },
+  {
+   "id": "G26",
+   "from": "PEK",
+   "to": "HRB",
+   "rail": true,
+   "estimated": true,
+   "price": 320,
+   "airline": "China Railway",
+   "flights": "High-speed train",
+   "dep": "2027-01-26",
+   "arr": "2027-01-26",
+   "hrs": 4.5,
+   "url": "https://www.12306.cn/en/index.html",
+   "quoted": null
+  },
+  {
+   "id": "P26",
+   "from": "PEK",
+   "to": "HRB",
+   "price": 568,
+   "airline": "Sichuan Airlines",
+   "flights": "3U6030",
+   "dep": "2027-01-26T23:20",
+   "arr": "2027-01-27T01:25",
+   "hrs": 2.08,
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI2agcIARIDUEVLcgcIARIDSFJCQAFAAUABQAFIAVIDVVNEemxDalJJTkhwdWFHOUhhRkJVUlc5QlIzazBaVkZDUnkwdExTMHRMUzB0TFhCcVluRjROVUZCUVVGQlIzTjJWMlZGU2s5b05HMUJFZ1l6VlRZd016QWFDd2pndXdNUUFob0RWVk5FT0ROdzRMc0S6AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25"
+  },
+  {
+   "id": "V26",
+   "from": "PVG",
+   "to": "HRB",
+   "price": 1068,
+   "airline": "China Eastern / Sichuan",
+   "flights": "MU3202",
+   "dep": "2027-01-26T22:00",
+   "arr": "2027-01-27T00:55",
+   "hrs": 2.92,
+   "url": "https://www.google.com/travel/flights/search?tfs=CDEQAhoeEgoyMDI3LTAxLTI2agcIARIDUFZHcgcIARIDSFJCQAFAAUABQAFIAVIDVVNEenhDalJJVm14Sk4xbGxXa0oxVGtWQlIwSk9jRUZDUnkwdExTMHRMUzB0TFhCcVltTnJNMEZCUVVGQlIzTjJWMlZOU2tkVVFqSkJFZzFOVlRrd01qVjhUVlUxTkRrd0dnc0lnS0FHRUFJYUExVlRSRGd6Y0lDZ0JnPT26AQQIAhAC&curr=USD&gl=US&hl=en",
+   "quoted": "2026-12-25"
+  }
+ ],
+ "notes": [
+  {
+   "title": "US passports",
+   "text": "Visa-free transit (240 hours) only works if the place you fly in from differs from the place you fly out to. In and out through Seoul does not qualify; leaving through Hong Kong can. Otherwise you need a China visa. Harbin is a listed entry airport.",
+   "url": "https://cantonhop.com/visa-free-transit/",
+   "link": "Transit rules"
+  },
+  {
+   "title": "Australian passports",
+   "text": "Visa-free for up to 30 days, reported extended to Dec 31, 2028. Confirm with the embassy before booking.",
+   "url": "https://boutiquechina.com.au/post/china-visa-free-2027-what-it-means/",
+   "link": "Extension details"
+  },
+  {
+   "title": "Ice and Snow World",
+   "text": "Open since Dec 16, 2026. Standard adult ticket reported at ¥328 from Dec 24.",
+   "url": "https://gochinabuy.com/guides/harbin-ice-festival/",
+   "link": "Dates and tickets"
+  },
+  {
+   "title": "Lunar New Year is Feb 6, 2027",
+   "text": "The holiday travel rush should start around Jan 22, so book the Harbin to Shenzhen flight first. Its fare jumps from $796 on Jan 28 to $2,536 on Jan 29."
+  },
+  {
+   "title": "Guangzhou airport is not next door",
+   "text": "The 30-minute train goes to the city, not the airport. Direct trains link the Shenzhen and Guangzhou airports in roughly 60 to 90 minutes.",
+   "url": "https://www.sz.gov.cn/en_szgov/news/notices/content/post_12985148.html",
+   "link": "Shenzhen government notice"
+  },
+  {
+   "title": "Separate tickets",
+   "text": "Your long-haul trip and the Harbin to Shenzhen flight are separate bookings, so check the bag allowance on the domestic flight."
+  }
+ ]
 }
