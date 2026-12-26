@@ -872,13 +872,13 @@
    "to": "HRB",
    "rail": true,
    "estimated": true,
-   "price": 320,
+   "price": 370,
    "airline": "China Railway",
-   "flights": "High-speed train",
+   "flights": "High-speed train, Beijing Chaoyang to Harbin West",
    "dep": "2027-01-26",
    "arr": "2027-01-26",
-   "hrs": 4.5,
-   "url": "https://www.12306.cn/en/index.html",
+   "hrs": 4.55,
+   "url": "https://travelchinaguide.com/china-trains/high-speed/beijing-harbin.htm",
    "quoted": null
   },
   {
@@ -938,8 +938,8 @@
    "link": "Shenzhen government notice"
   },
   {
-   "title": "Separate tickets",
-   "text": "Your long-haul trip and the Harbin to Shenzhen flight are separate bookings, so check the bag allowance on the domestic flight."
+   "title": "Bags on the domestic flight",
+   "text": "Harbin to Shenzhen is a separate ticket. Juneyao’s standard economy fares have included 20 kg, but its cheapest fare classes may include no checked bag, so check before paying."
   }
  ]
 }
