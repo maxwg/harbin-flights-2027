@@ -94,6 +94,15 @@ test('the opening suggestions stored by the build are current', () => {
   assert.equal(page.count, all.length);
   assert.deepEqual(page.rows, all.slice(0, page.rows.length).map(r => r.id));
 });
+test('a same-day change on arrival needs three hours and adds no night there', () => {
+  const quick = full.NYC.filter(p => p.k && !p.stays.some(s => s[0] === p.t.enter));
+  assert.ok(quick.length > 0);
+  for (const p of Object.values(full).flat().filter(p => p.k)) {
+    const land = p.t.legs[p.t.legs.length - 2].arr, stay = p.stays.find(s => s[0] === p.t.enter);
+    assert.ok((Date.parse(p.k.dep + 'Z') - Date.parse(land + 'Z')) / 36e5 >= 3, p.id);
+    assert.equal(!stay, E.night(land) === E.night(p.k.dep), p.id);
+  }
+});
 test('ticket swaps keep both rules', () => {
   const r = routes[0];
   for (const w of ['NYC', 'SEA', 'SYD']) for (const x of E.swaps(r, w, full, E.DEFAULTS)) assert.ok(E.covered(x.n, x.s, x.y) && x.together >= 2);

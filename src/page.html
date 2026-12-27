@@ -61,19 +61,23 @@ button,select{font:inherit;color:inherit;min-height:44px}:focus-visible{outline:
 .who{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}.who article{border:1.5px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px}.who .end{display:grid;gap:10px;margin-top:auto}
 .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.row b{font-size:27px;font-weight:750;font-stretch:112%;line-height:1.1}.row h3{font-size:22px}
 .sum{display:flex;flex-wrap:wrap;gap:2px 14px}
-.fl{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:7px}.fl .top{display:flex;justify-content:space-between;gap:10px}.fl .top .sm{white-space:nowrap}.fl .top strong::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-inline-end:8px}
+.fl{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:7px}.fl .top{display:flex;justify-content:space-between;gap:10px}.fl .top .sm{white-space:nowrap;flex:none}.fl .top strong{min-width:0}.fl .top strong::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-inline-end:8px}
 .fr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}.fr b{display:block;font-size:21px;font-weight:700;line-height:1.1}.fr b sup{font-size:12px;font-weight:650;margin-inline-start:2px}.fr .z{text-align:end}.fr small{font-size:13px;color:var(--dim)}
 .mid{text-align:center;display:grid;gap:3px;line-height:1.2}.mid i{height:2px;background:var(--line);position:relative}.mid i.s::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--bg);border:2px solid var(--dim);box-sizing:border-box}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair .btn{padding:0 8px;text-align:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--ink);background:none;color:inherit;text-decoration:none;font-weight:650;cursor:pointer}.btn:hover{background:var(--ink);color:var(--bg)}
 .go{background:var(--act);border-color:var(--act);color:var(--on)}
 select{width:100%;padding:0 34px 0 12px;border:1.5px solid var(--line);border-radius:6px;appearance:none;text-overflow:ellipsis;background:var(--bg) linear-gradient(45deg,transparent 50%,currentColor 50%) no-repeat right 18px center/6px 6px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-position:right 18px center,right 12px center;background-size:6px 6px}
+.when-ny{white-space:nowrap}.fl{grid-template-columns:minmax(0,1fr)}.hop{grid-template-columns:minmax(0,1fr)}
+.note{background:var(--soft);border-radius:8px;padding:10px 12px}
+.bill{list-style:none;margin:0;padding:0}.bill li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line)}.bill li:first-child{border:0}.bill li:last-child{font-weight:750;border-top:2px solid var(--ink)}.bill span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}.hop h4{margin:12px 0 0;font-size:16px;font-weight:700}
 .hops{margin-top:30px}.hops>h3{margin-bottom:12px}.hopset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}.hop{border:1.5px solid var(--line);border-radius:12px;padding:6px 18px 18px;display:grid;gap:14px;align-content:start}.hop .fl{border:0}
 
 .find{background:var(--soft)}.find select{background-color:var(--bg)}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0 8px}label{display:grid;gap:4px;font-size:14px;font-weight:600}label select{font-size:16px;font-weight:400}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:500}details{margin-top:4px}summary{cursor:pointer;font-weight:650;min-height:44px;display:inline-flex;align-items:center;gap:8px}summary::before{content:"+";font-size:22px;width:14px}[open]>summary::before{content:"−"}details .filters{margin-top:6px}.chk input{flex:none;width:22px;height:22px;accent-color:var(--act);margin:0}
 .tag{background:#0b45b8;color:#fff;font-size:12px;font-weight:650;border-radius:4px;padding:2px 7px;margin-inline-start:6px;white-space:nowrap}
+#rows[aria-busy]{opacity:.45;transition:opacity .15s}
 #rows{list-style:none;padding:0;margin-top:14px;background:var(--bg);border-radius:12px;overflow:hidden}#rows button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) repeat(3,84px) 92px;gap:6px 20px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
 #rows button:hover{background:light-dark(#fbeee9,#2a201c)}#rows button:focus-visible{outline:3px solid var(--act);outline-offset:-3px}#rows [aria-current]{box-shadow:inset 6px 0 var(--SZX)}
 .mini{display:grid;gap:3px}.mini div{position:relative;height:9px}.mini i{position:absolute;inset-block:0;border-radius:2px}.mini div::before{content:"";position:absolute;inset:4px 0;background:var(--line)}
@@ -180,7 +184,7 @@ const opts = () => { const s = $('f-sort').value, rate = +$('f-rate').value, [fr
   return { ...DEFAULTS, sort: s, fees: s !== 'cash', syd: s === 'hours' ? 1 : DEFAULTS.syd, rate: s === 'cash' ? .01 : s === 'hours' ? 100 : rate, wCash: s === 'hours' ? .01 : 1, wPto: plain ? 0 : DEFAULTS.wPto, wSouth: plain ? 0 : DEFAULTS.wSouth, wNight: plain ? 0 : DEFAULTS.wNight, wSplit: plain ? 0 : DEFAULTS.wSplit, wTog: s === 'together' ? 1e5 : plain ? .01 : DEFAULTS.wTog, more: +$('f-more').value, show: rate, pto: +$('f-pto').value, min: +$('f-min').value, ...($('f-south').value === '4' ? { south: 4, southMax: 4 } : { south: +$('f-south').value }), together: +$('f-tog').value, extra: $('f-extra').value, from, to, leg: +$('f-leg').value, limit: 1e6 }; };
 
 const usHours = r => r.n.hrs + r.s.hrs;
-const PICK = { best: ['Our pick', r => `${nn(r.together)} together`], cash: ['Lowest cost', r => `${nn(r.together)} together, longer flights`], fast: ['Fastest from the US', r => `New York ${hm(r.n.hrs)} in total`], pto: ['Fewest PTO days', r => `${r.pto} for New York, ${r.ptoS} for Seattle`], together: ['Most time together', r => nn(r.together)] };
+const PICK = { best: ['Our pick', r => `${nn(r.together)} together, ${r.pto} PTO days`], less: ['Fewer PTO days', r => `${nn(r.together)} together, ${r.pto} PTO days`], cash: ['Lowest cost', r => `${nn(r.together)} together, longer flights`], fast: ['Fastest', r => `New York ${hm(r.n.hrs)} in total`], pto: ['Fewest PTO days', r => `${nn(r.together)} together, ${r.pto} PTO days`], together: ['Most together', r => nn(r.together)] };
 let days = [], metric = 'cash';
 function makePicks() {
   const rate = +$('f-rate').value, s = rate === DEFAULTS.rate ? { days: db.start.days.map(fromId), picks: db.start.picks.map(([k, id]) => [k, fromId(id)]) } : suggest(plans(), rate);
@@ -189,7 +193,7 @@ function makePicks() {
   picksList = s.picks.map(([k, r]) => [PICK[k][0], r, PICK[k][1]]);
   return picksList[0][1];
 }
-const drawPicks = () => { const base = picksList[0][1].cash; $('picks').style.gridTemplateColumns = `repeat(${picksList.length},1fr)`; $('picks').innerHTML = picksList.map(([t, r, f], i) => { const c = Math.round(r.cash - base); return `<button data-i="${i}" aria-pressed="${r.id === cur.id}"><span>${t}</span><b>${usd(r.cash)}</b><span class="d dim">${i ? `${usd(Math.abs(c))} ${c < 0 ? 'less' : 'more'}` : 'for all four'}</span><span class="sm">New York ${span(...dates(r.n))}</span><span class="sm dim">${f(r)}</span></button>`; }).join(''); };
+const drawPicks = () => { const base = picksList[0][1].cash; $('picks').style.gridTemplateColumns = `repeat(${picksList.length},1fr)`; $('picks').innerHTML = picksList.map(([t, r, f], i) => { const c = Math.round(r.cash - base); return `<button data-i="${i}" aria-pressed="${r.id === cur.id}"><span>${t}</span><b>${usd(r.cash)}</b><span class="d dim">${i ? `${usd(Math.abs(c))} ${c < 0 ? 'less' : 'more'}` : 'for all four'}</span><span class="sm when-ny">NYC ${span(...dates(r.n))}</span><span class="sm dim">${f(r)}</span></button>`; }).join(''); };
 
 const METRIC = { cash: r => [r.cash, usd(r.cash).replace('A$', '$')], hours: r => [usHours(r), Math.round(usHours(r)) + 'h'], pto: r => [r.pto, String(r.pto)] };
 const WHY = { cash: 'Cost for all four, flights and trains only.', hours: 'Seattle and New York travel time added together, there and back.', pto: 'Weekdays off for New York.' };
@@ -242,11 +246,12 @@ function trip() {
     const L = p.t.legs, n = L.length, f = swaps(r, p.who, full, { ...DEFAULTS, rate: o.show, together: o.together, more: o.more }), i = f.findIndex(x => x.id === r.id);
     const more = f.filter((_, j) => j !== i).slice(0, 14);
     const opt = (x, on) => { const q = x.all.find(z => z.who === p.who), c = x.cash - r.cash; return `<option value="${x.id}"${on ? ' selected' : ''}>${on ? `Change ticket (${more.length} other${more.length > 1 ? 's' : ''})</option>` : `${c > 0 ? '+' : ''}${c ? usd(c) : 'Same price'}: ${span(...dates(q))}, home from ${CITY[q.t.exit]}, ${staysText(q, x.n)}, ${hm(q.hrs)}${q.t.split ? ', two one-ways' : ''}</option>`}`; };
+    const quick = p.k && !p.stays.some(q => q[0] === p.t.enter) ? (Date.parse(p.k.dep + 'Z') - Date.parse(L[n - 2].arr + 'Z')) / 36e5 : 0;
     const each = n => usd(n / p.pax), inner = p.cash - p.t.price - p.ground;
     return `<article><div><div class="row"><h3>${WHO[p.who]}</h3><b>${each(p.cash)}</b></div><p class="sm dim row"><span>${span(...dates(p))}</span><span>${p.pax > 1 ? 'each, ' : ''}in total</span></p></div>
       <p class="sm sum"><span>Long flights <strong>${each(p.t.price)}</strong></span><span>Inside China <strong>${each(inner + p.ground)}</strong></span></p>
       <p><strong>${staysText(p, r.n)}</strong><br><span class="sm dim">${hm(p.hrs)} travel${p.pax > 1 ? ' each' : `, ${p.pto} PTO days`}</span></p>
-      ${n === 3 ? legLine(L[0], `To ${CITY[p.t.stop]}`, p.t.stop) : ''}${legLine(L[n - 2], `To ${CITY[p.t.enter]}`, p.t.enter)}${legLine(L[n - 1], `Home from ${CITY[p.t.exit]}`, p.t.exit)}<div class="end">
+      ${n === 3 ? legLine(L[0], `To ${CITY[p.t.stop]}`, p.t.stop) : ''}${legLine(L[n - 2], `To ${CITY[p.t.enter]}`, p.t.enter)}${quick ? `<p class="sm note">Same-day change in ${CITY[p.t.enter]}: ${hm(quick)} to clear immigration, collect bags and check in again. The tickets are separate, so a missed connection isn’t covered.</p>` : ''}${legLine(L[n - 1], `Home from ${CITY[p.t.exit]}`, p.t.exit)}<div class="end">
       ${more.length ? `<select class="swap" id="swap-${p.who}" aria-label="Other tickets for ${WHO[p.who]}">${opt(r, true)}${more.map(x => opt(x)).join('')}</select>` : ''}
       ${p.t.split ? `<p class="sm dim">Two one-way tickets, booked separately: ${p.t.split.map((c, j) => `${usd(c)} ${j ? 'home' : 'out'}`).join(', ')}.${p.t.bags ? ' ' + esc(p.t.bags) : ''}</p><div class="pair">${L.map((l, j) => `<a class="btn go" href="${esc(legUrl(l, p.pax))}" target="_blank" rel="noopener">Check flight ${j ? 'home' : 'out'}</a>`).join('')}</div>` : `<a class="btn go" href="${esc(ticketUrl(p.t))}" target="_blank" rel="noopener">Check on Google Flights</a>`}</div></article>`;
   };
@@ -254,11 +259,12 @@ function trip() {
   for (const p of r.all) for (const l of [p.k, p.m]) if (l) { const h = hops.get(l.id) || { l, who: [], pax: 0 }; h.who.push(WHO[p.who]); h.pax += p.pax; hops.set(l.id, h); }
   const shared = [...hops.values()].sort((a, b) => a.l.dep < b.l.dep ? -1 : 1).map(({ l, who, pax }) => `<div class="hop">${legLine(l, `${CITY[l.from]} to ${CITY[l.to]}: ${pax === 4 ? 'all four' : list(who)}`, l.to)}<div class="row"><b>${l.rail ? 'About ' : ''}${usd(l.pp * pax)}</b><span class="sm dim">${pax === 4 ? 'for four' : `for ${pax === 2 ? 'two' : pax}`}, ${usd(l.pp)} each</span></div><a class="btn" href="${esc(l.rail ? l.url : legUrl(l, pax))}" target="_blank" rel="noopener">${l.rail ? 'Train times' : 'Check this flight'}</a></div>`).join('');
   const g = r.all.reduce((a, p) => a + p.ground, 0), h = r.n.stays.find(q => q[0] === 'HRB'), far = Math.max(...r.all.map(p => p.longest));
+  const bill = [...r.all.map(p => [`${WHO[p.who]}, long flights`, usd(p.t.price)]), ...[...hops.values()].sort((a, b) => a.l.dep < b.l.dep ? -1 : 1).map(({ l, pax }) => [`${CITY[l.from]} to ${CITY[l.to]}, ${pax === 4 ? 'four' : pax === 2 ? 'two' : pax} seat${pax > 1 ? 's' : ''}`, usd(l.pp * pax)]), ...(g ? [['Local trains and airport transfers, estimated', usd(g)]] : []), ['Total, without hotels', usd(r.cash)]];
   const fact = (t, v, x) => `<div><dt>${t}</dt><dd>${v}</dd><small>${x}</small></div>`;
   $('trip').innerHTML = `<div class="head"><h2>${usd(r.cash)} for four, ${span(iso(r.start), iso(r.end))}</h2><button class="btn" id="copy">Copy trip</button></div>
     <dl class="facts">${fact('All four together', nn(r.together), `New York ${span(...dates(r.n))}`)}${fact('Harbin', nn(h[2] - h[1]), `New York leaves ${md(r.n.m.dep)}`)}${fact('Shenzhen and Guangzhou', `About ${half(r.n.south)}`, `${CITY[r.n.m.to]} first`)}${fact('Days off work', `${r.pto} and ${r.ptoS}`, 'New York and Seattle PTO')}${fact('Longest journey', hm(far), 'one way, any traveler')}</dl>
     ${calendar(r)}<div class="who">${[r.s, r.n, r.y].map(card).join('')}</div>
-    <div class="hops"><h3>Flights inside China, booked together</h3><div class="hopset">${shared}</div></div>${g ? `<p class="sm dim" style="margin-top:12px">Totals include about ${usd(g)} for trains between Shenzhen and Guangzhou, and for getting to Hong Kong or Macau airport.</p>` : ''}`;
+    <div class="hops"><h3>Flights inside China, and the full bill</h3><div class="hopset">${shared}<div class="hop"><h4>Everything to book</h4><ul class="bill">${bill.map(([t, v]) => `<li><span>${t}</span><span>${v}</span></li>`).join('')}</ul></div></div></div>`;
 }
 
 // The pick asks for more than the table's filters do, so with untouched filters it leads the list.
@@ -293,7 +299,11 @@ $('trip').onclick = async e => {
   const txt = [`${usd(r.cash)} for four, ${span(iso(r.start), iso(r.end))}, ${nn(r.together)} all together.`, ...r.all.map(line), ...hop, `Fares checked ${db.meta.updatedLabel}.`, location.href].join('\n');
   try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Copy blocked by browser'; }
 };
-for (const f of document.querySelectorAll('.find select')) f.onchange = () => { shownN = 10; if (f.id === 'f-rate') { makePicks(); drawPicks(); drawChart(); } rows(); };
+// Ranking takes a second or two, so say so first and let the page draw.
+const busy = work => { $('count').textContent = 'Updating trips…'; $('rows').setAttribute('aria-busy', 'true'); clearTimeout(busy.t); busy.t = setTimeout(() => { work(); $('rows').removeAttribute('aria-busy'); }, 40); };
+let newRate = false;
+for (const f of document.querySelectorAll('.find select')) f.onchange = () => { shownN = 10; newRate ||= f.id === 'f-rate'; busy(() => { if (newRate) { newRate = false; makePicks(); swapCur(); drawPicks(); drawChart(); } rows(); }); };
+setTimeout(() => (window.requestIdleCallback || setTimeout)(plans), 1500);
 const swapCur = () => { for (const b of document.querySelectorAll('[data-cur]')) b.setAttribute('aria-pressed', b.dataset.cur === money); const p = picksList[0][1]; $('price').textContent = `Our pick: ${usd(p.cash)} for four`; $('lead').textContent = `New York ${span(...dates(p.n))}, ${nn(p.together)} all together, no journey over ${Math.ceil(Math.max(...p.all.map(q => q.longest)))} hours. Fares checked ${db.meta.updatedLabel}.`; };
 for (const b of document.querySelectorAll('[data-cur]')) b.onclick = () => { money = b.dataset.cur; try { localStorage.money = money; } catch {} swapCur(); choose(cur); };
 for (const b of document.querySelectorAll('[data-m]')) b.onclick = () => { metric = b.dataset.m; drawChart(); };
@@ -301,7 +311,7 @@ $('chart').onclick = e => { const b = e.target.closest('[data-d]'); if (b) { con
 $('chart').onpointerover = e => tip(e.target.closest('[data-d]'));
 $('chart').addEventListener('focusin', e => tip(e.target.closest('[data-d]')));
 $('chart').onpointerleave = () => tip(); $('chart').addEventListener('focusout', () => tip()); addEventListener('scroll', () => tip(), { passive: true });
-$('more').onclick = () => { shownN += 20; rows(false); };
+$('more').onclick = () => { shownN += 20; busy(() => rows(false)); };
 addEventListener('hashchange', () => { const r = fromId(location.hash.slice(1)); if (r && r.id !== cur.id) choose(r); });
 const best = makePicks();
 cur = fromId(location.hash.slice(1)) || best;
