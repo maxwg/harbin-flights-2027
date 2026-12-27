@@ -165,7 +165,7 @@ test('everyone visits the cities in the same order, and the order filter holds',
 test('Harbin last is one extra suggestion, and the pick is still Harbin first', () => {
   const s = E.suggest(plans, E.DEFAULTS.rate), pick = s.picks[0][1], south = s.picks.find(([k]) => k === 'south')[1];
   assert.equal(s.picks[0][0], 'best');
-  assert.equal(pick.cash, 4702);
+  assert.equal(pick.cash, 4309);
   assert.ok(!pick.n.rev && south.all.every(p => p.rev));
   assert.ok(south.together >= 6 && south.n.south >= 2.5 && south.n.south <= 4.5 && south.cash < 5000, south.id);
   assert.equal(south.n.stays.filter(([c]) => c === 'HRB').reduce((a, q) => a + q[2] - q[1], 0), 3);
@@ -222,9 +222,11 @@ test('extra pairs of one-ways add up, have their own ids and stay out of the ran
   assert.deepEqual(E.pairs({ ...db, tickets: [...db.tickets].reverse() }).map(t => t.id).sort(), l.map(t => t.id).sort());
   assert.ok(Object.values(plans).flat().every(p => db.tickets.includes(p.t)));
 });
-test('the top pick is still $4,702 with the same flights', () => {
-  const r = E.suggest(plans, E.DEFAULTS.rate).picks[0][1];
-  assert.equal(r.cash, 4702); assert.deepEqual(r.all.map(p => p.t.id), ['Sm24k', 'Nm16u', 'Ym0127']);
+test('the pick skips Beijing for $4,309, and the January 16 week is still there for $4,702', () => {
+  const s = E.suggest(plans, E.DEFAULTS.rate).picks, r = s[0][1], w = s.find(([k]) => k === 'short')[1];
+  assert.equal(r.cash, 4309); assert.deepEqual(r.all.map(p => p.t.id), ['Sk22g', 'Nk21g', 'Yh01230203']);
+  assert.ok([r.n, r.s].every(p => !p.k && p.stays.every(q => q[0] !== 'PEK')));
+  assert.equal(w.cash, 4702); assert.deepEqual(w.all.map(p => p.t.id), ['Sm24k', 'Nm16u', 'Ym0127']);
 });
 test('stated durations match the clocks', () => {
   const tz = { SEA: -8, JFK: -5, EWR: -5, LGA: -5, SYD: 11, ICN: 9 }, z = a => tz[a] ?? 8, t = s => Date.parse(s + ':00Z') / 6e4;

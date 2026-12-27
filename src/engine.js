@@ -304,14 +304,15 @@ const DEFAULTS = { rate: 50, syd: .4, wCash: 1, fees: true, pto: 8, min: 2, toge
 // once and stores the result, so the page only repeats it when the value of time changes.
 const GOOD = { min: 3, together: 4, south: 3 }, leaves = r => iso(r.n.start);
 function suggest(plans, rate) {
-  const top = o => rank(plans, { ...DEFAULTS, ...GOOD, order: 'harbin', rate, limit: 1, ...o })[0], by = new Map();
+  const top = (o, from = plans) => rank(from, { ...DEFAULTS, ...GOOD, order: 'harbin', rate, limit: 1, ...o })[0], by = new Map();
   for (const r of rank(plans, { ...DEFAULTS, ...GOOD, order: 'harbin', pto: 9, rate, limit: 1e6 })) if (!by.has(leaves(r))) by.set(leaves(r), r);
   const lean = { south: 4, southMax: 4, pto: 7, rate: rate / 2 }; // leans toward price: an hour counts half as much here
-  const pick = top({ ...lean, min: 2, together: 7, leg: 23 }) || top({});
+  const straight = { ...plans, SEA: plans.SEA.filter(p => p.t.enter === 'HRB'), NYC: plans.NYC.filter(p => p.t.enter === 'HRB') }; // no separate flight from Beijing
+  const pick = top({ ...lean, together: 8 }, straight) || top({});
   if (pick) by.set(leaves(pick), pick);
   const low = Math.min(...[...by.values()].map(r => r.pto));
-  const picks = [['best', pick], ['long', top({ ...lean, together: 8, leg: 22 })], ['cash', top({ rate: .01, fees: false, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01 })], ['fast', top({ rate: 250 })], ['pto', top({ pto: low, wPto: 400 })], ['together', top({ wTog: 1e4 })], ['south', top({ order: 'south', southMax: 4, pto: 7, together: 6, rate: rate / 2 })]];
-  return { days: [...by.values()], picks: picks.filter(([k, r], i) => r && picks.findIndex(q => q[1] && q[1].id === r.id) === i && !(k === 'pto' && r.pto >= pick.pto)) }; // "fewest" must beat the pick
+  const picks = [['best', pick], ['short', top({ ...lean, min: 2, together: 7, leg: 23, to: '2027-01-17' })], ['cash', top({ rate: .01, fees: false, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01 })], ['fast', top({ rate: 250 })], ['pto', top({ pto: low, wPto: 400 })], ['together', top({ wTog: 1e4 })], ['south', top({ order: 'south', southMax: 4, pto: 7, together: 6, rate: rate / 2 })]];
+  return { days: [...by.values()], picks: picks.filter(([k, r], i) => r && picks.findIndex(q => q[1] && q[1].id === r.id) === i && !(k === 'pto' && picks.some(q => q[0] !== k && q[1] && q[1].pto <= r.pto))) }; // "fewest" must beat every other suggestion
 }
 
 // Google Flights search for exactly these dates and airports (the tfs parameter is a small protobuf).
