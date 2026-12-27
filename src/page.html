@@ -77,6 +77,7 @@ select{width:100%;padding:0 34px 0 12px;border:1.5px solid var(--line);border-ra
 #pick{width:min(760px,calc(100vw - 24px));max-width:none;max-height:min(88dvh,900px);padding:0;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);overscroll-behavior:contain}#pick::backdrop{background:rgb(0 0 0/.55)}
 #pick header{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px}#pick h2{font-size:21px}#pick header .btn{flex:none}
 #pick ul{list-style:none;margin:0;padding:12px;display:grid;gap:10px}.opt{display:grid;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:10px}#pick button.opt{width:100%;text-align:start;background:none;cursor:pointer;scroll-margin:90px 12px}#pick button.opt:hover{border-color:var(--ink);background:var(--soft)}.opt.now{background:var(--soft)}
+#pick-f{padding:12px 18px 0}#pick-f:empty{display:none}#pick-f .filters{margin:0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 12px}#pick-f select{width:100%;min-width:0}#pick-f .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-top:6px}.opt .no{display:inline-block;min-width:30px;margin-inline-end:10px;padding:2px 7px;border-radius:7px;background:var(--soft);font-size:15px;font-weight:650;text-align:center;vertical-align:3px}
 .opt .row{flex-wrap:wrap;gap:2px 14px}.opt .row b{font-size:22px}.opt .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px 28px}.opt .fl{gap:5px;align-content:start}.opt .sum strong{font-weight:650}
 
 .find{background:var(--soft)}.find select{background-color:var(--bg)}
@@ -95,7 +96,7 @@ footer{padding-block:0 48px}footer p{max-width:80ch}footer li{max-width:85ch;mar
 @media(max-width:900px){.hero .seg{position:static;margin-top:16px}.hero{background:linear-gradient(170deg,#0b45b8 0 30%,#3f86f2 55%,#ffc4a3 78%,#f0654a)}.hero svg{margin-top:0}
 #picks{grid-template-columns:1fr 1fr!important}#picks button:first-child:nth-last-child(odd){grid-column:1/-1}
 .who{grid-template-columns:minmax(0,1fr)}#rows button{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px;padding:16px 14px}.mini,.txt{grid-column:1/-1}.num{text-align:start}}
-@media(max-width:620px){.filters{grid-template-columns:1fr 1fr;align-items:end}.filters select{padding-inline:10px 30px}.cal{grid-template-columns:minmax(0,1fr);gap:2px}.cal h3{margin-top:10px}.cal .gap{display:none}.nums small{display:none}.nums span:nth-child(even){visibility:hidden}.nums span{overflow:visible;white-space:nowrap}.lane{height:46px}.facts{grid-template-columns:1fr 1fr;gap:14px 18px;padding:16px}.chart button{grid-template-rows:140px auto}.facts dd{font-size:20px}#picks button{padding:12px 13px}#pick{width:100%;max-height:92dvh;margin:auto 0 0;border-radius:12px 12px 0 0;border-width:1.5px 0 0}#pick header{padding:12px 14px}#pick ul{padding:10px}.opt{padding:12px}}
+@media(max-width:620px){.filters{grid-template-columns:1fr 1fr;align-items:end}.filters select{padding-inline:10px 30px}.cal{grid-template-columns:minmax(0,1fr);gap:2px}.cal h3{margin-top:10px}.cal .gap{display:none}.nums small{display:none}.nums span:nth-child(even){visibility:hidden}.nums span{overflow:visible;white-space:nowrap}.lane{height:46px}.facts{grid-template-columns:1fr 1fr;gap:14px 18px;padding:16px}.chart button{grid-template-rows:140px auto}.facts dd{font-size:20px}#picks button{padding:12px 13px}#pick{width:100%;max-height:92dvh;margin:auto 0 0;border-radius:12px 12px 0 0;border-width:1.5px 0 0}#pick header{padding:12px 14px}#pick ul{padding:10px}#pick-f{padding:10px 12px 0}#pick-f .filters{grid-template-columns:1fr 1fr}.opt{padding:12px}}
 @media print{#picks,.find,.btn,select{display:none!important}}
 </style>
 </head>
@@ -157,7 +158,7 @@ footer{padding-block:0 48px}footer p{max-width:80ch}footer li{max-width:85ch;mar
 </main>
 <footer class="in sm"><details><summary>How trips are priced and ranked</summary><ul id="method" class="dim"></ul></details></footer>
 <div id="tip" hidden></div>
-<dialog id="pick" aria-labelledby="pick-t"><header><div><h2 id="pick-t"></h2><p class="sm dim" id="pick-s"></p></div><button class="btn" id="pick-x">Close</button></header><ul id="pick-l"></ul></dialog>
+<dialog id="pick" aria-labelledby="pick-t"><header><div><h2 id="pick-t"></h2><p class="sm dim" id="pick-s"></p></div><button class="btn" id="pick-x">Close</button></header><div id="pick-f"></div><ul id="pick-l"></ul></dialog>
 <script id="data" type="application/json">/*DATA*/</script>
 <script>
 {
@@ -232,7 +233,7 @@ function calendar(r) {
   const lo = Math.floor(Math.min(...T.map(t => t.lo))), hi = Math.ceil(Math.max(...T.map(t => t.hi))), x = d => (d - lo) / (hi - lo) * 100;
   let cols = '', nums = '';
   for (let d = lo; d < hi; d++) { cols += `<i${dow(d) % 6 ? '' : ' class="w"'}></i>`; nums += `<span><small>${DAYS[dow(d)][0]}</small>${+iso(d).slice(8)}</span>`; }
-  const block = (c, a, b) => `<b style="left:${x(a)}%;width:calc(${x(b) - x(a)}% - 2px);background:var(--${c})" title="${STAY[c]}"><span${STAY[c].length > 12 ? ' class="xl"' : STAY[c].length > 8 ? ' class="l"' : ''}><u>${STAY[c]}</u><s>${c === 'SZX' ? 'SZ + GZ' : c}</s></span></b>`;
+  const block = (c, a, b) => `<b style="left:${x(a)}%;width:calc(${x(b) - x(a)}% - 2px);background:var(--${c})" title="${STAY[c]}"><span${STAY[c].length > 12 ? ' class="xl"' : STAY[c].length > 6 ? ' class="l"' : ''}><u>${STAY[c]}</u><s>${c === 'SZX' ? 'SZ + GZ' : c}</s></span></b>`;
   const line = (a, b) => `<em style="left:${x(a)}%;width:${x(b) - x(a)}%"></em>`;
   const lanes = T.map(({ p, lo: s, hi: e, b }) => {
     const L = p.t.legs, inn = L[L.length - 2]; let h = line(s, e), t = at(L[0].arr);
@@ -269,7 +270,7 @@ const fareNote = t => { const f = fareInfo(t, db.oneways), two = t.pax > 1 ? ' f
 const changeBtn = (id, label, menu, none = 'No other flight') => { menus.set(id, menu); const n = menu.items.length; return `<button class="btn" id="${id}" data-menu${n ? ' aria-haspopup="dialog"' : ' disabled'}>${n ? `${label}<span class="n">(${n})</span>` : none}</button>`; };
 
 // One row of the picker. Without a price difference it is the current choice, shown first to compare with.
-function choice({ kind, who, hop }, x) {
+function choice({ kind, who, hop }, x, no) {
   const r = x.r, now = r === cur, h = x.hop, facts = [], notes = [], mine = z => z.all.find(p => p.who === who);
   let ways, side = '', pax = 4;
   const nights = (p, was) => { const a = staysText(p, r.n), b = staysText(was, cur.n); return a === b ? '' : a; };
@@ -295,12 +296,25 @@ function choice({ kind, who, hop }, x) {
     if (q.t.bags && kind !== 'home') notes.push(esc(q.t.bags));
   }
   if (!now && r.together !== cur.together) facts.push(`<strong>${nn(r.together)} all together</strong> (now ${cur.together})`);
-  return `<span class="row"><span><b>${now ? 'Now' : signed(r.cash - cur.cash)}</b>${now || !Math.round(r.cash - cur.cash) || pax < 2 ? '' : ` <span class="sm dim">${seats(pax)}</span>`}</span><span>${side}</span></span><span class="ways">${ways}</span><span class="sm sum">${facts.map(t => `<span>${t}</span>`).join('')}</span>${notes.map(t => `<span class="sm">${t}</span>`).join('')}`;
+  return `<span class="row"><span><b>${no ? `<span class="no">${no}</span>` : ''}${now ? 'Now' : signed(r.cash - cur.cash)}</b>${now || !Math.round(r.cash - cur.cash) || pax < 2 ? '' : ` <span class="sm dim">${seats(pax)}</span>`}</span><span>${side}</span></span><span class="ways">${ways}</span><span class="sm sum">${facts.map(t => `<span>${t}</span>`).join('')}</span>${notes.map(t => `<span class="sm">${t}</span>`).join('')}`;
 }
-let menu, menuN;
+let menu, menuN, view;
+// Filters for the ticket list. A choice is offered only if it would hide some tickets and keep others.
+const SORTED = { best: 'Best overall', price: 'Lowest price', time: 'Least travel in total', longest: 'Shortest single journey', pto: 'Fewest PTO days', together: 'Most nights together' };
+const NARROW = { max: ['Longest journey', [26, 24, 22, 20, 18, 16].map(h => [String(h), `Up to ${h} hours`])], stops: ['Stops', [['1', 'One stop at most'], ['0', 'Nonstop one way']]], leave: ['Leaving home', [['day', 'Not from 10 pm to 5 am'], ['off', 'Friday from 5 pm, or weekend']]], route: ['Way to Harbin', [['one', 'On the main ticket'], ['two', 'With a separate flight']]], sold: ['Booked as', [['one', 'One ticket'], ['two', 'Two bookings']]] };
+function menuFilters() {
+  const { who, items, hop } = menu, tell = x => x.r.all.find(p => p.who === who);
+  if (hop || items.length < 3) { $('pick-f').innerHTML = ''; return; }
+  const sorts = Object.entries(SORTED).filter(([k]) => k === 'best' || !(k === 'pto' && who === 'SYD') && new Set(items.map(x => SORTS[k](x.r, tell(x)))).size > 1);
+  const some = Object.entries(NARROW).map(([k, [label, l]]) => { let was = items.length; return [k, label, l.filter(([v]) => { const n = narrow(items, who, { [k]: v }, db.oneways).length, ok = n && n < items.length && !(k === 'max' && n === was); if (ok) was = n; return ok; })]; }).filter(x => x[2].length);
+  $('pick-f').innerHTML = `<div class="filters"><label>Rank by<select data-f="sort">${sorts.map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></label>${some.map(([k, t, l]) => `<label>${t}<select data-f="${k}"><option value="">Any</option>${l.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></label>`).join('')}</div><div class="bar"><span class="sm dim" id="pick-n" role="status"></span><button class="btn" id="pick-c" hidden>Clear filters</button></div>`;
+}
 function drawMenu() {
   $('pick-t').textContent = menu.title; $('pick-s').textContent = menu.sub;
-  $('pick-l').innerHTML = `<li class="opt now">${choice(menu, menu.hop ? { r: cur, hop: menu.hop } : { r: cur })}</li>` + menu.items.slice(0, menuN).map((x, i) => `<li><button class="opt" data-i="${i}">${choice(menu, x)}</button></li>`).join('') + (menu.items.length > menuN ? `<li><button class="btn" id="pick-m" style="width:100%">Show ${menu.items.length - menuN} more</button></li>` : '');
+  const f = Object.fromEntries([...document.querySelectorAll('#pick-f select')].map(s => [s.dataset.f, s.value])), on = Object.entries(f).some(([k, v]) => k !== 'sort' && v);
+  view = menu.hop ? menu.items : narrow(menu.items, menu.who, f, db.oneways);
+  if ($('pick-n')) { $('pick-n').textContent = on ? `${view.length} of ${menu.items.length} options` : `${view.length} options`; $('pick-c').hidden = !on; }
+  $('pick-l').innerHTML = `<li class="opt now">${choice(menu, menu.hop ? { r: cur, hop: menu.hop } : { r: cur })}</li>` + view.slice(0, menuN).map((x, i) => `<li><button class="opt" data-i="${i}">${choice(menu, x, menu.hop ? 0 : i + 1)}</button></li>`).join('') + (view.length > menuN ? `<li><button class="btn" id="pick-m" style="width:100%">Show ${view.length - menuN} more</button></li>` : view.length ? '' : '<li class="dim">No ticket fits all of these filters. Try setting one back to Any.</li>');
 }
 
 function trip() {
@@ -308,7 +322,7 @@ function trip() {
   menus.clear();
   const card = p => {
     const L = p.t.legs, n = L.length, id = `pick-${p.who}`, name = WHO[p.who];
-    const change = (kind, label, title, l, none) => changeBtn(`${id}-${kind}`, label, { kind, who: p.who, title: `${name}: ${title}`, sub: 'Best overall first. Price differences are for the whole trip.', items: l.filter(x => x.all.find(q => q.who === p.who).t !== p.t).map(x => ({ r: x })) }, none);
+    const change = (kind, label, title, l, none) => changeBtn(`${id}-${kind}`, label, { kind, who: p.who, title: `${name}: ${title}`, sub: 'Price differences are for the whole trip.', items: l.filter(x => x.all.find(q => q.who === p.who).t !== p.t).map(x => ({ r: x })) }, none);
     // One-way pairs can change a single flight. Pairs not stored as tickets are planned here if they keep one of these flights.
     const mine = p.t.split && { [p.who]: [...full[p.who], ...[...duos.values()].filter(t => t.who === p.who && [0, 1].some(d => flown(way(t, d)) === flown(way(p.t, d)))).flatMap(plansFor)] };
     const quick = p.k && !p.rev && !p.stays.some(q => q[0] === p.t.enter) ? (Date.parse(p.k.dep + 'Z') - Date.parse(L[n - 2].arr + 'Z')) / 36e5 : 0;
@@ -358,18 +372,20 @@ $('method').innerHTML = db.meta.method.split(/(?<=\.) (?=[A-Z])/).map(x => `<li>
 $('picks').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { choose(picksList[b.dataset.i][1]); $('picks').children[b.dataset.i]?.focus({ preventScroll: true }); } };
 $('rows').onclick = e => { const b = e.target.closest('[data-i]'); if (b) choose(table[b.dataset.i], true); };
 // The picker: arrow keys move between choices, Escape or a click outside closes it.
-const openMenu = id => { menu = { ...menus.get(id), id }; menuN = 12; drawMenu(); $('pick').showModal(); $('pick').scrollTop = 0; $('pick-l').querySelector('button')?.focus({ preventScroll: true }); };
+const openMenu = id => { menu = { ...menus.get(id), id }; menuN = 12; menuFilters(); drawMenu(); $('pick').showModal(); $('pick').scrollTop = 0; $('pick-l').querySelector('button')?.focus({ preventScroll: true }); };
 $('pick-x').onclick = () => $('pick').close();
+$('pick-f').onchange = () => { menuN = 12; drawMenu(); };
 $('pick').onclick = e => {
+  if (e.target.id === 'pick-c') { for (const s of document.querySelectorAll('#pick-f select')) if (s.dataset.f !== 'sort') s.value = ''; menuN = 12; drawMenu(); $('pick-f').querySelector('select').focus(); return; }
   if (e.target.id === 'pick') return $('pick').close();
   if (e.target.id === 'pick-m') { const n = menuN; menuN = 1e3; drawMenu(); $('pick-l').querySelector(`[data-i="${n}"]`).focus(); return; }
   const b = e.target.closest('[data-i]'); if (!b) return;
-  const x = menu.items[b.dataset.i]; $('pick').close(); choose(x.r);
+  const x = view[b.dataset.i]; $('pick').close(); choose(x.r);
   // Back to the button that opened it, or the nearest one that still works.
   const to = [x.hop ? `pick-hop-${x.hop.id}` : menu.id, `pick-${menu.who}-all`].map($).find(q => q && !q.disabled) || $('copy');
   to.focus({ preventScroll: true }); to.scrollIntoView({ block: 'nearest' });
 };
-$('pick').onkeydown = e => { const l = [...$('pick-l').querySelectorAll('button')], i = l.indexOf(document.activeElement), to = { ArrowDown: Math.min(i + 1, l.length - 1), ArrowUp: Math.max(i - 1, 0), Home: 0, End: l.length - 1 }[e.key]; if (to === undefined || !l.length) return; e.preventDefault(); l[to].focus(); };
+$('pick').onkeydown = e => { if (e.target.closest('select')) return; const l = [...$('pick-l').querySelectorAll('button')], i = l.indexOf(document.activeElement), to = { ArrowDown: Math.min(i + 1, l.length - 1), ArrowUp: Math.max(i - 1, 0), Home: 0, End: l.length - 1 }[e.key]; if (to === undefined || !l.length) return; e.preventDefault(); l[to].focus(); };
 $('trip').onclick = async e => {
   const b = e.target.closest('[data-menu]'); if (b) return openMenu(b.id);
   if (e.target.id !== 'copy') return;

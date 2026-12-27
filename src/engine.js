@@ -53,6 +53,7 @@ function plan(t, k, m, exits) {
   const fits = (a, b, h) => mins(b) - mins(a) >= h * 60;
   if (t.legs.length === 3) stays.push([t.stop, night(t.legs[0].arr), night(inn.dep)]);
   let at = night(inn.arr);
+  const quick = !rev && !!k && (night(k.dep) === at || !fits(inn.arr, k.dep, 6)); // a change on the way, not a night there
   if (rev) {
     const off = (k || home).dep;
     if (!fits(inn.arr, m.dep, 5) || !fits(m.arr, off, 3) || k && !fits(k.arr, home.dep, 4)) return null;
@@ -60,7 +61,7 @@ function plan(t, k, m, exits) {
     if (k && night(k.arr) !== night(home.dep)) stays.push([t.exit, night(k.arr), night(home.dep)]);
   } else if (k) {
     if (!fits(inn.arr, k.dep, 3)) return null;
-    if (night(k.dep) !== at) stays.push([t.enter, at, night(k.dep)]); // no night there when the change is the same day
+    if (!quick) stays.push([t.enter, at, night(k.dep)]);
     at = night(k.arr);
   }
   if (!rev) {
@@ -73,12 +74,14 @@ function plan(t, k, m, exits) {
   const x = rev ? { usd: 0, hrs: 0 } : exits[t.exit], trains = rev ? cityTrains(t.enter, m.from) : cityTrains(m.to, t.exit), mask = {};
   for (const [c, a, b] of stays) addNights(mask, c, a, b);
   const hop = m.pp + (k ? k.pp : 0), ground = x.usd + exits.train.usd * trains;
+  // A same-day change between two tickets counts as travel time, like a change on one ticket does.
+  const gap = !k ? 0 : rev ? night(k.arr) === night(home.dep) ? mins(home.dep) - mins(k.arr) : 0 : quick ? mins(k.dep) - mins(inn.arr) : 0;
   const first = t.legs[0];
   return {
     id: [t.id, k && k.id, m.id].filter(Boolean).join('~'), t, k, m, stays, mask, who: t.who, pax: t.pax, rev,
-    own: rev && !!k && day(k.dep) === day(home.dep), // New York may take this last hop alone, on the day it flies home
+    own: rev ? !!k && day(k.dep) === day(home.dep) : quick, // New York may take this hop alone when it only connects to its long flight
     cash: t.price + (hop + ground) * t.pax, ground: ground * t.pax,
-    hrs: t.legs.reduce((a, l) => a + l.min, 0) / 60 + m.min / 60 + (k ? k.min / 60 : 0) + x.hrs + exits.train.hrs * (trains - 1),
+    hrs: t.legs.reduce((a, l) => a + l.min, 0) / 60 + m.min / 60 + (k ? (k.min + gap) / 60 : 0) + x.hrs + exits.train.hrs * (trains - 1),
     pto: ptoDays(first.dep, home.arr, t.who), longest: Math.max(...t.legs.map(l => l.min)) / 60, start: day(first.dep), end: day(home.arr),
     south: rev ? southDays(inn.arr, m.dep, 0) : southDays(m.arr, home.dep, x.hrs), in: stays[0][1], out: night(home.dep), dates: (rev ? 'S' : '') + first.dep.slice(5, 10) + '/' + home.dep.slice(5, 10),
   };
@@ -284,6 +287,22 @@ function legSwaps(r, who, dir, plans, o) {
   return swaps(r, who, { [who]: plans[who].filter(q => q.t.split && q.m === p.m && (q.k === p.k || q.t[end] !== p.t[end]) && flown(way(q.t, 1 - dir)) === keep && flown(way(q.t, dir)) !== now) }, o);
 }
 
+// Ranking and filters for the list of other tickets. Items are { r } with a trip, in best overall order; q is that
+// traveller's plan in it. Ties keep the best overall order. Leaving times are local to the first airport.
+const SORTS = { best: () => 0, price: r => r.cash, time: (r, q) => q.hrs, longest: (r, q) => q.longest, pto: (r, q) => q.pto, together: r => -r.together };
+const leaves0 = q => q.t.legs[0].dep, hour = s => +s.slice(11, 13) + s.slice(14, 16) / 60, stops = q => q.t.legs.map(l => l.segs.length - 1);
+const TESTS = {
+  max: (q, v) => q.longest <= +v,
+  stops: (q, v) => v === '0' ? stops(q).includes(0) : Math.max(...stops(q)) <= +v,
+  leave: (q, v) => { const h = hour(leaves0(q)), d = new Date(leaves0(q).slice(0, 10) + 'T00:00Z').getUTCDay(); return v === 'day' ? h >= 5 && h < 22 : d === 6 || d === 0 || d === 5 && h >= 17; },
+  route: (q, v) => (v === 'one') === !q.k,
+  sold: (q, v, oneways) => (v === 'one') === (fareInfo(q.t, oneways).kind === 'one'),
+};
+function narrow(items, who, pick, oneways) {
+  const mine = x => x.r.all.find(p => p.who === who), by = SORTS[pick.sort] || SORTS.best;
+  return items.filter(x => Object.keys(TESTS).every(k => !pick[k] || TESTS[k](mine(x), pick[k], oneways))).sort((a, b) => by(a.r, mine(a)) - by(b.r, mine(b)));
+}
+
 // Other flights or trains for one hop inside China, moving everyone who is on it. byId: a Map of plans per traveller.
 const area = c => c === 'CAN' ? 'SZX' : c;
 function hopSwaps(r, hop, hops, byId, o) {
@@ -307,8 +326,9 @@ function suggest(plans, rate) {
   const top = (o, from = plans) => rank(from, { ...DEFAULTS, ...GOOD, order: 'harbin', rate, limit: 1, ...o })[0], by = new Map();
   for (const r of rank(plans, { ...DEFAULTS, ...GOOD, order: 'harbin', pto: 9, rate, limit: 1e6 })) if (!by.has(leaves(r))) by.set(leaves(r), r);
   const lean = { south: 4, southMax: 4, pto: 7, rate: rate / 2 }; // leans toward price: an hour counts half as much here
-  const straight = { ...plans, SEA: plans.SEA.filter(p => p.t.enter === 'HRB'), NYC: plans.NYC.filter(p => p.t.enter === 'HRB') }; // no separate flight from Beijing
-  const pick = top({ ...lean, together: 8 }, straight) || top({});
+  // The pick: nobody leaves the US between 10 pm and 5 am, and New York travels 46 hours at most in total.
+  const easy = { ...plans, SEA: plans.SEA.filter(p => TESTS.leave(p, 'day')), NYC: plans.NYC.filter(p => TESTS.leave(p, 'day') && p.hrs <= 46) };
+  const pick = top({ ...lean, together: 8 }, easy) || top({});
   if (pick) by.set(leaves(pick), pick);
   const low = Math.min(...[...by.values()].map(r => r.pto));
   const picks = [['best', pick], ['short', top({ ...lean, min: 2, together: 7, leg: 23, to: '2027-01-17' })], ['cash', top({ rate: .01, fees: false, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01 })], ['fast', top({ rate: 250 })], ['pto', top({ pto: low, wPto: 400 })], ['together', top({ wTog: 1e4 })], ['south', top({ order: 'south', southMax: 4, pto: 7, together: 6, rate: rate / 2 })]];
