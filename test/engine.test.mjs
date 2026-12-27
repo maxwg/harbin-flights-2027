@@ -271,3 +271,16 @@ test('booking links carry the same dates and airports as the ticket', () => {
   for (const t of db.tickets) for (const l of t.legs) { const s = raw(E.ticketUrl(t)); assert.ok(s.includes(l.dep.slice(0, 10)) && s.includes(l.segs[0][0]) && s.includes(l.segs.at(-1)[1]), t.id); }
   for (const l of db.hops) if (!l.rail) assert.ok(raw(E.legUrl(l, 3)).includes(l.dep.slice(0, 10)));
 });
+
+test('the JSON trips match the site, add up and show the same data on the page', () => {
+  const j = JSON.parse(read('json/trips.json')), s = E.suggest(plans, E.DEFAULTS.rate);
+  assert.deepEqual(j.trips.filter(t => t.suggested).map(t => [t.key, t.url.split('#')[1], t.listed_total_usd]), s.picks.map(([k, r]) => [k, r.id, Math.round(r.cash)]));
+  for (const t of j.trips) {
+    const parts = [...t.flights_inside_china, ...t.travellers.map(x => x.ticket)], sum = f => parts.reduce((a, x) => a + f(x), t.airport_transfers_and_city_trains_usd);
+    assert.ok(Math.abs(sum(x => x.listed_usd) - t.listed_total_usd) <= 1, t.key);
+    assert.ok(Math.abs(sum(x => x.latest_check.confirmed ? x.latest_check.usd : x.listed_usd) - t.total_at_latest_check_usd) <= 1, t.key);
+    for (const x of t.travellers) for (const [i, st] of x.stays.entries()) if (i) assert.ok(st.first_night >= x.stays[i - 1].leaves);
+  }
+  const page = read('json/index.html').match(/<pre>(.*)<\/pre>/s)[1].replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+  assert.deepEqual(JSON.parse(page), j);
+});

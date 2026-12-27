@@ -99,6 +99,7 @@ footer{padding-block:0 48px}footer p{max-width:80ch}footer li{max-width:85ch;mar
 @media(max-width:620px){.filters{grid-template-columns:1fr 1fr;align-items:end}.filters select{padding-inline:10px 30px}.cal{grid-template-columns:minmax(0,1fr);gap:2px}.cal h3{margin-top:10px}.cal .gap{display:none}.nums small{display:none}.nums span:nth-child(even){visibility:hidden}.nums span{overflow:visible;white-space:nowrap}.lane{height:46px}.facts{grid-template-columns:1fr 1fr;gap:14px 18px;padding:16px}.chart button{grid-template-rows:140px auto}.facts dd{font-size:20px}#picks button{padding:12px 13px}#pick{width:100%;max-height:92dvh;margin:auto 0 0;border-radius:12px 12px 0 0;border-width:1.5px 0 0}#pick header{padding:12px 14px}#pick ul{padding:10px}#pick-f{padding:10px 12px 0}#pick-f .filters{grid-template-columns:1fr 1fr}.opt{padding:12px}}
 @media print{#picks,.find,.btn,select{display:none!important}}
 </style>
+<link rel="alternate" type="application/json" title="Trips as JSON" href="https://maxwg.github.io/harbin-flights-2027/json/trips.json">
 </head>
 <body>
 <header class="hero">
@@ -156,7 +157,7 @@ footer{padding-block:0 48px}footer p{max-width:80ch}footer li{max-width:85ch;mar
   </div></section>
   <section class="in"><h2>Before you book</h2><div class="notes" id="notes"></div></section>
 </main>
-<footer class="in sm"><details><summary>How trips are priced and ranked</summary><ul id="method" class="dim"></ul></details></footer>
+<footer class="in sm"><details><summary>How trips are priced and ranked</summary><ul id="method" class="dim"></ul></details><p class="dim">For other apps and AI assistants: <a href="https://maxwg.github.io/harbin-flights-2027/json/">these trips as JSON</a></p></footer>
 <div id="tip" hidden></div>
 <dialog id="pick" aria-labelledby="pick-t"><header><div><h2 id="pick-t"></h2><p class="sm dim" id="pick-s"></p></div><button class="btn" id="pick-x">Close</button></header><div id="pick-f"></div><ul id="pick-l"></ul></dialog>
 <script id="data" type="application/json">/*DATA*/</script>
