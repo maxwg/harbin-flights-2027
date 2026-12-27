@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "v22",
+  "version": "v23",
   "quotedAt": "2026-12-26",
   "currency": "USD",
   "aud": 1.5336,
@@ -32404,6 +32404,231 @@
    "bags": "Checked bags going home cost US$35 to US$79 each.",
    "quoted": "2026-12-26",
    "fee": 114
+  },
+  {
+   "id": "Yh01210201",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1661,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "HAK",
+       "HU776"
+      ],
+      [
+       "HAK",
+       "HRB",
+       "HU7073"
+      ]
+     ],
+     "dep": "2027-01-21T21:00",
+     "arr": "2027-01-22T12:00",
+     "min": 1080
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "HU7028"
+      ],
+      [
+       "HAK",
+       "SYD",
+       "HU775"
+      ]
+     ],
+     "dep": "2027-02-01T23:30",
+     "arr": "2027-02-02T15:30",
+     "min": 780
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Yh01210203",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1417,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "HAK",
+       "HU776"
+      ],
+      [
+       "HAK",
+       "HRB",
+       "HU7073"
+      ]
+     ],
+     "dep": "2027-01-21T21:00",
+     "arr": "2027-01-22T12:00",
+     "min": 1080
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "HU7028"
+      ],
+      [
+       "HAK",
+       "SYD",
+       "HU775"
+      ]
+     ],
+     "dep": "2027-02-03T23:30",
+     "arr": "2027-02-04T15:30",
+     "min": 780
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Yh01230203",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1417,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "HAK",
+       "HU776"
+      ],
+      [
+       "HAK",
+       "HRB",
+       "HU7073"
+      ]
+     ],
+     "dep": "2027-01-23T21:00",
+     "arr": "2027-01-24T11:40",
+     "min": 1060
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "HU7028"
+      ],
+      [
+       "HAK",
+       "SYD",
+       "HU775"
+      ]
+     ],
+     "dep": "2027-02-03T23:30",
+     "arr": "2027-02-04T15:30",
+     "min": 780
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Yh01230205",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1348,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "HAK",
+       "HU776"
+      ],
+      [
+       "HAK",
+       "HRB",
+       "HU7073"
+      ]
+     ],
+     "dep": "2027-01-23T21:00",
+     "arr": "2027-01-24T11:40",
+     "min": 1060
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "HU7028"
+      ],
+      [
+       "HAK",
+       "SYD",
+       "HU775"
+      ]
+     ],
+     "dep": "2027-02-05T23:30",
+     "arr": "2027-02-06T15:30",
+     "min": 780
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Yh01260203",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1417,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "HAK",
+       "HU776"
+      ],
+      [
+       "HAK",
+       "HRB",
+       "HU7073"
+      ]
+     ],
+     "dep": "2027-01-26T21:00",
+     "arr": "2027-01-27T11:40",
+     "min": 1060
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "HU7028"
+      ],
+      [
+       "HAK",
+       "SYD",
+       "HU775"
+      ]
+     ],
+     "dep": "2027-02-03T23:30",
+     "arr": "2027-02-04T15:30",
+     "min": 780
+    }
+   ],
+   "quoted": "2026-12-26"
   }
  ],
  "hops": [
@@ -32712,44 +32937,6 @@
    "quoted": "2026-12-26"
   },
   {
-   "id": "0130ZH9624",
-   "from": "HRB",
-   "to": "SZX",
-   "price": 1211,
-   "pax": 4,
-   "pp": 302.75,
-   "segs": [
-    [
-     "HRB",
-     "SZX",
-     "ZH9624"
-    ]
-   ],
-   "dep": "2027-01-30T20:10",
-   "arr": "2027-01-31T00:30",
-   "min": 260,
-   "quoted": "2026-12-26"
-  },
-  {
-   "id": "0131HO2376",
-   "from": "HRB",
-   "to": "SZX",
-   "price": 888,
-   "pax": 4,
-   "pp": 222,
-   "segs": [
-    [
-     "HRB",
-     "SZX",
-     "HO2376"
-    ]
-   ],
-   "dep": "2027-01-31T18:50",
-   "arr": "2027-01-31T23:45",
-   "min": 295,
-   "quoted": "2026-12-26"
-  },
-  {
    "id": "02019C8672",
    "from": "HRB",
    "to": "SZX",
@@ -32765,25 +32952,6 @@
    ],
    "dep": "2027-02-01T11:25",
    "arr": "2027-02-01T17:40",
-   "min": 375,
-   "quoted": "2026-12-26"
-  },
-  {
-   "id": "02029C8672",
-   "from": "HRB",
-   "to": "SZX",
-   "price": 1003,
-   "pax": 4,
-   "pp": 250.75,
-   "segs": [
-    [
-     "HRB",
-     "SZX",
-     "9C8672"
-    ]
-   ],
-   "dep": "2027-02-02T11:25",
-   "arr": "2027-02-02T17:40",
    "min": 375,
    "quoted": "2026-12-26"
   },
@@ -33804,18 +33972,208 @@
    "arr": "2027-01-29T23:45",
    "min": 295,
    "quoted": "2026-12-26"
+  },
+  {
+   "id": "0130HO2376",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 895,
+   "pax": 4,
+   "pp": 223.75,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "HO2376"
+    ]
+   ],
+   "dep": "2027-01-30T18:50",
+   "arr": "2027-01-30T23:45",
+   "min": 295,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0130MF8313",
+   "from": "HRB",
+   "to": "CAN",
+   "price": 1013,
+   "pax": 4,
+   "pp": 253.25,
+   "segs": [
+    [
+     "HRB",
+     "CAN",
+     "MF8313"
+    ]
+   ],
+   "dep": "2027-01-30T08:10",
+   "arr": "2027-01-30T13:00",
+   "min": 290,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0131HO2376",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 849,
+   "pax": 4,
+   "pp": 212.25,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "HO2376"
+    ]
+   ],
+   "dep": "2027-01-31T18:50",
+   "arr": "2027-01-31T23:45",
+   "min": 295,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0131MF8313",
+   "from": "HRB",
+   "to": "CAN",
+   "price": 1012,
+   "pax": 4,
+   "pp": 253,
+   "segs": [
+    [
+     "HRB",
+     "CAN",
+     "MF8313"
+    ]
+   ],
+   "dep": "2027-01-31T08:10",
+   "arr": "2027-01-31T13:00",
+   "min": 290,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0201JD5166",
+   "from": "HRB",
+   "to": "CAN",
+   "price": 856,
+   "pax": 4,
+   "pp": 214,
+   "segs": [
+    [
+     "HRB",
+     "CAN",
+     "JD5166"
+    ]
+   ],
+   "dep": "2027-02-01T19:15",
+   "arr": "2027-02-01T23:55",
+   "min": 280,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0201HO2376",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 888,
+   "pax": 4,
+   "pp": 222,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "HO2376"
+    ]
+   ],
+   "dep": "2027-02-01T18:50",
+   "arr": "2027-02-01T23:45",
+   "min": 295,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0202HO2376",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 888,
+   "pax": 4,
+   "pp": 222,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "HO2376"
+    ]
+   ],
+   "dep": "2027-02-02T18:50",
+   "arr": "2027-02-02T23:45",
+   "min": 295,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0202MF8313",
+   "from": "HRB",
+   "to": "CAN",
+   "price": 995,
+   "pax": 4,
+   "pp": 248.75,
+   "segs": [
+    [
+     "HRB",
+     "CAN",
+     "MF8313"
+    ]
+   ],
+   "dep": "2027-02-02T08:10",
+   "arr": "2027-02-02T13:00",
+   "min": 290,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0203HO2376",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 810,
+   "pax": 4,
+   "pp": 202.5,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "HO2376"
+    ]
+   ],
+   "dep": "2027-02-03T18:50",
+   "arr": "2027-02-03T23:45",
+   "min": 295,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0204HO2376",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 791,
+   "pax": 4,
+   "pp": 197.75,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "HO2376"
+    ]
+   ],
+   "dep": "2027-02-04T18:50",
+   "arr": "2027-02-04T23:45",
+   "min": 295,
+   "quoted": "2026-12-26"
   }
  ],
  "notes": [
   {
    "title": "Why everyone leaves Harbin by Feb 11",
-   "text": "Harbin Ice and Snow World closes when the weather warms. In the ten winters with a known closing date (2015 to 2019 and 2022 to 2026), it closed between Feb 15 and Mar 10. A 95% lower bound on those dates is about Feb 10 to 12, so no trip here has a Harbin evening after Feb 10. That is an estimate from a small sample, and the 2027 date is not announced. It does not cover sudden closures, such as January 2020 in the pandemic.",
+   "text": "Harbin Ice and Snow World closes when the weather warms, not when the New Year holiday ends. It closed during the holiday in 2024 (Feb 15) and 2026 (shut from Feb 20). In the ten winters with a known date (2015 to 2019 and 2022 to 2026), it closed between Feb 15 and Mar 10. A 95% lower bound on those dates is about Feb 10 to 12, so no trip here has a Harbin evening after Feb 10. That is an estimate from a small sample, and the 2027 date is not announced. It does not cover sudden closures, such as January 2020 in the pandemic.",
    "url": "https://news.cnr.cn/rebang/20240215/t20240215_526594781.shtml",
    "link": "Earliest closure, 2024 (Chinese)"
   },
   {
    "title": "Lunar New Year is Feb 6, 2027",
-   "text": "The public holiday is reported as Feb 5 to 13. The best Harbin to Shenzhen flight costs $166 to $303 a person from Jan 12 to 31 and $172 to $533 from Feb 1 to 11. Many restaurants and shops close for a few days around Feb 6. Book this flight together with the long ones."
+   "text": "The public holiday is reported as Feb 5 to 13. The best Harbin to Shenzhen flight costs $166 to $224 a person from Jan 12 to 31 and $172 to $533 from Feb 1 to 11. Many restaurants and shops close for a few days around Feb 6. Book this flight together with the long ones."
   },
   {
    "title": "Dress for −20°C",

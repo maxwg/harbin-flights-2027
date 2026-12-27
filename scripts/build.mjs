@@ -6,7 +6,13 @@ import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const read = f => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
-const data = JSON.stringify(JSON.parse(read('reconciled-data.json'))).replace(/</g, '\\u003c');
+const db = JSON.parse(read('reconciled-data.json'));
+// Work out the opening suggestions here, so the page opens without ranking every trip first.
+const E = new Function(read('src/engine.js') + ';return { buildPlans, trim, rank, suggest, DEFAULTS, GOOD }')();
+const plans = Object.fromEntries(Object.entries(E.buildPlans(db)).map(([k, v]) => [k, E.trim(v)])), s = E.suggest(plans, E.DEFAULTS.rate);
+const table = E.rank(plans, { ...E.DEFAULTS, ...E.GOOD, limit: 1e6 });
+db.start = { rows: table.slice(0, 30).map(r => r.id), count: table.length, days: s.days.map(r => r.id), picks: s.picks.map(([k, r]) => [k, r.id]), ptos: [...new Set(plans.NYC.map(p => p.pto))].sort((a, b) => a - b) };
+const data = JSON.stringify(db).replace(/</g, '\\u003c');
 const html = read('src/page.html').replace('/*DATA*/', () => data).replace('/*ENGINE*/', () => read('src/engine.js'));
 for (const f of ['index.html', 'harbin-flights-2027.html']) fs.writeFileSync(f, html);
 

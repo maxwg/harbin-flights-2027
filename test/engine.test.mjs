@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const E = new Function(read('src/engine.js') + ';return {buildPlans,trim,rank,swaps,covered,together,shown,ptoDays,southDays,wordBase,LAST_ICE,ticketUrl,legUrl,night,day,iso,bits,DEFAULTS}')();
+const E = new Function(read('src/engine.js') + ';return {buildPlans,trim,rank,swaps,covered,together,shown,ptoDays,southDays,wordBase,LAST_ICE,ticketUrl,legUrl,night,day,iso,bits,DEFAULTS,GOOD,suggest}')();
 const db = JSON.parse(read('reconciled-data.json')), full = E.buildPlans(db);
 const plans = Object.fromEntries(Object.entries(full).map(([k, v]) => [k, E.trim(v)]));
 const routes = E.rank(plans, { ...E.DEFAULTS, pto: 9, limit: 1e6 });
@@ -85,6 +85,14 @@ test('bag fees count in the ranking but not in the price', () => {
   const p = full.SEA.find(p => p.t.fee), t = { ...p.t }; delete t.fee;
   assert.ok(E.trim([p, { ...p, id: p.id + '-free', t }]).every(q => !q.t.fee));
   for (const r of routes.slice(0, 20)) assert.equal(r.cash, r.all.reduce((a, p) => a + p.cash, 0));
+});
+test('the opening suggestions stored by the build are current', () => {
+  const page = JSON.parse(read('index.html').match(/<script id="data" type="application\/json">(.*?)<\/script>/s)[1]).start, s = E.suggest(plans, E.DEFAULTS.rate);
+  assert.deepEqual(page.picks, s.picks.map(([k, r]) => [k, r.id]));
+  assert.deepEqual(page.days, s.days.map(r => r.id));
+  const all = E.rank(plans, { ...E.DEFAULTS, ...E.GOOD, limit: 1e6 });
+  assert.equal(page.count, all.length);
+  assert.deepEqual(page.rows, all.slice(0, page.rows.length).map(r => r.id));
 });
 test('ticket swaps keep both rules', () => {
   const r = routes[0];

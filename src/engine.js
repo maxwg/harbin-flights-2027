@@ -195,6 +195,19 @@ function swaps(r, who, plans, o) {
 // syd: an hour of Sydney's travel counts for less, since short trips matter most from the US.
 const DEFAULTS = { rate: 50, syd: .4, wCash: 1, fees: true, pto: 8, min: 2, together: 2, more: 3, wTog: 50, wPto: 100, wSouth: 150, wNight: 40, wSplit: 150, south: 3, southMax: 9, extra: 'any', from: '', to: '', leg: 26 };
 
+// The suggested trips, and the best trip for each day New York can leave. The build runs this
+// once and stores the result, so the page only repeats it when the value of time changes.
+const GOOD = { min: 3, together: 4, south: 3 }, leaves = r => iso(r.n.start);
+function suggest(plans, rate) {
+  const top = o => rank(plans, { ...DEFAULTS, ...GOOD, rate, limit: 1, ...o })[0], by = new Map();
+  for (const r of rank(plans, { ...DEFAULTS, ...GOOD, pto: 9, rate, limit: 1e6 })) if (!by.has(leaves(r))) by.set(leaves(r), r);
+  const pick = top({ together: 8, south: 4, southMax: 4, leg: 22, pto: 7 }) || top({});
+  if (pick) by.set(leaves(pick), pick);
+  const low = Math.min(...[...by.values()].map(r => r.pto));
+  const picks = [['best', pick], ['cash', top({ rate: .01, fees: false, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01 })], ['fast', top({ rate: 250 })], ['pto', top({ pto: low, wPto: 400 })], ['together', top({ wTog: 1e4 })]];
+  return { days: [...by.values()], picks: picks.filter(([, r], i) => r && picks.findIndex(q => q[1] && q[1].id === r.id) === i) };
+}
+
 // Google Flights search for exactly these dates and airports (the tfs parameter is a small protobuf).
 function flightsUrl(legs, pax) {
   const vi = n => { const o = []; while (n > 127) { o.push(n & 127 | 128); n >>>= 7; } o.push(n); return o; };
