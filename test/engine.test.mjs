@@ -229,6 +229,12 @@ test('the pick leaves the US at a sensible hour, keeps New York under 46 hours, 
   assert.ok(r.n.hrs <= 46 && r.together >= 8 && r.y.t.legs[0].arr < r.n.k.arr);
   assert.ok(w.n.t.legs[0].dep < '2027-01-18' && w.pto <= 4 && w.cash < r.cash);
 });
+test('the lower cost trip takes New York straight through to Harbin', () => {
+  const s = E.suggest(plans, E.DEFAULTS.rate).picks, r = s.find(([k]) => k === 'cash')[1], out = r.n.t.legs[0];
+  assert.equal(r.cash, 4411); assert.ok(r.n.stays.every(q => q[0] !== 'PEK') && r.n.stays[0][0] === 'HRB');
+  assert.equal(out.dep, '2027-01-22T18:30'); assert.ok(Date.parse(r.n.k.dep) - Date.parse(out.arr) >= 3 * 36e5 && Date.parse(r.n.k.dep) - Date.parse(out.arr) < 6 * 36e5);
+  assert.ok(r.together >= 8 && r.pto <= 6 && r.cash < s[0][1].cash);
+});
 test('the ticket list ranks and filters as it says', () => {
   const r = E.suggest(plans, E.DEFAULTS.rate).picks[0][1];
   for (const who of ['NYC', 'SEA', 'SYD']) {
