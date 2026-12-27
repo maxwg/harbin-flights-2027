@@ -227,11 +227,12 @@ const GOOD = { min: 3, together: 4, south: 3 }, leaves = r => iso(r.n.start);
 function suggest(plans, rate) {
   const top = o => rank(plans, { ...DEFAULTS, ...GOOD, rate, limit: 1, ...o })[0], by = new Map();
   for (const r of rank(plans, { ...DEFAULTS, ...GOOD, pto: 9, rate, limit: 1e6 })) if (!by.has(leaves(r))) by.set(leaves(r), r);
-  const pick = top({ together: 8, south: 4, southMax: 4, leg: 22, pto: 7, rate: rate / 2 }) || top({}); // leans toward price: an hour counts half as much here
+  const lean = { south: 4, southMax: 4, pto: 7, rate: rate / 2 }; // leans toward price: an hour counts half as much here
+  const pick = top({ ...lean, min: 2, together: 7, leg: 23 }) || top({});
   if (pick) by.set(leaves(pick), pick);
   const low = Math.min(...[...by.values()].map(r => r.pto));
-  const picks = [['best', pick], ['less', top({ together: 8, south: 4, southMax: 4, leg: 22, pto: 6 })], ['cash', top({ rate: .01, fees: false, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01 })], ['fast', top({ rate: 250 })], ['pto', top({ pto: low, wPto: 400 })], ['together', top({ wTog: 1e4 })]];
-  return { days: [...by.values()], picks: picks.filter(([, r], i) => r && picks.findIndex(q => q[1] && q[1].id === r.id) === i) };
+  const picks = [['best', pick], ['long', top({ ...lean, together: 8, leg: 22 })], ['cash', top({ rate: .01, fees: false, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01 })], ['fast', top({ rate: 250 })], ['pto', top({ pto: low, wPto: 400 })], ['together', top({ wTog: 1e4 })]];
+  return { days: [...by.values()], picks: picks.filter(([k, r], i) => r && picks.findIndex(q => q[1] && q[1].id === r.id) === i && !(k === 'pto' && r.pto >= pick.pto)) }; // "fewest" must beat the pick
 }
 
 // Google Flights search for exactly these dates and airports (the tfs parameter is a small protobuf).

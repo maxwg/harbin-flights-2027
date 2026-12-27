@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "v24",
+  "version": "v25",
   "quotedAt": "2026-12-26",
   "currency": "USD",
   "aud": 1.5336,
@@ -8,7 +8,7 @@
   "cny": "2027-02-06",
   "updated": "2026-12-26T12:00:00-08:00",
   "updatedLabel": "Dec 26, 2026",
-  "method": "Cost covers every ticket, the domestic flights or trains, and trains to the departure airport. Hotels are not included. Best overall is cost, plus $50 for each hour of each person’s travel (or the rate you choose), plus $100 for each PTO day for New York and Seattle, plus $40 a person for each night’s room, plus $150 when Seattle or Sydney flies south separately from New York, less $50 for each night all four are together. Sydney’s hours count at 40% of that, because short trips matter most for Seattle and New York. Our pick leans toward price: it counts an hour at half that rate and needs at least 8 nights together. Seattle and New York journeys over 26 hours each way, and Sydney journeys over 20, are left out. New York always shares its city, every night, and its domestic flight with Seattle or Sydney. Shenzhen and Guangzhou count as one stop. A day there is 12 daytime hours (9 am to 9 pm), after landing and before leaving for the airport, and best overall adds $150 for each day New York’s stay differs from four. Trains between the two cost about $11 a person each way. Flying home from Hong Kong adds about 1 hour and $24, and from Macau about 1.5 hours and $33 for the ferry; these are estimates. PTO counts US weekdays away. Checked bag fees we know of, such as US$90 on Air Canada's cheapest fare, count in the ranking but not in the price shown. Domestic fares are the price per person when booking four seats from Harbin, or two seats to Harbin. Fares are Google Flights and Expedia prices in US dollars from Dec 25 and 26 and change often. Expedia fares are pairs of one-way tickets, booked separately, and are marked on each card. Australian dollars use US$1 = A$1.53, the rate on Dec 26."
+  "method": "Cost covers every ticket, the domestic flights or trains, and trains to the departure airport. Hotels are not included. Best overall is cost, plus $50 for each hour of each person’s travel (or the rate you choose), plus $100 for each PTO day for New York and Seattle, plus $40 a person for each night’s room, plus $150 when Seattle or Sydney flies south separately from New York, less $50 for each night all four are together. Sydney’s hours count at 40% of that, because short trips matter most for Seattle and New York. Our pick leans toward price and few days off: it counts an hour at half that rate, and needs at least 7 nights together and about 4 days across Shenzhen and Guangzhou. Seattle and New York journeys over 26 hours each way, and Sydney journeys over 20, are left out. New York always shares its city, every night, and its domestic flight with Seattle or Sydney. Shenzhen and Guangzhou count as one stop. A day there is 12 daytime hours (9 am to 9 pm), after landing and before leaving for the airport, and best overall adds $150 for each day New York’s stay differs from four. Trains between the two cost about $11 a person each way. Flying home from Hong Kong adds about 1 hour and $24, and from Macau about 1.5 hours and $33 for the ferry; these are estimates. PTO counts US weekdays away. Checked bag fees we know of, such as US$90 on Air Canada's cheapest fare, count in the ranking but not in the price shown. Domestic fares are the price per person when booking four seats from Harbin, or two seats to Harbin. Fares are Google Flights and Expedia prices in US dollars from Dec 25 and 26 and change often. Expedia fares are pairs of one-way tickets, booked separately, and are marked on each card. Australian dollars use US$1 = A$1.53, the rate on Dec 26."
  },
  "exits": {
   "SZX": {
@@ -33024,6 +33024,356 @@
     }
    ],
    "quoted": "2026-12-26"
+  },
+  {
+   "id": "Sm24k",
+   "who": "SEA",
+   "pax": 1,
+   "price": 884,
+   "enter": "PEK",
+   "exit": "CAN",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "PEK",
+       "KE851"
+      ]
+     ],
+     "dep": "2027-01-16T00:10",
+     "arr": "2027-01-17T09:25",
+     "min": 1035
+    },
+    {
+     "segs": [
+      [
+       "CAN",
+       "ICN",
+       "KE868"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-01-24T13:20",
+     "arr": "2027-01-24T14:10",
+     "min": 1010
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Sm24s",
+   "who": "SEA",
+   "pax": 1,
+   "price": 958,
+   "enter": "PEK",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "PEK",
+       "KE851"
+      ]
+     ],
+     "dep": "2027-01-16T00:10",
+     "arr": "2027-01-17T09:25",
+     "min": 1035
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "ICN",
+       "KE836"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-01-24T12:40",
+     "arr": "2027-01-24T14:10",
+     "min": 1050
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Sm25k",
+   "who": "SEA",
+   "pax": 1,
+   "price": 884,
+   "enter": "PEK",
+   "exit": "CAN",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE48"
+      ],
+      [
+       "ICN",
+       "PEK",
+       "KE851"
+      ]
+     ],
+     "dep": "2027-01-16T00:10",
+     "arr": "2027-01-17T09:25",
+     "min": 1035
+    },
+    {
+     "segs": [
+      [
+       "CAN",
+       "ICN",
+       "KE868"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-01-25T13:20",
+     "arr": "2027-01-25T14:10",
+     "min": 1010
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Sm25h",
+   "who": "SEA",
+   "pax": 1,
+   "price": 1141,
+   "enter": "PEK",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "PEK",
+       "HU496"
+      ]
+     ],
+     "dep": "2027-01-16T10:20",
+     "arr": "2027-01-17T15:50",
+     "min": 810
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "SEA",
+       "CX852"
+      ]
+     ],
+     "dep": "2027-01-25T13:05",
+     "arr": "2027-01-25T08:45",
+     "min": 700
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Nm16u",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1159,
+   "enter": "PEK",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "EWR",
+       "SFO",
+       "UA648"
+      ],
+      [
+       "SFO",
+       "PEK",
+       "UA888"
+      ]
+     ],
+     "dep": "2027-01-16T06:00",
+     "arr": "2027-01-17T17:25",
+     "min": 1345
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "CI910"
+      ],
+      [
+       "TPE",
+       "JFK",
+       "CI12"
+      ]
+     ],
+     "dep": "2027-01-24T14:05",
+     "arr": "2027-01-24T19:20",
+     "min": 1095
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Nm15k",
+   "who": "NYC",
+   "pax": 1,
+   "price": 1158,
+   "enter": "PEK",
+   "exit": "HKG",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE82"
+      ],
+      [
+       "ICN",
+       "PEK",
+       "KE863"
+      ]
+     ],
+     "dep": "2027-01-15T12:00",
+     "arr": "2027-01-16T22:15",
+     "min": 1275
+    },
+    {
+     "segs": [
+      [
+       "HKG",
+       "TPE",
+       "CI910"
+      ],
+      [
+       "TPE",
+       "JFK",
+       "CI12"
+      ]
+     ],
+     "dep": "2027-01-24T14:05",
+     "arr": "2027-01-24T19:20",
+     "min": 1095
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Ym0127",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1576,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "HAK",
+       "HU776"
+      ],
+      [
+       "HAK",
+       "HRB",
+       "HU7073"
+      ]
+     ],
+     "dep": "2027-01-16T21:00",
+     "arr": "2027-01-17T11:40",
+     "min": 1060
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "HU7028"
+      ],
+      [
+       "HAK",
+       "SYD",
+       "HU775"
+      ]
+     ],
+     "dep": "2027-01-27T23:30",
+     "arr": "2027-01-28T15:30",
+     "min": 780
+    }
+   ],
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "Ym0203",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1417,
+   "enter": "HRB",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "HAK",
+       "HU776"
+      ],
+      [
+       "HAK",
+       "HRB",
+       "HU7073"
+      ]
+     ],
+     "dep": "2027-01-16T21:00",
+     "arr": "2027-01-17T11:40",
+     "min": 1060
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "HU7028"
+      ],
+      [
+       "HAK",
+       "SYD",
+       "HU775"
+      ]
+     ],
+     "dep": "2027-02-03T23:30",
+     "arr": "2027-02-04T15:30",
+     "min": 780
+    }
+   ],
+   "quoted": "2026-12-26"
   }
  ],
  "hops": [
@@ -33159,25 +33509,6 @@
    "arr": "2027-01-18T23:45",
    "min": 295,
    "quoted": "2026-12-26"
-  },
-  {
-   "id": "0119HO2376",
-   "from": "HRB",
-   "to": "SZX",
-   "price": 663,
-   "pax": 4,
-   "pp": 165.75,
-   "segs": [
-    [
-     "HRB",
-     "SZX",
-     "HO2376"
-    ]
-   ],
-   "dep": "2027-01-19T18:50",
-   "arr": "2027-01-19T23:45",
-   "min": 295,
-   "quoted": "2026-12-25"
   },
   {
    "id": "0120HO2376",
@@ -33562,25 +33893,6 @@
    "quoted": "2026-12-25"
   },
   {
-   "id": "PEK0117CA1603",
-   "from": "PEK",
-   "to": "HRB",
-   "price": 290,
-   "pax": 2,
-   "pp": 145,
-   "segs": [
-    [
-     "PEK",
-     "HRB",
-     "CA1603"
-    ]
-   ],
-   "dep": "2027-01-17T07:10",
-   "arr": "2027-01-17T08:55",
-   "min": 105,
-   "quoted": "2026-12-25"
-  },
-  {
    "id": "PEK0117G",
    "from": "PEK",
    "to": "HRB",
@@ -33600,25 +33912,6 @@
    "arr": "2027-01-17T13:33",
    "min": 273,
    "url": "https://travelchinaguide.com/china-trains/high-speed/beijing-harbin.htm"
-  },
-  {
-   "id": "PEK0118CA1603",
-   "from": "PEK",
-   "to": "HRB",
-   "price": 290,
-   "pax": 2,
-   "pp": 145,
-   "segs": [
-    [
-     "PEK",
-     "HRB",
-     "CA1603"
-    ]
-   ],
-   "dep": "2027-01-18T07:10",
-   "arr": "2027-01-18T08:55",
-   "min": 105,
-   "quoted": "2026-12-25"
   },
   {
    "id": "PEK0118G",
@@ -34576,6 +34869,101 @@
    "arr": "2027-01-24T22:25",
    "min": 110,
    "quoted": "2026-12-26"
+  },
+  {
+   "id": "PEK0117CA1639",
+   "from": "PEK",
+   "to": "HRB",
+   "price": 293,
+   "pax": 2,
+   "pp": 146.5,
+   "segs": [
+    [
+     "PEK",
+     "HRB",
+     "CA1639"
+    ]
+   ],
+   "dep": "2027-01-17T20:35",
+   "arr": "2027-01-17T22:25",
+   "min": 110,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "PEK0117CA1611",
+   "from": "PEK",
+   "to": "HRB",
+   "price": 314,
+   "pax": 2,
+   "pp": 157,
+   "segs": [
+    [
+     "PEK",
+     "HRB",
+     "CA1611"
+    ]
+   ],
+   "dep": "2027-01-17T17:30",
+   "arr": "2027-01-17T19:25",
+   "min": 115,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "PEK0117CA1603",
+   "from": "PEK",
+   "to": "HRB",
+   "price": 272,
+   "pax": 2,
+   "pp": 136,
+   "segs": [
+    [
+     "PEK",
+     "HRB",
+     "CA1603"
+    ]
+   ],
+   "dep": "2027-01-17T07:10",
+   "arr": "2027-01-17T08:55",
+   "min": 105,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "PEK0118CA1603",
+   "from": "PEK",
+   "to": "HRB",
+   "price": 279,
+   "pax": 2,
+   "pp": 139.5,
+   "segs": [
+    [
+     "PEK",
+     "HRB",
+     "CA1603"
+    ]
+   ],
+   "dep": "2027-01-18T07:10",
+   "arr": "2027-01-18T08:55",
+   "min": 105,
+   "quoted": "2026-12-26"
+  },
+  {
+   "id": "0119HO2376",
+   "from": "HRB",
+   "to": "SZX",
+   "price": 700,
+   "pax": 4,
+   "pp": 175,
+   "segs": [
+    [
+     "HRB",
+     "SZX",
+     "HO2376"
+    ]
+   ],
+   "dep": "2027-01-19T18:50",
+   "arr": "2027-01-19T23:45",
+   "min": 295,
+   "quoted": "2026-12-26"
   }
  ],
  "notes": [
@@ -34587,7 +34975,7 @@
   },
   {
    "title": "Lunar New Year is Feb 6, 2027",
-   "text": "The public holiday is reported as Feb 5 to 13. The best Harbin to Shenzhen flight costs $166 to $224 a person from Jan 12 to 31 and $172 to $533 from Feb 1 to 11. Many restaurants and shops close for a few days around Feb 6. Book this flight together with the long ones."
+   "text": "The public holiday is reported as Feb 5 to 13. The best Harbin to Shenzhen flight costs $175 to $224 a person from Jan 12 to 31 and $172 to $533 from Feb 1 to 11. Many restaurants and shops close for a few days around Feb 6. Book this flight together with the long ones."
   },
   {
    "title": "Dress for −20°C",
