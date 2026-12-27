@@ -331,9 +331,13 @@ function suggest(plans, rate) {
   const pick = top({ ...lean, together: 8 }, easy) || top({});
   // Lower cost: the cheapest trip where Seattle leaves by day, New York takes 6 PTO days at most, leaves outside work hours, not at night, and never sleeps in a city on the way to Harbin.
   const through = { ...plans, SEA: plans.SEA.filter(p => TESTS.leave(p, 'day')), NYC: plans.NYC.filter(p => TESTS.leave(p, 'day') && TESTS.leave(p, 'off') && p.hrs <= 52 && p.stays[0][0] === 'HRB') };
+  // Straight there: Seattle and New York leave by day and reach Harbin within 30 hours, with no night in a city on the way.
+  const there = p => { const inn = p.t.legs[p.t.legs.length - 2]; return inn.min / 60 + (p.k ? (mins(p.k.arr) - mins(inn.arr)) / 60 : 0); };
+  const direct = p => TESTS.leave(p, 'day') && p.stays[0][0] === 'HRB' && there(p) <= 30;
+  const straight = { ...plans, SEA: plans.SEA.filter(direct), NYC: plans.NYC.filter(p => direct(p) && p.hrs <= 48) };
   if (pick) by.set(leaves(pick), pick);
   const low = Math.min(...[...by.values()].map(r => r.pto));
-  const picks = [['best', pick], ['short', top({ ...lean, min: 2, together: 7, leg: 23, to: '2027-01-17' })], ['cash', top({ rate: .01, fees: false, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01, together: 8, pto: 6, more: 4 }, through) || top({ rate: .01, fees: false, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01 })], ['fast', top({ rate: 250 })], ['pto', top({ pto: low, wPto: 400 })], ['together', top({ wTog: 1e4 })], ['south', top({ order: 'south', southMax: 4, pto: 7, together: 6, rate: rate / 2 })]];
+  const picks = [['best', pick], ['thru', top({ ...lean, wNight: 0, together: 8, more: 4 }, straight)], ['short', top({ ...lean, min: 2, together: 7, leg: 23, to: '2027-01-17' })], ['cash', top({ rate: .01, fees: false, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01, together: 8, pto: 6, more: 4 }, through) || top({ rate: .01, fees: false, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01 })], ['fast', top({ rate: 250 })], ['pto', top({ pto: low, wPto: 400 })], ['together', top({ wTog: 1e4 })], ['south', top({ order: 'south', southMax: 4, pto: 7, together: 6, rate: rate / 2 })]];
   return { days: [...by.values()], picks: picks.filter(([k, r], i) => r && picks.findIndex(q => q[1] && q[1].id === r.id) === i && !(k === 'pto' && picks.some(q => q[0] !== k && q[1] && q[1].pto <= r.pto))) }; // "fewest" must beat every other suggestion
 }
 

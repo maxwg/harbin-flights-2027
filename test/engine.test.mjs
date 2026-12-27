@@ -167,7 +167,7 @@ test('Harbin last is one extra suggestion, and the pick is still Harbin first', 
   const s = E.suggest(plans, E.DEFAULTS.rate), pick = s.picks[0][1], south = s.picks.find(([k]) => k === 'south')[1];
   assert.equal(s.picks[0][0], 'best');
   assert.ok(!pick.n.rev && south.all.every(p => p.rev));
-  assert.ok(south.together >= 6 && south.n.south >= 2.5 && south.n.south <= 4.5 && south.cash < 5000, south.id);
+  assert.ok(south.together >= 6 && south.n.south >= 2.5 && south.n.south <= 4.5 && south.cash < 5100, south.id);
   assert.equal(south.n.stays.filter(([c]) => c === 'HRB').reduce((a, q) => a + q[2] - q[1], 0), 3);
   assert.ok(s.days.every(r => !r.n.rev) && s.picks.every(([k, r]) => r.n.rev === (k === 'south')));
 });
@@ -229,9 +229,17 @@ test('the pick leaves the US at a sensible hour, keeps New York under 46 hours, 
   assert.ok(r.n.hrs <= 46 && r.together >= 8 && r.y.t.legs[0].arr < r.n.k.arr);
   assert.ok(w.n.t.legs[0].dep < '2027-01-18' && w.pto <= 4 && w.cash < r.cash);
 });
+test('the straight trip has no night on the way for Seattle or New York', () => {
+  const s = E.suggest(plans, E.DEFAULTS.rate).picks, r = s.find(([k]) => k === 'thru')[1];
+  assert.equal(s[0][1].cash, 4990); assert.equal(r.cash, 5009); assert.ok(r.together >= 8 && r.pto <= 7 && r.n.hrs <= 48);
+  for (const p of [r.n, r.s]) {
+    const legs = p.t.legs, land = p.k ? p.k.arr : legs[legs.length - 2].arr, zone = p === r.n ? 13 : 16;
+    assert.equal(p.stays[0][0], 'HRB'); assert.ok((Date.parse(land) - Date.parse(legs[0].dep)) / 36e5 - zone <= 30);
+  }
+});
 test('the lower cost trip takes New York straight through to Harbin', () => {
   const s = E.suggest(plans, E.DEFAULTS.rate).picks, r = s.find(([k]) => k === 'cash')[1], out = r.n.t.legs[0];
-  assert.equal(r.cash, 4411); assert.ok(r.n.stays.every(q => q[0] !== 'PEK') && r.n.stays[0][0] === 'HRB');
+  assert.equal(r.cash, 4480); assert.ok(r.n.stays.every(q => q[0] !== 'PEK') && r.n.stays[0][0] === 'HRB');
   assert.equal(out.dep, '2027-01-22T18:30'); assert.ok(Date.parse(r.n.k.dep) - Date.parse(out.arr) >= 3 * 36e5 && Date.parse(r.n.k.dep) - Date.parse(out.arr) < 6 * 36e5);
   assert.ok(r.together >= 8 && r.pto <= 6 && r.cash < s[0][1].cash);
 });
