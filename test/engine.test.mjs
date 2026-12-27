@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const E = new Function(read('src/engine.js') + ';return {buildPlans,trim,rank,swaps,covered,together,shown,ptoDays,southDays,wordBase,LAST_ICE,ticketUrl,legUrl,night,day,iso,bits,DEFAULTS,GOOD,suggest}')();
+const E = new Function(read('src/engine.js') + ';return {buildPlans,trim,rank,swaps,covered,together,shown,ptoDays,southDays,wordBase,LAST_ICE,ticketUrl,legUrl,night,day,iso,bits,DEFAULTS,GOOD,suggest,way,flown,area,fareInfo,pairs,legSwaps,hopSwaps}')();
 const db = JSON.parse(read('reconciled-data.json')), full = E.buildPlans(db);
 const plans = Object.fromEntries(Object.entries(full).map(([k, v]) => [k, E.trim(v)]));
 const routes = E.rank(plans, { ...E.DEFAULTS, pto: 9, limit: 1e6 });
@@ -14,6 +14,31 @@ test('PTO counts local weekdays, honours evening departures and holidays', () =>
   assert.equal(E.ptoDays('2027-01-15T10:30', '2027-01-25T07:00'), 5); // lands before work Monday
   assert.equal(E.ptoDays('2027-02-14T00:30', '2027-02-21T21:00'), 4); // Presidents' Day is free
   assert.equal(E.ptoDays('2027-02-17T00:30', '2027-02-27T19:40'), 8);
+});
+test('New York gets one of Jan 18 and Jan 22 off, not both; Seattle gets Jan 18', () => {
+  assert.equal(E.ptoDays('2027-01-16T06:00', '2027-01-24T19:20', 'NYC'), 4); // both days away, one free
+  assert.equal(E.ptoDays('2027-01-22T12:00', '2027-02-01T21:00', 'NYC'), 6); // Jan 22 free
+  assert.equal(E.ptoDays('2027-01-22T17:00', '2027-02-01T21:00', 'NYC'), 6); // leaves after work, so nothing to give back
+  assert.equal(E.ptoDays('2027-01-16T06:00', '2027-01-22T08:00', 'NYC'), 3); // Jan 18 free, home before work on Jan 22
+  assert.equal(E.ptoDays('2027-02-14T00:30', '2027-02-21T21:00', 'NYC'), 4); // Presidents' Day is still free
+  assert.equal(E.ptoDays('2027-01-21T10:25', '2027-02-01T08:45', 'SEA'), 7); // Jan 22 costs a day
+  assert.equal(E.ptoDays('2027-01-16T06:00', '2027-01-24T19:20', 'SEA'), 4); // Jan 18 free
+});
+test('PTO for every New York and Seattle plan matches a recount by calendar', () => {
+  let either = 0;
+  for (const who of ['NYC', 'SEA']) for (const p of full[who]) {
+    const dep = p.t.legs[0].dep, arr = p.t.legs.at(-1).arr, work = [];
+    for (const d = new Date(dep.slice(0, 10) + 'T12:00Z'); d.toISOString().slice(0, 10) <= arr.slice(0, 10); d.setUTCDate(d.getUTCDate() + 1)) {
+      const s = d.toISOString().slice(0, 10), name = d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+      if (name === 'Sat' || name === 'Sun' || s === '2027-01-01' || s === '2027-02-15') continue;
+      if (dep >= s + 'T17:00' || arr < s + 'T09:00') continue; // left after work, or back before it
+      work.push(s);
+    }
+    const mlk = work.includes('2027-01-18'), fri = work.includes('2027-01-22');
+    if (who === 'NYC' && fri) either++;
+    assert.equal(p.pto, work.length - (who === 'NYC' ? mlk || fri : mlk), p.id);
+  }
+  assert.ok(either > 0);
 });
 test('flights after midnight belong to the night before', () => {
   assert.equal(E.night('2027-01-31T02:25'), E.night('2027-01-30T22:00'));
@@ -44,10 +69,10 @@ test('no long journeys for Seattle or New York', () => {
 });
 test('every traveller plan is physically possible and adds up', () => {
   for (const p of Object.values(full).flat()) {
-    const [inn, home] = p.t.legs.slice(-2), chain = [inn, p.k, p.m, home].filter(Boolean);
+    const [inn, home] = p.t.legs.slice(-2), chain = (p.rev ? [inn, p.m, p.k, home] : [inn, p.k, p.m, home]).filter(Boolean);
     for (let i = 1; i < chain.length; i++) assert.ok(chain[i - 1].arr < chain[i].dep, p.id);
     for (const s of p.stays) assert.ok(s[2] > s[1], p.id);
-    const x = db.exits[p.t.exit].usd + db.exits.train.usd * (p.m.to === p.t.exit ? 2 : 1);
+    const x = p.rev ? db.exits.train.usd * (p.m.from === p.t.enter ? 2 : 1) : db.exits[p.t.exit].usd + db.exits.train.usd * (p.m.to === p.t.exit ? 2 : 1);
     assert.equal(p.cash, p.t.price + p.pax * (p.m.pp + (p.k?.pp || 0) + x), p.id);
   }
 });
@@ -95,17 +120,111 @@ test('the opening suggestions stored by the build are current', () => {
   assert.deepEqual(page.rows, all.slice(0, page.rows.length).map(r => r.id));
 });
 test('a same-day change on arrival needs three hours and adds no night there', () => {
-  const quick = full.NYC.filter(p => p.k && !p.stays.some(s => s[0] === p.t.enter));
+  const quick = full.NYC.filter(p => p.k && !p.rev && !p.stays.some(s => s[0] === p.t.enter));
   assert.ok(quick.length > 0);
-  for (const p of Object.values(full).flat().filter(p => p.k)) {
+  for (const p of Object.values(full).flat().filter(p => p.k && !p.rev)) {
     const land = p.t.legs[p.t.legs.length - 2].arr, stay = p.stays.find(s => s[0] === p.t.enter);
     assert.ok((Date.parse(p.k.dep + 'Z') - Date.parse(land + 'Z')) / 36e5 >= 3, p.id);
     assert.equal(!stay, E.night(land) === E.night(p.k.dep), p.id);
   }
 });
+const hours = (a, b) => (Date.parse(b + 'Z') - Date.parse(a + 'Z')) / 36e5, city = c => c === 'CAN' ? 'SZX' : c;
+test('flights inside China connect the right cities in the right order', () => {
+  for (const p of Object.values(full).flat()) {
+    const [m, k, t] = [p.m, p.k, p.t];
+    if (p.rev) { assert.deepEqual([city(t.enter), city(m.from), m.to, k ? k.from : 'HRB', k ? k.to : 'HRB'], ['SZX', 'SZX', 'HRB', 'HRB', t.exit], p.id); }
+    else assert.deepEqual([k ? k.from : 'HRB', k ? k.to : 'HRB', m.from, city(m.to)], [t.enter, 'HRB', 'HRB', 'SZX'], p.id);
+  }
+});
+test('Harbin last: stays, daytime and the change on the way home', () => {
+  const rev = Object.values(full).flat().filter(p => p.rev);
+  for (const w of ['NYC', 'SEA', 'SYD']) assert.ok(rev.some(p => p.who === w), w);
+  for (const p of rev) {
+    const [inn, home] = p.t.legs.slice(-2), beijing = p.k && E.night(p.k.arr) !== E.night(home.dep);
+    assert.deepEqual(p.stays.slice(-(beijing ? 3 : 2)).map(s => s[0]), ['SZX', 'HRB', ...(beijing ? [p.t.exit] : [])], p.id);
+    assert.equal(p.south, E.southDays(inn.arr, p.m.dep, 0), p.id);
+    if (p.k) assert.ok(hours(p.k.arr, home.dep) >= 4, p.id);
+  }
+  // A flight home less than 4 hours after landing in Beijing is refused.
+  const t = structuredClone(db.tickets.find(t => t.id === 'Rn24p')), tight = { ...db, tickets: [t] };
+  assert.ok(E.buildPlans(tight).NYC.length > 0);
+  t.legs[1].dep = '2027-01-24T14:30';
+  assert.equal(E.buildPlans(tight).NYC.length, 0);
+});
+test('everyone visits the cities in the same order, and the order filter holds', () => {
+  const get = order => E.rank(plans, { ...E.DEFAULTS, pto: 9, order, limit: 1e6 }), south = get('south'), harbin = get('harbin');
+  assert.ok(south.length > 0 && south.every(r => r.all.every(p => p.rev)));
+  assert.ok(harbin.length > 0 && harbin.every(r => r.all.every(p => !p.rev)));
+  assert.deepEqual(routes.map(r => r.id).sort(), [...south, ...harbin].map(r => r.id).sort());
+  const a = south[0], b = harbin[0];
+  assert.ok(!E.covered(a.n, b.s, a.y) && !E.covered(a.n, a.s, b.y) && !E.covered(b.n, a.s, b.y));
+  for (const r of south) if (r.n.k && ![r.s, r.y].some(p => p.k === r.n.k)) assert.equal(r.n.k.dep.slice(0, 10), r.n.t.legs.at(-1).dep.slice(0, 10), r.id);
+  for (const w of ['NYC', 'SEA', 'SYD']) for (const x of E.swaps(a, w, full, E.DEFAULTS)) assert.ok(x.all.every(p => p.rev), x.id);
+  assert.ok(E.rank(plans, { ...E.DEFAULTS, order: 'south', extra: 'PEK', limit: 1e6 }).every(r => [...r.extraS, ...r.extraY].includes('PEK')));
+});
+test('Harbin last is one extra suggestion, and the pick is still Harbin first', () => {
+  const s = E.suggest(plans, E.DEFAULTS.rate), pick = s.picks[0][1], south = s.picks.find(([k]) => k === 'south')[1];
+  assert.equal(s.picks[0][0], 'best');
+  assert.equal(pick.cash, 4702);
+  assert.ok(!pick.n.rev && south.all.every(p => p.rev));
+  assert.ok(south.together >= 6 && south.n.south >= 2.5 && south.n.south <= 4.5 && south.cash < 5000, south.id);
+  assert.equal(south.n.stays.filter(([c]) => c === 'HRB').reduce((a, q) => a + q[2] - q[1], 0), 3);
+  assert.ok(s.days.every(r => !r.n.rev) && s.picks.every(([k, r]) => r.n.rev === (k === 'south')));
+});
 test('ticket swaps keep both rules', () => {
   const r = routes[0];
   for (const w of ['NYC', 'SEA', 'SYD']) for (const x of E.swaps(r, w, full, E.DEFAULTS)) assert.ok(E.covered(x.n, x.s, x.y) && x.together >= 2);
+});
+const wide = E.buildPlans({ ...db, tickets: [...db.tickets, ...E.pairs(db)] });
+const byId = Object.fromEntries(Object.entries(wide).map(([k, v]) => [k, new Map(v.map(p => [p.id, p]))])), sample = E.suggest(plans, E.DEFAULTS.rate).days;
+test('changing one flight of a pair of one-ways leaves the rest alone', () => {
+  let found = 0;
+  for (const r of sample) for (const w of ['NYC', 'SEA', 'SYD']) for (const dir of [0, 1]) for (const x of E.legSwaps(r, w, dir, wide, E.DEFAULTS)) {
+    const p = r.all.find(q => q.who === w), q = x.all.find(z => z.who === w), end = dir ? 'exit' : 'enter'; found++;
+    assert.ok(p.t.split && q.t.split && E.covered(x.n, x.s, x.y) && x.together >= Math.min(E.DEFAULTS.together, r.together), x.id);
+    assert.equal(E.flown(E.way(q.t, 1 - dir)), E.flown(E.way(p.t, 1 - dir)));
+    assert.notEqual(E.flown(E.way(q.t, dir)), E.flown(E.way(p.t, dir)));
+    assert.ok(q.m === p.m && (q.k === p.k || q.t[end] !== p.t[end]), x.id);
+    for (const z of x.all) if (z.who !== w) assert.ok(r.all.includes(z), x.id);
+  }
+  assert.ok(found > 20);
+  const one = sample.find(r => !r.s.t.split);
+  assert.deepEqual(E.legSwaps(one, 'SEA', 0, wide, E.DEFAULTS), []);
+});
+test('changing a flight inside China moves everyone on it and nothing else', () => {
+  let found = 0;
+  for (const r of sample) for (const hop of new Set(r.all.flatMap(p => [p.k, p.m]).filter(Boolean))) for (const { hop: h, r: x } of E.hopSwaps(r, hop, db.hops, byId, E.DEFAULTS)) {
+    found++;
+    assert.ok(E.covered(x.n, x.s, x.y) && x.together >= Math.min(E.DEFAULTS.together, r.together), x.id);
+    assert.ok(h !== hop && E.area(h.from) === E.area(hop.from) && E.area(h.to) === E.area(hop.to));
+    r.all.forEach((p, i) => { const q = x.all[i], to = l => l === hop ? h : l; assert.ok(q.t === p.t && q.k === to(p.k) && q.m === to(p.m), x.id); });
+  }
+  assert.ok(found > 20);
+});
+test('a saving is only claimed when every one-way price is on file', () => {
+  const get = id => E.fareInfo(db.tickets.find(t => t.id === id), db.oneways);
+  assert.deepEqual(get('Sm24k'), { kind: 'one', apart: 1214, saves: 330 });
+  assert.deepEqual(get('Ym0127'), { kind: 'one', apart: 2724, saves: 1148 });
+  assert.equal(get('Nm16u').kind, 'two');
+  const t = db.tickets.find(t => t.id === 'Sm24k'), { [`SEA:${E.flown([t.legs[1]])}`]: _, ...less } = db.oneways;
+  assert.deepEqual(E.fareInfo(t, less), { kind: 'one' });
+  assert.equal(E.fareInfo({ ...t, price: 1300 }, db.oneways).saves, 0);
+  for (const t of db.tickets) {
+    const f = E.fareInfo(t, db.oneways), air = d => E.way(t, d).flatMap(l => l.segs.map(s => s[2].slice(0, 2)));
+    if (f.kind === 'one') assert.ok(!t.split && air(0).some(c => air(1).includes(c)), t.id);
+    if (f.kind === 'mixed') assert.ok(f.saves === undefined && !air(0).some(c => air(1).includes(c)), t.id);
+  }
+});
+test('extra pairs of one-ways add up, have their own ids and stay out of the ranking', () => {
+  const l = E.pairs(db), ids = new Set(db.tickets.map(t => t.id));
+  assert.ok(l.length > 0);
+  for (const t of l) { assert.ok(!ids.has(t.id) && !/[~_]/.test(t.id), t.id); ids.add(t.id); assert.equal(t.split[0] + t.split[1], t.price); t.legs.forEach((x, i) => assert.equal(db.oneways[`${t.who}:${E.flown([x])}`], t.split[i], t.id)); }
+  assert.deepEqual(E.pairs({ ...db, tickets: [...db.tickets].reverse() }).map(t => t.id).sort(), l.map(t => t.id).sort());
+  assert.ok(Object.values(plans).flat().every(p => db.tickets.includes(p.t)));
+});
+test('the top pick is still $4,702 with the same flights', () => {
+  const r = E.suggest(plans, E.DEFAULTS.rate).picks[0][1];
+  assert.equal(r.cash, 4702); assert.deepEqual(r.all.map(p => p.t.id), ['Sm24k', 'Nm16u', 'Ym0127']);
 });
 test('stated durations match the clocks', () => {
   const tz = { SEA: -8, JFK: -5, EWR: -5, LGA: -5, SYD: 11, ICN: 9 }, z = a => tz[a] ?? 8, t = s => Date.parse(s + ':00Z') / 6e4;

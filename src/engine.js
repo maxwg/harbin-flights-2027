@@ -20,12 +20,18 @@ const BIT0 = DAY0 + 9, wordBase = k => BIT0 + (k.endsWith('+') ? 31 : 0);
 const addNights = (mask, c, a, b) => { for (let d = a; d < b; d++) { const i = d - BIT0, k = i < 31 ? c : c + '+'; if (i >= 0 && i < 62) mask[k] = (mask[k] || 0) | 1 << (i % 31); } };
 
 // US weekdays away. Leaving at or after 17:00, or landing before 09:00, costs no leave that day.
-function ptoDays(dep, arr) {
-  let a = day(dep), b = day(arr), n = 0;
+// New York gets one of EITHER off, not both: each counts as a weekday, then one is given back.
+const EITHER = ['2027-01-18', '2027-01-22'];
+function ptoDays(dep, arr, who) {
+  let a = day(dep), b = day(arr), n = 0, gift = 0;
   if (+dep.slice(11, 13) >= 17) a++;
   if (+arr.slice(11, 13) < 9) b--;
-  for (let d = a; d <= b; d++) if (dow(d) % 6 && !HOLIDAYS.includes(iso(d))) n++;
-  return n;
+  for (let d = a; d <= b; d++) {
+    const either = who === 'NYC' && EITHER.includes(iso(d));
+    if (either) gift = 1;
+    if (dow(d) % 6 && (either || !HOLIDAYS.includes(iso(d)))) n++;
+  }
+  return n - gift;
 }
 
 // Shenzhen and Guangzhou are 30 to 50 minutes apart by train and count as one stop, stored as 'SZX'.
@@ -38,41 +44,52 @@ function southDays(arr, dep, away) {
 }
 // Trains to see both cities: one if you land in one and leave from the other, otherwise there and back.
 const cityTrains = (land, exit) => land !== exit ? 1 : 2;
+const inSouth = c => c === 'SZX' || c === 'CAN';
 
-// One traveller: ticket, optional hop to Harbin, then the flight south.
+// One traveller: ticket, optional hop k to Harbin, then the flight m south.
+// South first (rev): ticket to Shenzhen or Guangzhou, the flight m north, then optional hop k from Harbin to Beijing to fly home.
 function plan(t, k, m, exits) {
-  const inn = t.legs[t.legs.length - 2], home = t.legs[t.legs.length - 1], stays = [];
+  const inn = t.legs[t.legs.length - 2], home = t.legs[t.legs.length - 1], stays = [], rev = inSouth(t.enter);
   const fits = (a, b, h) => mins(b) - mins(a) >= h * 60;
   if (t.legs.length === 3) stays.push([t.stop, night(t.legs[0].arr), night(inn.dep)]);
   let at = night(inn.arr);
-  if (k) {
+  if (rev) {
+    const off = (k || home).dep;
+    if (!fits(inn.arr, m.dep, 5) || !fits(m.arr, off, 3) || k && !fits(k.arr, home.dep, 4)) return null;
+    stays.push(['SZX', at, night(m.dep)], ['HRB', night(m.arr), night(off)]);
+    if (k && night(k.arr) !== night(home.dep)) stays.push([t.exit, night(k.arr), night(home.dep)]);
+  } else if (k) {
     if (!fits(inn.arr, k.dep, 3)) return null;
     if (night(k.dep) !== at) stays.push([t.enter, at, night(k.dep)]); // no night there when the change is the same day
     at = night(k.arr);
   }
-  if (!fits((k || inn).arr, m.dep, 3) || !fits(m.arr, home.dep, 5)) return null;
-  stays.push(['HRB', at, night(m.dep)], ['SZX', night(m.arr), night(home.dep)]);
+  if (!rev) {
+    if (!fits((k || inn).arr, m.dep, 3) || !fits(m.arr, home.dep, 5)) return null;
+    stays.push(['HRB', at, night(m.dep)], ['SZX', night(m.arr), night(home.dep)]);
+  }
   if (stays.some(s => s[2] <= s[1])) return null;
   const hrb = stays.find(s => s[0] === 'HRB');
   if (hrb[2] - 1 > day(LAST_ICE)) return null;
-  const x = exits[t.exit], mask = {};
+  const x = rev ? { usd: 0, hrs: 0 } : exits[t.exit], trains = rev ? cityTrains(t.enter, m.from) : cityTrains(m.to, t.exit), mask = {};
   for (const [c, a, b] of stays) addNights(mask, c, a, b);
-  const hop = m.pp + (k ? k.pp : 0), ground = x.usd + exits.train.usd * cityTrains(m.to, t.exit);
+  const hop = m.pp + (k ? k.pp : 0), ground = x.usd + exits.train.usd * trains;
   const first = t.legs[0];
   return {
-    id: [t.id, k && k.id, m.id].filter(Boolean).join('~'), t, k, m, stays, mask, who: t.who, pax: t.pax,
+    id: [t.id, k && k.id, m.id].filter(Boolean).join('~'), t, k, m, stays, mask, who: t.who, pax: t.pax, rev,
+    own: rev && !!k && day(k.dep) === day(home.dep), // New York may take this last hop alone, on the day it flies home
     cash: t.price + (hop + ground) * t.pax, ground: ground * t.pax,
-    hrs: t.legs.reduce((a, l) => a + l.min, 0) / 60 + m.min / 60 + (k ? k.min / 60 : 0) + x.hrs + exits.train.hrs * (cityTrains(m.to, t.exit) - 1),
-    pto: ptoDays(first.dep, home.arr), longest: Math.max(...t.legs.map(l => l.min)) / 60, start: day(first.dep), end: day(home.arr),
-    south: southDays(m.arr, home.dep, x.hrs), in: stays[0][1], out: night(home.dep), dates: first.dep.slice(5, 10) + '/' + home.dep.slice(5, 10),
+    hrs: t.legs.reduce((a, l) => a + l.min, 0) / 60 + m.min / 60 + (k ? k.min / 60 : 0) + x.hrs + exits.train.hrs * (trains - 1),
+    pto: ptoDays(first.dep, home.arr, t.who), longest: Math.max(...t.legs.map(l => l.min)) / 60, start: day(first.dep), end: day(home.arr),
+    south: rev ? southDays(inn.arr, m.dep, 0) : southDays(m.arr, home.dep, x.hrs), in: stays[0][1], out: night(home.dep), dates: (rev ? 'S' : '') + first.dep.slice(5, 10) + '/' + home.dep.slice(5, 10),
   };
 }
 
 function buildPlans(db) {
   const plans = { NYC: [], SEA: [], SYD: [] };
-  const south = db.hops.filter(l => l.from === 'HRB'), north = db.hops.filter(l => l.to === 'HRB');
-  for (const t of db.tickets) for (const k of t.enter === 'HRB' ? [null] : north.filter(l => l.from === t.enter))
-    for (const m of south) { const p = plan(t, k, m, db.exits); if (p) plans[t.who].push(p); }
+  const south = db.hops.filter(l => l.from === 'HRB' && inSouth(l.to)), north = db.hops.filter(l => l.to === 'HRB' && inSouth(l.from));
+  const links = t => inSouth(t.enter) ? t.exit === 'HRB' ? [null] : db.hops.filter(l => l.from === 'HRB' && l.to === t.exit) : t.enter === 'HRB' ? [null] : db.hops.filter(l => l.to === 'HRB' && l.from === t.enter);
+  for (const t of db.tickets) for (const k of links(t))
+    for (const m of inSouth(t.enter) ? north : south) { const p = plan(t, k, m, db.exits); if (p) plans[t.who].push(p); }
   return plans;
 }
 
@@ -89,8 +106,9 @@ function trim(list) {
 }
 
 const covered = (n, s, y) => {
+  if (n.rev !== s.rev || n.rev !== y.rev) return false; // everyone visits the cities in the same order
   for (const c in n.mask) if (n.mask[c] & ~((s.mask[c] || 0) | (y.mask[c] || 0))) return false;
-  const on = p => p.m === n.m && (!n.k || p.k === n.k);
+  const on = p => p.m === n.m && (!n.k || n.own || p.k === n.k);
   return on(s) || on(y);
 };
 const together = (n, s, y) => { let c = 0; for (const k in n.mask) c += bits(n.mask[k] & (s.mask[k] || 0) & (y.mask[k] || 0)); return c; };
@@ -138,12 +156,13 @@ function rank(plans, o) {
       const z = x.p.stays[x.p.stays.length - 1], ex = out => { const e = extras(x.p, { out }), k = String(e); if (!kinds.has(k)) kinds.set(k, kinds.size); return { e, key: kinds.get(k) }; };
       x.from = z[1]; x.to = z[2]; x.plain = ex(Infinity); x.late = ex(z[2] - 1); }
     const nums = f => Int32Array.from(list, f); // plain number lists, because the search reads these millions of times
-    Object.assign(list, { set: nums(x => x.mi), long: nums(x => x.len), from: nums(x => x.from), to: nums(x => x.to), south: nums(x => code(x.p.m)), north: nums(x => code(x.p.k)), there: nums(x => x.p.t.exit === o.extra) });
+    Object.assign(list, { set: nums(x => x.mi), long: nums(x => x.len), from: nums(x => x.from), to: nums(x => x.to), south: nums(x => code(x.p.m)), north: nums(x => code(x.p.k)), there: nums(x => !x.p.rev && x.p.t.exit === o.extra), rev: nums(x => x.p.rev) });
     return list;
   };
-  const N = prep(plans.NYC.filter(p => p.pto <= o.pto && nights(p, 'HRB') >= o.min && p.south >= o.south - .5 && p.south <= o.southMax + .5 && p.longest <= o.leg && (!o.from || iso(p.start) >= o.from) && (!o.to || iso(p.start) <= o.to)), [o.extra]);
+  const way = p => o.order === 'any' || p.rev === (o.order === 'south');
+  const N = prep(plans.NYC.filter(p => way(p) && p.pto <= o.pto && nights(p, 'HRB') >= o.min && p.south >= o.south - .5 && p.south <= o.southMax + .5 && p.longest <= o.leg && (!o.from || iso(p.start) >= o.from) && (!o.to || iso(p.start) <= o.to)), [o.extra]);
   for (const n of N) { n.hrb = nights(n.p, 'HRB'); n.szx = nights(n.p, 'SZX'); }
-  const S = prep(plans.SEA.filter(p => p.longest <= o.leg), ['HKG', 'MFM']), Y = prep(plans.SYD, ['HKG', 'MFM']), found = new Map();
+  const S = prep(plans.SEA.filter(p => way(p) && p.longest <= o.leg), ['HKG', 'MFM']), Y = prep(plans.SYD.filter(way), ['HKG', 'MFM']), found = new Map();
   // One result per set of New York dates and extra cities. Sorted lists and a floor per result keep this quick.
   let top = Infinity;
   // Nights each set shares with New York's, and a number for exactly which nights those are.
@@ -168,20 +187,20 @@ function rank(plans, o) {
     const on = n.m.flatMap((m, i) => m ? [i] : []); // the words New York uses
     // The lists are sorted by cost, so the first plan with a given overlap, flight and extra cities is the one to keep.
     const near = l => {
-      const out = [], { shared, sign } = overlap(l, n.m, on), { set, long, from, to, south, north, there } = l, m0 = code(n.p.m), k0 = n.p.k ? code(n.p.k) : 0, leave = n.p.out, max = len + o.more, size = kinds.size * 8;
+      const out = [], { shared, sign } = overlap(l, n.m, on), { set, long, from, to, south, north, there, rev } = l, r0 = +n.p.rev, m0 = code(n.p.m), k0 = n.p.k ? code(n.p.k) : 0, leave = n.p.out, max = len + o.more, size = kinds.size * 8;
       if (l.had?.length !== l.masks.length * size) { l.had = new Int32Array(l.masks.length * size); l.run = 0; }
       const had = l.had, run = ++l.run;
       for (let i = 0; i < set.length; i++) {
         const c = shared[set[i]];
-        if (c < o.together || long[i] > max) continue;
-        const x = l[i], ex = from[i] < leave && leave < to[i] ? x.late : x.plain, m = south[i] === m0, k = !n.p.k || north[i] === k0, same = sign[set[i]] * size + ex.key * 8 + m * 4 + k * 2 + there[i];
+        if (c < o.together || long[i] > max || rev[i] !== r0) continue;
+        const x = l[i], ex = from[i] < leave && leave < to[i] ? x.late : x.plain, m = south[i] === m0, k = !n.p.k || n.p.own || north[i] === k0, same = sign[set[i]] * size + ex.key * 8 + m * 4 + k * 2 + there[i];
         if (had[same] === run) continue;
         had[same] = run;
         out.push({ p: x.p, v: x.v, m: x.m, e: ex.e, c, d: m ? 0 : o.wSplit, on: m && k, key: ex.key });
       }
       return out;
     };
-    const same = [n.m, n.p.m.id, n.p.k ? n.p.k.id : '', n.p.out, len].join('|');
+    const same = [n.m, n.p.m.id, n.p.k ? n.p.k.id : '', n.p.own, n.p.out, len].join('|');
     if (!memo.has(same)) { const g = new Map(); for (const y of near(Y)) { const l = g.get(y.key); l ? l.push(y) : g.set(y.key, [y]); } memo.set(same, [near(S), [...g.values()]]); }
     const nk = code(n.p.dates) * 1e8, [Ss, Ys] = memo.get(same), slack = o.wTog * len;
     for (const s of Ss) for (const group of Ys) for (const y of group) {
@@ -191,7 +210,7 @@ function rank(plans, o) {
       if (!s.on && !y.on) continue;
       if (o.extra !== 'any') {
         const a = s.e.length, b = y.e.length;
-        if (o.extra === 'some' ? !(a || b) : o.extra === 'both' ? !(a && b) : !(s.e.includes(o.extra) || y.e.includes(o.extra) || [n.p, s.p, y.p].some(p => p.t.exit === o.extra))) continue;
+        if (o.extra === 'some' ? !(a || b) : o.extra === 'both' ? !(a && b) : !(s.e.includes(o.extra) || y.e.includes(o.extra) || [n.p, s.p, y.p].some(p => !p.rev && p.t.exit === o.extra))) continue;
       }
       const v = n.v + s.v + y.v, key = nk + s.key * 1e4 + y.key, old = found.get(key);
       // Nights with all four can't exceed what either companion shares with New York.
@@ -199,7 +218,7 @@ function rank(plans, o) {
       let ok = true, c = 0;
       for (const i of on) { if (n.m[i] & ~(s.m[i] | y.m[i])) { ok = false; break; } c += bits(n.m[i] & s.m[i] & y.m[i]); }
       if (!ok || c < o.together) continue;
-      // At the same price, more nights together wins, then an even split between the two cities. Not sharing the flight south costs extra.
+      // At the same price, more nights together wins, then an even split between the two cities. Not sharing the flight between Harbin and the south costs extra.
       const f = v - c * o.wTog + s.d + y.d + Math.abs(n.hrb - n.szx) * .001;
       if (!old || f < old.v) { found.set(key, { v: f, n: n.p, s: s.p, y: y.p }); if (f < top) top = f; }
     }
@@ -218,20 +237,80 @@ function swaps(r, who, plans, o) {
   return out.sort((a, b) => score(a, o) - score(b, o)).filter(x => { const k = x[{ NYC: 'n', SEA: 's', SYD: 'y' }[who]].t.id; return !seen.has(k) && seen.add(k); });
 }
 
-// syd: an hour of Sydney's travel counts for less, since short trips matter most from the US.
-const DEFAULTS = { rate: 50, syd: .4, wCash: 1, fees: true, pto: 8, min: 2, together: 2, more: 3, wTog: 50, wPto: 100, wSouth: 150, wNight: 40, wSplit: 150, south: 3, southMax: 9, extra: 'any', from: '', to: '', leg: 26 };
+// One direction of a ticket: 0 is the way out (with any stopover), 1 is the way home. Flights and dates identify it.
+const way = (t, dir) => dir ? t.legs.slice(-1) : t.legs.slice(0, -1);
+const flown = legs => legs.map(l => l.segs.map(s => s[2]).join('+') + '@' + l.dep.slice(0, 10)).join('/');
 
-// The suggested trips, and the best trip for each day New York can leave. The build runs this
+// How a ticket is sold: 'two' one-ways, 'one' booking, or 'mixed' when the directions share no airline and may be
+// two bookings. 'one' only gets a separate price and a saving when every flight's one-way price is on file.
+function fareInfo(t, oneways) {
+  if (t.split) return { kind: 'two' };
+  const codes = dir => way(t, dir).flatMap(l => l.segs.map(s => s[2].slice(0, 2))), home = codes(1);
+  if (!codes(0).some(c => home.includes(c))) return { kind: 'mixed' };
+  const each = t.legs.map(l => oneways[`${t.who}:${flown([l])}`]);
+  if (each.some(x => x === undefined)) return { kind: 'one' };
+  const apart = each.reduce((a, b) => a + b, 0);
+  return { kind: 'one', apart, saves: Math.max(0, apart - t.price) };
+}
+
+// More pairs of one-way tickets from the one-way prices on file, for changing a single flight. They are left out
+// of the ranking. Ids come from the flights alone, so saved links keep working when fares are added.
+function pairs(db) {
+  const ways = [new Map(), new Map()], have = new Map(), out = [];
+  for (const t of db.tickets) if (t.legs.length === 2) {
+    const both = `${t.who}:${flown(t.legs)}`;
+    have.set(both, Math.min(have.get(both) ?? Infinity, t.split ? 0 : t.price));
+    t.legs.forEach((l, dir) => { const k = `${t.who}:${flown([l])}`, w = ways[dir];
+      // Bag notes on stored pairs are about one direction, so only that direction keeps them.
+      const bags = t.split && (dir ? /going home/ : /way out/).test(t.bags || '') ? { fee: t.fee, bags: t.bags } : null;
+      if (db.oneways[k] !== undefined && (!w.has(k) || bags)) w.set(k, { t, l, price: db.oneways[k], bags }); });
+  }
+  const code = l => l.dep.slice(5, 7) + l.dep.slice(8, 10) + l.segs.map(s => s[2]).join('');
+  for (const a of ways[0].values()) for (const b of ways[1].values()) {
+    const price = a.price + b.price, bags = [a.bags, b.bags].filter(Boolean);
+    if (a.t.who !== b.t.who || a.l.arr >= b.l.dep || have.get(`${a.t.who}:${flown([a.l, b.l])}`) <= price) continue;
+    const { fee, bags: _, stop, ...t } = a.t;
+    out.push({ ...t, id: `${t.who[0]}w${code(a.l)}y${code(b.l)}`, price, exit: b.t.exit, legs: [a.l, b.l], split: [a.price, b.price], ...(bags.length && { fee: bags.reduce((n, x) => n + (x.fee || 0), 0), bags: bags.map(x => x.bags).join(' ') }) });
+  }
+  return out;
+}
+
+// Other flights for one direction of a pair of one-way tickets. The other direction and the flights inside China
+// stay as they are, except the hop to or from an airport this flight no longer uses.
+function legSwaps(r, who, dir, plans, o) {
+  const p = r.all.find(x => x.who === who), end = dir ? 'exit' : 'enter';
+  if (!p.t.split) return [];
+  const now = flown(way(p.t, dir)), keep = flown(way(p.t, 1 - dir));
+  return swaps(r, who, { [who]: plans[who].filter(q => q.t.split && q.m === p.m && (q.k === p.k || q.t[end] !== p.t[end]) && flown(way(q.t, 1 - dir)) === keep && flown(way(q.t, dir)) !== now) }, o);
+}
+
+// Other flights or trains for one hop inside China, moving everyone who is on it. byId: a Map of plans per traveller.
+const area = c => c === 'CAN' ? 'SZX' : c;
+function hopSwaps(r, hop, hops, byId, o) {
+  const out = [];
+  for (const h of hops) {
+    if (h === hop || area(h.from) !== area(hop.from) || area(h.to) !== area(hop.to)) continue;
+    const [n, s, y] = [r.n, r.s, r.y].map(p => p.k === hop || p.m === hop ? byId[p.who].get(p.id.split('~').map(x => x === hop.id ? h.id : x).join('~')) : p);
+    if (n && s && y && covered(n, s, y) && together(n, s, y) >= Math.min(o.together, r.together)) out.push({ hop: h, r: route(n, s, y) });
+  }
+  return out.sort((a, b) => a.hop.dep < b.hop.dep ? -1 : 1);
+}
+
+// order: 'harbin' visits Harbin first, 'south' visits it last, 'any' allows both.
+// syd: an hour of Sydney's travel counts for less, since short trips matter most from the US.
+const DEFAULTS = { rate: 50, syd: .4, wCash: 1, fees: true, pto: 8, min: 2, together: 2, more: 3, wTog: 50, wPto: 100, wSouth: 150, wNight: 40, wSplit: 150, south: 3, southMax: 9, extra: 'any', order: 'any', from: '', to: '', leg: 26 };
+
+// The suggested trips, and the best trip for each day New York can leave. All are Harbin first, except the 'south' pick. The build runs this
 // once and stores the result, so the page only repeats it when the value of time changes.
 const GOOD = { min: 3, together: 4, south: 3 }, leaves = r => iso(r.n.start);
 function suggest(plans, rate) {
-  const top = o => rank(plans, { ...DEFAULTS, ...GOOD, rate, limit: 1, ...o })[0], by = new Map();
-  for (const r of rank(plans, { ...DEFAULTS, ...GOOD, pto: 9, rate, limit: 1e6 })) if (!by.has(leaves(r))) by.set(leaves(r), r);
+  const top = o => rank(plans, { ...DEFAULTS, ...GOOD, order: 'harbin', rate, limit: 1, ...o })[0], by = new Map();
+  for (const r of rank(plans, { ...DEFAULTS, ...GOOD, order: 'harbin', pto: 9, rate, limit: 1e6 })) if (!by.has(leaves(r))) by.set(leaves(r), r);
   const lean = { south: 4, southMax: 4, pto: 7, rate: rate / 2 }; // leans toward price: an hour counts half as much here
   const pick = top({ ...lean, min: 2, together: 7, leg: 23 }) || top({});
   if (pick) by.set(leaves(pick), pick);
   const low = Math.min(...[...by.values()].map(r => r.pto));
-  const picks = [['best', pick], ['long', top({ ...lean, together: 8, leg: 22 })], ['cash', top({ rate: .01, fees: false, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01 })], ['fast', top({ rate: 250 })], ['pto', top({ pto: low, wPto: 400 })], ['together', top({ wTog: 1e4 })]];
+  const picks = [['best', pick], ['long', top({ ...lean, together: 8, leg: 22 })], ['cash', top({ rate: .01, fees: false, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01 })], ['fast', top({ rate: 250 })], ['pto', top({ pto: low, wPto: 400 })], ['together', top({ wTog: 1e4 })], ['south', top({ order: 'south', southMax: 4, pto: 7, together: 6, rate: rate / 2 })]];
   return { days: [...by.values()], picks: picks.filter(([k, r], i) => r && picks.findIndex(q => q[1] && q[1].id === r.id) === i && !(k === 'pto' && r.pto >= pick.pto)) }; // "fewest" must beat the pick
 }
 

@@ -36,7 +36,8 @@ button,select{font:inherit;color:inherit;min-height:44px}:focus-visible{outline:
 .chart .m{position:absolute;top:-34px;font-weight:700;font-size:15px}.chart .none{cursor:default}.chart .none .plot{color:var(--dim);font-size:13px}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:6px;padding:9px 13px;font-size:14px;line-height:1.35;max-width:250px}#tip b{display:block;font-size:18px}
 
-#picks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+#picks{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(min-width:901px) and (max-width:1120px){#picks{grid-template-columns:repeat(3,1fr)!important}}
 .picks{padding-block:22px 0}
 #picks button{all:unset;box-sizing:border-box;cursor:pointer;padding:15px 16px 14px;border:1.5px solid var(--line);border-radius:10px;display:grid;gap:2px;align-content:start;transition:background .15s,border-color .15s}
 #picks button:hover{border-color:var(--ink)}#picks button:focus-visible{outline:3px solid var(--act);outline-offset:2px}
@@ -72,6 +73,11 @@ select{width:100%;padding:0 34px 0 12px;border:1.5px solid var(--line);border-ra
 .note{background:var(--soft);border-radius:8px;padding:10px 12px}
 .bill{list-style:none;margin:0;padding:0}.bill li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line)}.bill li:first-child{border:0}.bill li:last-child{font-weight:750;border-top:2px solid var(--ink)}.bill span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}.hop h4{margin:12px 0 0;font-size:16px;font-weight:700}
 .hops{margin-top:30px}.hops>h3{margin-bottom:12px}.hopset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}.hop{border:1.5px solid var(--line);border-radius:12px;padding:6px 18px 18px;display:grid;gap:14px;align-content:start}.hop .fl{border:0}
+.btn:disabled{border-color:var(--line);color:var(--dim);background:none;cursor:default}.pair .btn{line-height:1.2;font-size:15px}.btn .n{font-weight:500;margin-inline-start:6px}
+#pick{width:min(760px,calc(100vw - 24px));max-width:none;max-height:min(88dvh,900px);padding:0;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);overscroll-behavior:contain}#pick::backdrop{background:rgb(0 0 0/.55)}
+#pick header{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px}#pick h2{font-size:21px}#pick header .btn{flex:none}
+#pick ul{list-style:none;margin:0;padding:12px;display:grid;gap:10px}.opt{display:grid;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:10px}#pick button.opt{width:100%;text-align:start;background:none;cursor:pointer;scroll-margin:90px 12px}#pick button.opt:hover{border-color:var(--ink);background:var(--soft)}.opt.now{background:var(--soft)}
+.opt .row{flex-wrap:wrap;gap:2px 14px}.opt .row b{font-size:22px}.opt .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px 28px}.opt .fl{gap:5px;align-content:start}.opt .sum strong{font-weight:650}
 
 .find{background:var(--soft)}.find select{background-color:var(--bg)}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0 8px}label{display:grid;gap:4px;font-size:14px;font-weight:600}label select{font-size:16px;font-weight:400}
@@ -89,7 +95,7 @@ footer{padding-block:0 48px}footer p{max-width:80ch}footer li{max-width:85ch;mar
 @media(max-width:900px){.hero .seg{position:static;margin-top:16px}.hero{background:linear-gradient(170deg,#0b45b8 0 30%,#3f86f2 55%,#ffc4a3 78%,#f0654a)}.hero svg{margin-top:0}
 #picks{grid-template-columns:1fr 1fr!important}#picks button:first-child:nth-last-child(odd){grid-column:1/-1}
 .who{grid-template-columns:minmax(0,1fr)}#rows button{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px;padding:16px 14px}.mini,.txt{grid-column:1/-1}.num{text-align:start}}
-@media(max-width:620px){.filters{grid-template-columns:1fr 1fr;align-items:end}.filters select{padding-inline:10px 30px}.cal{grid-template-columns:minmax(0,1fr);gap:2px}.cal h3{margin-top:10px}.cal .gap{display:none}.nums small{display:none}.nums span:nth-child(even){visibility:hidden}.nums span{overflow:visible;white-space:nowrap}.lane{height:46px}.facts{grid-template-columns:1fr 1fr;gap:14px 18px;padding:16px}.chart button{grid-template-rows:140px auto}.facts dd{font-size:20px}#picks button{padding:12px 13px}}
+@media(max-width:620px){.filters{grid-template-columns:1fr 1fr;align-items:end}.filters select{padding-inline:10px 30px}.cal{grid-template-columns:minmax(0,1fr);gap:2px}.cal h3{margin-top:10px}.cal .gap{display:none}.nums small{display:none}.nums span:nth-child(even){visibility:hidden}.nums span{overflow:visible;white-space:nowrap}.lane{height:46px}.facts{grid-template-columns:1fr 1fr;gap:14px 18px;padding:16px}.chart button{grid-template-rows:140px auto}.facts dd{font-size:20px}#picks button{padding:12px 13px}#pick{width:100%;max-height:92dvh;margin:auto 0 0;border-radius:12px 12px 0 0;border-width:1.5px 0 0}#pick header{padding:12px 14px}#pick ul{padding:10px}.opt{padding:12px}}
 @media print{#picks,.find,.btn,select{display:none!important}}
 </style>
 </head>
@@ -135,6 +141,7 @@ footer{padding-block:0 48px}footer p{max-width:80ch}footer li{max-width:85ch;mar
       <label>Shenzhen and Guangzhou, combined<select id="f-south"><option value="4">About 4 days</option><option value="3" selected>3 days or more</option><option value="5">5 days or more</option></select></label>
     </div>
     <details><summary>More filters</summary><div class="filters">
+      <label>Order of cities<select id="f-order"><option value="any">Either</option><option value="harbin">Harbin first</option><option value="south">Harbin last</option></select></label>
       <label>Extra cities, Seattle and Sydney<select id="f-extra"><option value="any">With or without</option><option value="some">At least one of them</option><option value="both">Both of them</option></select></label>
       <label>All four together<select id="f-tog"><option value="0">Not needed</option><option value="2">2 nights or more</option><option value="4" selected>4 nights or more</option><option value="6">6 nights or more</option></select></label>
       <label>Extra nights, Seattle and Sydney<select id="f-more"><option value="0">None</option><option value="2">Up to 2 each</option><option value="3" selected>Up to 3 each</option><option value="6">Up to 6 each</option></select></label>
@@ -150,6 +157,7 @@ footer{padding-block:0 48px}footer p{max-width:80ch}footer li{max-width:85ch;mar
 </main>
 <footer class="in sm"><details><summary>How trips are priced and ranked</summary><ul id="method" class="dim"></ul></details></footer>
 <div id="tip" hidden></div>
+<dialog id="pick" aria-labelledby="pick-t"><header><div><h2 id="pick-t"></h2><p class="sm dim" id="pick-s"></p></div><button class="btn" id="pick-x">Close</button></header><ul id="pick-l"></ul></dialog>
 <script id="data" type="application/json">/*DATA*/</script>
 <script>
 {
@@ -172,7 +180,11 @@ const staysText = (p, n) => shown(p, n).map(s => `${s[2] - s[1]} ${STAY[s[0]]}`)
 // Ranking every trip is slow, so it waits until it is needed. The opening suggestions come from the build.
 const full = buildPlans(db); let trimmed; const plans = () => trimmed ||= Object.fromEntries(Object.entries(full).map(([k, v]) => [k, trim(v)]));
 const find = Object.fromEntries(Object.entries(full).map(([k, v]) => [k, new Map(v.map(p => [p.id, p]))]));
-const fromId = id => { const [s, n, y] = id.split('_'), a = find.NYC.get(n), b = find.SEA.get(s), c = find.SYD.get(y); return a && b && c && covered(a, b, c) ? route(a, b, c) : null; };
+// Extra pairs of one-way tickets are only planned when a change or a saved link needs them.
+const duos = new Map(pairs(db).map(t => [t.id, t])), planned = new Map();
+const plansFor = t => { if (!planned.has(t.id)) { const l = buildPlans({ ...db, tickets: [t] })[t.who]; planned.set(t.id, l); for (const p of l) find[t.who].set(p.id, p); } return planned.get(t.id); };
+const lookup = (who, id = '') => { const t = duos.get(id.split('~')[0]); if (t && t.who === who) plansFor(t); return find[who].get(id); };
+const fromId = id => { const [s, n, y] = id.split('_'), a = lookup('NYC', n), b = lookup('SEA', s), c = lookup('SYD', y); return a && b && c && covered(a, b, c) ? route(a, b, c) : null; };
 let cur, picksList, table, total, shownN = 10; // the table opens with the build's first rows, total counts them all
 
 const ptos = db.start.ptos;
@@ -181,10 +193,11 @@ const seen = [...new Set(db.tickets.flatMap(t => [t.stop, t.enter, t.exit]))].fi
 $('f-extra').insertAdjacentHTML('beforeend', seen.map(c => `<option value="${c}">${CITY[c]}${c === 'HKG' || c === 'MFM' ? ', or fly home from there' : ''}</option>`).join(''));
 $('keys').innerHTML = ['HRB', 'SZX', ...seen].map(c => `<span style="--c:var(--${c})">${STAY[c]}</span>`).join('') + '<em style="font-style:normal" class="dim">Rows: Seattle, New York, Sydney</em>';
 const opts = () => { const s = $('f-sort').value, rate = +$('f-rate').value, [from = '', to = ''] = $('f-when').value.split(','), plain = s === 'cash' || s === 'hours' || s === 'together';
-  return { ...DEFAULTS, sort: s, fees: s !== 'cash', syd: s === 'hours' ? 1 : DEFAULTS.syd, rate: s === 'cash' ? .01 : s === 'hours' ? 100 : rate, wCash: s === 'hours' ? .01 : 1, wPto: plain ? 0 : DEFAULTS.wPto, wSouth: plain ? 0 : DEFAULTS.wSouth, wNight: plain ? 0 : DEFAULTS.wNight, wSplit: plain ? 0 : DEFAULTS.wSplit, wTog: s === 'together' ? 1e5 : plain ? .01 : DEFAULTS.wTog, more: +$('f-more').value, show: rate, pto: +$('f-pto').value, min: +$('f-min').value, ...($('f-south').value === '4' ? { south: 4, southMax: 4 } : { south: +$('f-south').value }), together: +$('f-tog').value, extra: $('f-extra').value, from, to, leg: +$('f-leg').value, limit: 1e6 }; };
+  return { ...DEFAULTS, sort: s, fees: s !== 'cash', syd: s === 'hours' ? 1 : DEFAULTS.syd, rate: s === 'cash' ? .01 : s === 'hours' ? 100 : rate, wCash: s === 'hours' ? .01 : 1, wPto: plain ? 0 : DEFAULTS.wPto, wSouth: plain ? 0 : DEFAULTS.wSouth, wNight: plain ? 0 : DEFAULTS.wNight, wSplit: plain ? 0 : DEFAULTS.wSplit, wTog: s === 'together' ? 1e5 : plain ? .01 : DEFAULTS.wTog, more: +$('f-more').value, show: rate, pto: +$('f-pto').value, min: +$('f-min').value, ...($('f-south').value === '4' ? { south: 4, southMax: 4 } : { south: +$('f-south').value }), together: +$('f-tog').value, extra: $('f-extra').value, order: $('f-order').value, from, to, leg: +$('f-leg').value, limit: 1e6 }; };
 
+const inHarbin = p => { const h = p.stays.find(q => q[0] === 'HRB'); return nn(h[2] - h[1]); };
 const usHours = r => r.n.hrs + r.s.hrs;
-const PICK = { best: ['Our pick', r => `${nn(r.together)} together, ${r.pto} PTO days`], long: ['Longer trip', r => `${nn(r.together)} together, ${r.pto} PTO days`], cash: ['Lowest cost', r => `${nn(r.together)} together, longer flights`], fast: ['Fastest', r => `New York ${hm(r.n.hrs)} in total`], pto: ['Fewest PTO days', r => `${nn(r.together)} together, ${r.pto} PTO days`], together: ['Most together', r => nn(r.together)] };
+const PICK = { best: ['Our pick', r => `${nn(r.together)} together, ${r.pto} PTO days`], long: ['Longer trip', r => `${nn(r.together)} together, ${r.pto} PTO days`], cash: ['Lowest cost', r => `${nn(r.together)} together, longer flights`], fast: ['Fastest', r => `New York ${hm(r.n.hrs)} in total`], pto: ['Fewest PTO days', r => `${nn(r.together)} together, ${r.pto} PTO days`], together: ['Most together', r => nn(r.together)], south: ['Harbin last', r => `${inHarbin(r.n)} there, ${r.pto} PTO days`] };
 let days = [], metric = 'cash';
 function makePicks() {
   const rate = +$('f-rate').value, s = rate === DEFAULTS.rate ? { days: db.start.days.map(fromId), picks: db.start.picks.map(([k, id]) => [k, fromId(id)]) } : suggest(plans(), rate);
@@ -206,7 +219,7 @@ function drawChart() {
     const [v, t] = val(r);
     return `<button data-d="${d}" class="${d === firstLow ? 'low' : ''}${w}" aria-pressed="${d === on}" aria-label="${wd} ${md(d)}: ${usd(r.cash)}, ${Math.round(usHours(r))} hours for Seattle and New York, ${r.pto} PTO days, ${nn(r.together)} all together"><span class="plot"><span>${t}</span><i style="height:${v / max * 86}%"></i></span>${foot}${m}</button>`; }).join('');
   for (const b of document.querySelectorAll('[data-m]')) b.setAttribute('aria-pressed', b.dataset.m === metric);
-  $('whentext').textContent = `${WHY[metric]} Each bar is the best trip if New York leaves that day. The best trips have about 4 days across Shenzhen and Guangzhou. Travelers can fly home from Shenzhen, Guangzhou, Hong Kong or Macau, not all from the same one. Everyone is out of Harbin by ${md(iso(day(LAST_ICE) + 1))}, while the ice park should still be open.`;
+  $('whentext').textContent = `${WHY[metric]} Each bar is the best trip that starts in Harbin if New York leaves that day. The best trips have about 4 days across Shenzhen and Guangzhou. Travelers can fly home from Shenzhen, Guangzhou, Hong Kong or Macau, not all from the same one. Everyone is out of Harbin by ${md(iso(day(LAST_ICE) + 1))}, while the ice park should still be open.`;
 }
 const tip = (b, e) => { const r = b && days.find(d => d[0] === b.dataset.d)?.[1], t = $('tip'); t.hidden = !r; if (!r) return;
   t.replaceChildren(Object.assign(document.createElement('b'), { textContent: metric === 'cash' ? usd(r.cash) : METRIC[metric](r)[1] + (metric === 'pto' ? ' PTO days' : '') }), `New York ${span(...dates(r.n))}. ${usd(r.cash)}, ${Math.round(usHours(r))}h US travel, ${r.pto} PTO, ${half(r.n.south)} in Shenzhen and Guangzhou, ${nn(r.together)} together`);
@@ -224,10 +237,13 @@ function calendar(r) {
   const lanes = T.map(({ p, lo: s, hi: e, b }) => {
     const L = p.t.legs, inn = L[L.length - 2]; let h = line(s, e), t = at(L[0].arr);
     if (L.length === 3) { h += block(p.t.stop, t, at(inn.arr) - inn.min / 1440); t = at(inn.arr); }
-    if (p.k) { h += block(p.t.enter, t, at(p.k.dep)); t = at(p.k.arr); }
-    h += block('HRB', t, at(p.m.dep));
-    const tail = shown(p, r.n).find(q => q[0] === 'HKG' || q[0] === 'MFM'), cut = tail ? tail[1] + .5 : b;
-    h += block('SZX', at(p.m.arr), cut) + (tail ? block(tail[0], cut, b) : '');
+    if (p.rev) h += block('SZX', t, at(p.m.dep)) + block('HRB', at(p.m.arr), p.k ? at(p.k.dep) : b) + (p.k ? block(p.t.exit, at(p.k.arr), b) : '');
+    else {
+      if (p.k) { h += block(p.t.enter, t, at(p.k.dep)); t = at(p.k.arr); }
+      h += block('HRB', t, at(p.m.dep));
+      const tail = shown(p, r.n).find(q => q[0] === 'HKG' || q[0] === 'MFM'), cut = tail ? tail[1] + .5 : b;
+      h += block('SZX', at(p.m.arr), cut) + (tail ? block(tail[0], cut, b) : '');
+    }
     return `<h3>${WHO[p.who]}</h3><div class="lane"><div class="cols">${cols}</div>${h}</div>`;
   }).join('');
   let all = ''; // nights when all four sleep in the same city
@@ -240,29 +256,79 @@ const HUB = { ...CITY, YVR: 'Vancouver', TPE: 'Taipei', HAK: 'Haikou', NRT: 'Tok
 const legLine = (l, title, c) => { const S = l.segs, hubs = S.slice(1).map(s => HUB[s[0]] || s[0]), plus = day(l.arr) - day(l.dep), on = s => `${DAYS[dow(day(s))]} ${md(s)}`;
   return `<div class="fl" style="--c:var(--${c})"><div class="top"><strong>${title}</strong><span class="sm">${on(l.dep)}</span></div>${l.rail ? `<p class="sm">High-speed train, several a day, about ${hm(l.min / 60)}</p>` : `<div class="fr"><span><b>${l.dep.slice(11, 16)}</b><small>${S[0][0]}</small></span><span class="mid"><small>${hm(l.min / 60)}</small><i${hubs.length ? ' class="s"' : ''}></i><small>${hubs.length ? 'via ' + esc(hubs.join(', ')) : 'nonstop'}</small></span><span class="z"><b>${l.arr.slice(11, 16)}${plus > 0 ? `<sup title="Lands ${on(l.arr)}">+${plus}</sup>` : ''}</b><small>${S[S.length - 1][1]}</small></span></div><span class="sm dim">${esc(S.map(s => s[2]).join(' + '))}</span>`}</div>`; };
 
+// Everything that can be changed on the open trip: one menu per button, filled in by trip().
+const menus = new Map();
+const signed = (c, same = 'Same price') => { const n = Math.round(c); return n ? `${usd(Math.abs(n))} ${n < 0 ? 'less' : 'more'}` : same; };
+const oneWays = t => `${usd(t.split[0])} out, ${usd(t.split[1])} home`;
+const seats = n => ({ 1: '', 2: 'for two', 3: 'for three', 4: 'for all four' })[n];
+// How a ticket is sold. A saving is only mentioned when both one-way prices are known.
+const fareNote = t => { const f = fareInfo(t, db.oneways), two = t.pax > 1 ? ' for two' : '';
+  if (f.kind === 'mixed') return `<p class="sm dim">Different airlines out and home, so this may be booked as two tickets.</p>`;
+  if (f.saves) return `<p class="sm note"><strong>Main choice: one ticket, out and home.</strong> ${usd(t.price)}${two}, against ${usd(f.apart)} for the same flights bought separately. Saves ${usd(f.saves)}.</p>`;
+  return `<p class="sm dim">One ticket, out and home. ${f.apart === undefined ? 'Not compared with one-way prices.' : `The same flights cost ${usd(f.apart)}${two} bought separately, so there is no saving.`}</p>`; };
+const changeBtn = (id, label, menu, none = 'No other flight') => { menus.set(id, menu); const n = menu.items.length; return `<button class="btn" id="${id}" data-menu${n ? ' aria-haspopup="dialog"' : ' disabled'}>${n ? `${label}<span class="n">(${n})</span>` : none}</button>`; };
+
+// One row of the picker. Without a price difference it is the current choice, shown first to compare with.
+function choice({ kind, who, hop }, x) {
+  const r = x.r, now = r === cur, h = x.hop, facts = [], notes = [], mine = z => z.all.find(p => p.who === who);
+  let ways, side = '', pax = 4;
+  const nights = (p, was) => { const a = staysText(p, r.n), b = staysText(was, cur.n); return a === b ? '' : a; };
+  if (h) {
+    const on = cur.all.filter(p => p.k === hop || p.m === hop); pax = on.reduce((a, p) => a + p.pax, 0);
+    ways = legLine(h, `${CITY[h.from]} to ${CITY[h.to]}`, h.to); side = `${usd(h.pp)} each`;
+    const change = on.map(p => r.all.find(q => q.who === p.who)).filter(q => q.k === h && h.from === q.t.enter && !q.stays.some(z => z[0] === q.t.enter)).map(q => [mins(h.dep) - mins(q.t.legs[q.t.legs.length - 2].arr), WHO[q.who]]).sort((a, b) => a[0] - b[0])[0];
+    if (change) facts.push(`${hm(change[0] / 60)} to change in ${CITY[h.from]}${on.length > 1 ? `, ${change[1]}` : ''}`);
+    const by = new Map(); for (const p of on) { const q = r.all.find(z => z.who === p.who), t = nights(q, p); if (t) by.set(t, [...(by.get(t) || []), WHO[p.who]]); }
+    for (const [t, w] of by) facts.push(`<strong>${on.length > 1 ? list(w) + ': ' : ''}${t}</strong>`);
+    if (!now && !by.size) facts.push('Same nights in each city');
+  } else {
+    const p = mine(cur), q = mine(r), L = q.t.legs, n = L.length, f = fareInfo(q.t, db.oneways), more = q.hrs - p.hrs, stay = nights(q, p); pax = p.pax;
+    const all = L.map((l, j) => legLine(l, j === n - 1 ? `Home from ${CITY[q.t.exit]}` : `${j ? 'On' : 'Out'} to ${CITY[j < n - 2 ? q.t.stop : q.t.enter]}`, j === n - 1 ? q.t.exit : j < n - 2 ? q.t.stop : q.t.enter));
+    ways = (kind === 'out' ? all.slice(0, -1) : kind === 'home' ? all.slice(-1) : all).join(''); side = span(...dates(q));
+    facts.push(`<strong>${hm(q.hrs)} travel in total${pax > 1 ? ', each' : ''}</strong>${Math.abs(more) >= 1 / 60 ? ` (${hm(Math.abs(more))} ${more < 0 ? 'less' : 'more'})` : ''}`);
+    if (who !== 'SYD' && (now || q.pto !== p.pto)) facts.push(`${now ? '' : '<strong>'}${q.pto} PTO day${q.pto === 1 ? '' : 's'}${now ? '' : '</strong>'}`);
+    facts.push(now ? staysText(q, r.n) : stay ? `<strong>${stay}</strong>` : 'Same nights in each city');
+    facts.push(f.kind === 'two' ? kind === 'all' ? `Two one-way tickets: ${oneWays(q.t)}` : `${usd(q.t.split[kind === 'home' ? 1 : 0])} for this flight` : f.kind === 'mixed' ? 'May be booked as two tickets' : `One ticket${f.saves ? `, saves ${usd(f.saves)} against separate flights` : ''}`);
+    if (!now) { const place = l => `${CITY[l.from]} to ${CITY[l.to]}`;
+      if (p.k && !q.k) notes.push(`No separate ${place(p.k)} ${p.k.rail ? 'train' : 'flight'} needed. The change is on one ticket, so a missed connection is protected.`);
+      for (const l of [q.k, q.m]) if (l && l !== p.k && l !== p.m) notes.push(`${l === q.k && !p.k ? 'Needs' : 'Moves to'} a ${l === q.k && !p.k ? 'separate' : 'different'} ${place(l)} ${l.rail ? 'train' : 'flight'}: ${l.rail ? when(l.dep).split(',')[0] : when(l.dep)}.`); }
+    if (q.t.bags && kind !== 'home') notes.push(esc(q.t.bags));
+  }
+  if (!now && r.together !== cur.together) facts.push(`<strong>${nn(r.together)} all together</strong> (now ${cur.together})`);
+  return `<span class="row"><span><b>${now ? 'Now' : signed(r.cash - cur.cash)}</b>${now || !Math.round(r.cash - cur.cash) || pax < 2 ? '' : ` <span class="sm dim">${seats(pax)}</span>`}</span><span>${side}</span></span><span class="ways">${ways}</span><span class="sm sum">${facts.map(t => `<span>${t}</span>`).join('')}</span>${notes.map(t => `<span class="sm">${t}</span>`).join('')}`;
+}
+let menu, menuN;
+function drawMenu() {
+  $('pick-t').textContent = menu.title; $('pick-s').textContent = menu.sub;
+  $('pick-l').innerHTML = `<li class="opt now">${choice(menu, menu.hop ? { r: cur, hop: menu.hop } : { r: cur })}</li>` + menu.items.slice(0, menuN).map((x, i) => `<li><button class="opt" data-i="${i}">${choice(menu, x)}</button></li>`).join('') + (menu.items.length > menuN ? `<li><button class="btn" id="pick-m" style="width:100%">Show ${menu.items.length - menuN} more</button></li>` : '');
+}
+
 function trip() {
-  const r = cur, o = opts();
+  const r = cur, o = opts(), so = { ...DEFAULTS, rate: o.show, together: o.together, more: o.more };
+  menus.clear();
   const card = p => {
-    const L = p.t.legs, n = L.length, f = swaps(r, p.who, full, { ...DEFAULTS, rate: o.show, together: o.together, more: o.more }), i = f.findIndex(x => x.id === r.id);
-    const more = f.filter((_, j) => j !== i).slice(0, 14);
-    const opt = (x, on) => { const q = x.all.find(z => z.who === p.who), c = x.cash - r.cash; return `<option value="${x.id}"${on ? ' selected' : ''}>${on ? `Change ticket (${more.length} other${more.length > 1 ? 's' : ''})</option>` : `${c > 0 ? '+' : ''}${c ? usd(c) : 'Same price'}: ${span(...dates(q))}, home from ${CITY[q.t.exit]}, ${staysText(q, x.n)}, ${hm(q.hrs)}${q.t.split ? ', two one-ways' : ''}</option>`}`; };
-    const quick = p.k && !p.stays.some(q => q[0] === p.t.enter) ? (Date.parse(p.k.dep + 'Z') - Date.parse(L[n - 2].arr + 'Z')) / 36e5 : 0;
+    const L = p.t.legs, n = L.length, id = `pick-${p.who}`, name = WHO[p.who];
+    const change = (kind, label, title, l, none) => changeBtn(`${id}-${kind}`, label, { kind, who: p.who, title: `${name}: ${title}`, sub: 'Best overall first. Price differences are for the whole trip.', items: l.filter(x => x.all.find(q => q.who === p.who).t !== p.t).map(x => ({ r: x })) }, none);
+    // One-way pairs can change a single flight. Pairs not stored as tickets are planned here if they keep one of these flights.
+    const mine = p.t.split && { [p.who]: [...full[p.who], ...[...duos.values()].filter(t => t.who === p.who && [0, 1].some(d => flown(way(t, d)) === flown(way(p.t, d)))).flatMap(plansFor)] };
+    const quick = p.k && !p.rev && !p.stays.some(q => q[0] === p.t.enter) ? (Date.parse(p.k.dep + 'Z') - Date.parse(L[n - 2].arr + 'Z')) / 36e5 : 0;
+    const last = p.rev && p.k && !p.stays.some(q => q[0] === p.t.exit) ? at(L[n - 1].dep) - at(p.k.arr) : 0; // same-day change on the way home, in days
     const each = n => usd(n / p.pax), inner = p.cash - p.t.price - p.ground;
     return `<article><div><div class="row"><h3>${WHO[p.who]}</h3><b>${each(p.cash)}</b></div><p class="sm dim row"><span>${span(...dates(p))}</span><span>${p.pax > 1 ? 'each, ' : ''}in total</span></p></div>
       <p class="sm sum"><span>Long flights <strong>${each(p.t.price)}</strong></span><span>Inside China <strong>${each(inner + p.ground)}</strong></span></p>
       <p><strong>${staysText(p, r.n)}</strong><br><span class="sm dim">${hm(p.hrs)} travel${p.pax > 1 ? ' each' : `, ${p.pto} PTO days`}</span></p>
-      ${n === 3 ? legLine(L[0], `To ${CITY[p.t.stop]}`, p.t.stop) : ''}${legLine(L[n - 2], `To ${CITY[p.t.enter]}`, p.t.enter)}${quick ? `<p class="sm note">Same-day change in ${CITY[p.t.enter]}: ${hm(quick)} to clear immigration, collect bags and check in again. The tickets are separate, so a missed connection isn’t covered.${quick < 3.5 ? ' This one is tight. Flying to ' + CITY[p.k.to] + ' the next morning is safer.' : ''}</p>` : ''}${legLine(L[n - 1], `Home from ${CITY[p.t.exit]}`, p.t.exit)}<div class="end">
-      ${more.length ? `<select class="swap" id="swap-${p.who}" aria-label="Other tickets for ${WHO[p.who]}">${opt(r, true)}${more.map(x => opt(x)).join('')}</select>` : ''}
-      ${p.t.split ? `<p class="sm dim">Two one-way tickets, booked separately: ${p.t.split.map((c, j) => `${usd(c)} ${j ? 'home' : 'out'}`).join(', ')}.${p.t.bags ? ' ' + esc(p.t.bags) : ''}</p><div class="pair">${L.map((l, j) => `<a class="btn go" href="${esc(legUrl(l, p.pax))}" target="_blank" rel="noopener">Check flight ${j ? 'home' : 'out'}</a>`).join('')}</div>` : `<a class="btn go" href="${esc(ticketUrl(p.t))}" target="_blank" rel="noopener">Check on Google Flights</a>`}</div></article>`;
+      ${n === 3 ? legLine(L[0], `To ${CITY[p.t.stop]}`, p.t.stop) : ''}${legLine(L[n - 2], `To ${CITY[p.t.enter]}`, p.t.enter)}${quick ? `<p class="sm note">Same-day change in ${CITY[p.t.enter]}: ${hm(quick)} to clear immigration, collect bags and check in again. The tickets are separate, so a missed connection isn’t covered.${quick < 3.5 ? ' This one is tight. Flying to ' + CITY[p.k.to] + ' the next morning is safer.' : ''}</p>` : ''}${last ? `<p class="sm note">Same-day change in ${CITY[p.t.exit]}: ${hm(last * 24)} between landing from Harbin and the flight home. The tickets are separate, so a late flight from Harbin could mean missing the flight home.</p>` : ''}${legLine(L[n - 1], `Home from ${CITY[p.t.exit]}`, p.t.exit)}<div class="end">
+      ${p.t.split ? `<p class="sm dim">Two one-way tickets, booked separately: ${oneWays(p.t)}.${p.t.bags ? ' ' + esc(p.t.bags) : ''}</p><div class="pair">${L.map((l, j) => `<a class="btn go" href="${esc(legUrl(l, p.pax))}" target="_blank" rel="noopener">Check flight ${j ? 'home' : 'out'}</a>`).join('')}${change('out', 'Change flight out', 'change the flight out', legSwaps(r, p.who, 0, mine, so), 'No other flight out')}${change('home', 'Change flight home', 'change the flight home', legSwaps(r, p.who, 1, mine, so), 'No other flight home')}</div>` : `${fareNote(p.t)}<a class="btn go" href="${esc(ticketUrl(p.t))}" target="_blank" rel="noopener">Check on Google Flights</a>`}
+      ${change('all', p.t.split ? 'Change both flights' : fareInfo(p.t, db.oneways).kind === 'mixed' ? 'Change flights' : 'Change ticket', p.t.split || fareInfo(p.t, db.oneways).kind === 'mixed' ? 'change both flights' : 'change the whole ticket', swaps(r, p.who, full, so), 'No other ticket fits')}</div></article>`;
   };
   const hops = new Map();
   for (const p of r.all) for (const l of [p.k, p.m]) if (l) { const h = hops.get(l.id) || { l, who: [], pax: 0 }; h.who.push(WHO[p.who]); h.pax += p.pax; hops.set(l.id, h); }
-  const shared = [...hops.values()].sort((a, b) => a.l.dep < b.l.dep ? -1 : 1).map(({ l, who, pax }) => `<div class="hop">${legLine(l, `${CITY[l.from]} to ${CITY[l.to]}: ${pax === 4 ? 'all four' : list(who)}`, l.to)}<div class="row"><b>${l.rail ? 'About ' : ''}${usd(l.pp * pax)}</b><span class="sm dim">${pax === 4 ? 'for four' : `for ${pax === 2 ? 'two' : pax}`}, ${usd(l.pp)} each</span></div><a class="btn" href="${esc(l.rail ? l.url : legUrl(l, pax))}" target="_blank" rel="noopener">${l.rail ? 'Train times' : 'Check this flight'}</a></div>`).join('');
-  const g = r.all.reduce((a, p) => a + p.ground, 0), h = r.n.stays.find(q => q[0] === 'HRB'), far = Math.max(...r.all.map(p => p.longest));
-  const bill = [...r.all.map(p => [`${WHO[p.who]}, long flights`, usd(p.t.price)]), ...[...hops.values()].sort((a, b) => a.l.dep < b.l.dep ? -1 : 1).map(({ l, pax }) => [`${CITY[l.from]} to ${CITY[l.to]}, ${pax === 4 ? 'four' : pax === 2 ? 'two' : pax} seat${pax > 1 ? 's' : ''}`, usd(l.pp * pax)]), ...(g ? [['Local trains and airport transfers, estimated', usd(g)]] : []), ['Total, without hotels', usd(r.cash)]];
+  const shared = [...hops.values()].sort((a, b) => a.l.dep < b.l.dep ? -1 : 1).map(({ l, who, pax }) => `<div class="hop">${legLine(l, `${CITY[l.from]} to ${CITY[l.to]}: ${pax === 4 ? 'all four' : list(who)}`, l.to)}<div class="row"><b>${l.rail ? 'About ' : ''}${usd(l.pp * pax)}</b><span class="sm dim">${pax === 4 ? 'for four' : `for ${{ 1: 'one', 2: 'two' }[pax] || pax}`}, ${usd(l.pp)} each</span></div><a class="btn" href="${esc(l.rail ? l.url : legUrl(l, pax))}" target="_blank" rel="noopener">${l.rail ? 'Train times' : 'Check this flight'}</a>${changeBtn(`pick-hop-${l.id}`, l.rail ? 'Change train' : 'Change flight', { hop: l, title: `${CITY[l.from]} to ${CITY[l.to]}`, sub: `Changes it for ${pax === 4 ? 'all four' : list(who)}. In order of departure.`, items: hopSwaps(r, l, db.hops, find, so) })}</div>`).join('');
+  const g = r.all.reduce((a, p) => a + p.ground, 0), far = Math.max(...r.all.map(p => p.longest));
+  const bill = [...r.all.map(p => [`${WHO[p.who]}, long flights`, usd(p.t.price)]), ...[...hops.values()].sort((a, b) => a.l.dep < b.l.dep ? -1 : 1).map(({ l, pax }) => [`${CITY[l.from]} to ${CITY[l.to]}, ${pax === 4 ? 'four' : { 1: 'one', 2: 'two' }[pax] || pax} seat${pax > 1 ? 's' : ''}`, usd(l.pp * pax)]), ...(g ? [['Local trains and airport transfers, estimated', usd(g)]] : []), ['Total, without hotels', usd(r.cash)]];
   const fact = (t, v, x) => `<div><dt>${t}</dt><dd>${v}</dd><small>${x}</small></div>`;
   $('trip').innerHTML = `<div class="head"><h2>${usd(r.cash)} for four, ${span(iso(r.start), iso(r.end))}</h2><button class="btn" id="copy">Copy trip</button></div>
-    <dl class="facts">${fact('All four together', nn(r.together), `New York ${span(...dates(r.n))}`)}${fact('Harbin', nn(h[2] - h[1]), `New York leaves ${md(r.n.m.dep)}`)}${fact('Shenzhen and Guangzhou', `About ${half(r.n.south)}`, `${CITY[r.n.m.to]} first`)}${fact('Days off work', `${r.pto} and ${r.ptoS}`, 'New York and Seattle PTO')}${fact('Longest journey', hm(far), 'one way, any traveler')}</dl>
+    <dl class="facts">${fact('All four together', nn(r.together), `New York ${span(...dates(r.n))}`)}${fact('Harbin', inHarbin(r.n), r.n.rev ? `New York arrives ${md(r.n.m.arr)}` : `New York leaves ${md(r.n.m.dep)}`)}${fact('Shenzhen and Guangzhou', `About ${half(r.n.south)}`, `${CITY[r.n.rev ? r.n.t.enter : r.n.m.to]} first`)}${fact('Days off work', `${r.pto} and ${r.ptoS}`, 'New York and Seattle PTO')}${fact('Longest journey', hm(far), 'one way, any traveler')}</dl>
     ${calendar(r)}<div class="who">${[r.s, r.n, r.y].map(card).join('')}</div>
     <div class="hops"><h3>Flights inside China, and the full bill</h3><div class="hopset">${shared}<div class="hop"><h4>Everything to book</h4><ul class="bill">${bill.map(([t, v]) => `<li><span>${t}</span><span>${v}</span></li>`).join('')}</ul></div></div></div>`;
 }
@@ -277,7 +343,7 @@ function rows(fresh = true) {
   const vis = table.slice(0, shownN), first = r => Math.min(...r.all.map(p => p.in)), wide = Math.max(...vis.map(r => Math.max(...r.all.map(p => p.out)) - first(r)));
   const bar = (p, n, lo) => `<div>${shown(p, n).map(s => `<i style="left:${(s[1] - lo) / wide * 100}%;width:calc(${(s[2] - s[1]) / wide * 100}% - 1px);background:var(--${s[0]})"></i>`).join('')}</div>`;
   $('rows').innerHTML = vis.map((r, i) => { const e = [r.extraS.length && `Seattle adds ${list(r.extraS.map(c => CITY[c]))}`, r.extraY.length && `Sydney adds ${list(r.extraY.map(c => CITY[c]))}`].filter(Boolean).join('. ');
-    return `<li><button data-i="${i}"${r.id === cur.id ? ' aria-current="true"' : ''}><div class="mini" aria-hidden="true">${r.all.map(p => bar(p, r.n, first(r))).join('')}</div><div class="txt"><strong>New York ${span(...dates(r.n))}</strong>${r.id === picksList[0][1].id ? ' <span class="tag">Our pick</span>' : ''}<br><span class="sm dim">${half(r.n.south)} in Shenzhen and Guangzhou${e ? `<br>${e}` : ''}</span></div><span class="num"><b>${r.pto}</b><small>NYC PTO</small></span><span class="num"><b>${r.together}</b><small>together</small></span><span class="num"><b>${Math.round(r.hours)}h</b><small>travel</small></span><span class="num big"><b>${usd(r.cash)}</b><small>all four</small></span></button></li>`; }).join('') || '<li style="padding:20px">No trips match. Allow more PTO or fewer nights together.</li>';
+    return `<li><button data-i="${i}"${r.id === cur.id ? ' aria-current="true"' : ''}><div class="mini" aria-hidden="true">${r.all.map(p => bar(p, r.n, first(r))).join('')}</div><div class="txt"><strong>New York ${span(...dates(r.n))}</strong>${r.id === picksList[0][1].id ? ' <span class="tag">Our pick</span>' : ''}<br><span class="sm dim">${half(r.n.south)} in Shenzhen and Guangzhou${r.n.rev ? ', then Harbin' : ''}${e ? `<br>${e}` : ''}</span></div><span class="num"><b>${r.pto}</b><small>NYC PTO</small></span><span class="num"><b>${r.together}</b><small>together</small></span><span class="num"><b>${Math.round(r.hours)}h</b><small>travel</small></span><span class="num big"><b>${usd(r.cash)}</b><small>all four</small></span></button></li>`; }).join('') || '<li style="padding:20px">No trips match. Allow more PTO or fewer nights together.</li>';
   $('more').hidden = total <= shownN;
 }
 
@@ -291,11 +357,24 @@ $('notes').innerHTML = db.notes.map(n => `<div><h3>${esc(n.title)}</h3><p>${esc(
 $('method').innerHTML = db.meta.method.split(/(?<=\.) (?=[A-Z])/).map(x => `<li>${esc(x)}</li>`).join('');
 $('picks').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { choose(picksList[b.dataset.i][1]); $('picks').children[b.dataset.i]?.focus({ preventScroll: true }); } };
 $('rows').onclick = e => { const b = e.target.closest('[data-i]'); if (b) choose(table[b.dataset.i], true); };
-$('trip').onchange = e => { if (e.target.matches('.swap')) { const i = e.target.id; choose(fromId(e.target.value)); $(i)?.focus({ preventScroll: true }); } };
+// The picker: arrow keys move between choices, Escape or a click outside closes it.
+const openMenu = id => { menu = { ...menus.get(id), id }; menuN = 12; drawMenu(); $('pick').showModal(); $('pick').scrollTop = 0; $('pick-l').querySelector('button')?.focus({ preventScroll: true }); };
+$('pick-x').onclick = () => $('pick').close();
+$('pick').onclick = e => {
+  if (e.target.id === 'pick') return $('pick').close();
+  if (e.target.id === 'pick-m') { const n = menuN; menuN = 1e3; drawMenu(); $('pick-l').querySelector(`[data-i="${n}"]`).focus(); return; }
+  const b = e.target.closest('[data-i]'); if (!b) return;
+  const x = menu.items[b.dataset.i]; $('pick').close(); choose(x.r);
+  // Back to the button that opened it, or the nearest one that still works.
+  const to = [x.hop ? `pick-hop-${x.hop.id}` : menu.id, `pick-${menu.who}-all`].map($).find(q => q && !q.disabled) || $('copy');
+  to.focus({ preventScroll: true }); to.scrollIntoView({ block: 'nearest' });
+};
+$('pick').onkeydown = e => { const l = [...$('pick-l').querySelectorAll('button')], i = l.indexOf(document.activeElement), to = { ArrowDown: Math.min(i + 1, l.length - 1), ArrowUp: Math.max(i - 1, 0), Home: 0, End: l.length - 1 }[e.key]; if (to === undefined || !l.length) return; e.preventDefault(); l[to].focus(); };
 $('trip').onclick = async e => {
+  const b = e.target.closest('[data-menu]'); if (b) return openMenu(b.id);
   if (e.target.id !== 'copy') return;
   const r = cur, line = p => `${WHO[p.who]}: ${usd(p.t.price)}, ${span(...dates(p))}, ${staysText(p, r.n)}. ${p.t.legs.map(l => `${path(l)} ${when(l.dep)}`).join('; ')}${p.t.split ? '. Two one-way tickets' : ''}`;
-  const hop = [...new Set(r.all.flatMap(p => [p.k, p.m]).filter(Boolean))].map(l => `${CITY[l.from]} to ${CITY[l.to]}: ${l.rail ? 'train' : path(l)}, ${when(l.dep)}, ${usd(l.pp)} each`);
+  const hop = [...new Set(r.all.flatMap(p => [p.k, p.m]).filter(Boolean))].sort((a, b) => a.dep < b.dep ? -1 : 1).map(l => `${CITY[l.from]} to ${CITY[l.to]}: ${l.rail ? 'train' : path(l)}, ${when(l.dep)}, ${usd(l.pp)} each`);
   const txt = [`${usd(r.cash)} for four, ${span(iso(r.start), iso(r.end))}, ${nn(r.together)} all together.`, ...r.all.map(line), ...hop, `Fares checked ${db.meta.updatedLabel}.`, location.href].join('\n');
   try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Copy blocked by browser'; }
 };
