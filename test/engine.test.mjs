@@ -64,7 +64,7 @@ test('night bits match the calendar in every city, across the month change', () 
   }
 });
 test('no long journeys for Seattle or New York', () => {
-  for (const r of routes) assert.ok(Math.max(r.n.longest, r.s.longest) <= 26 && r.y.longest <= 20, r.id);
+  for (const r of routes) assert.ok(Math.max(r.n.longest, r.s.longest) <= 26 && r.y.longest <= 23, r.id);
   for (const r of E.rank(plans, { ...E.DEFAULTS, leg: 22, limit: 1e6 })) assert.ok(Math.max(r.n.longest, r.s.longest) <= 22);
 });
 test('every traveller plan is physically possible and adds up', () => {
