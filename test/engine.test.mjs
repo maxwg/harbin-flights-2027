@@ -222,16 +222,16 @@ test('extra pairs of one-ways add up, have their own ids and stay out of the ran
   assert.deepEqual(E.pairs({ ...db, tickets: [...db.tickets].reverse() }).map(t => t.id).sort(), l.map(t => t.id).sort());
   assert.ok(Object.values(plans).flat().every(p => db.tickets.includes(p.t)));
 });
-test('the pick leaves the US at a sensible hour, keeps New York under 46 hours, and has everyone in Harbin together', () => {
-  const s = E.suggest(plans, E.DEFAULTS.rate).picks, r = s[0][1], w = s.find(([k]) => k === 'short')[1];
+test('the Shanghai trip leaves the US at a sensible hour, keeps New York under 46 hours, and has everyone in Harbin together', () => {
+  const s = E.suggest(plans, E.DEFAULTS.rate).picks, r = s.find(([k]) => k === 'stop')[1], w = s.find(([k]) => k === 'short')[1];
   assert.equal(r.cash, 4990); assert.deepEqual(r.all.map(p => p.t.id), ['Sd22k', 'Nc22m', 'Y97']);
   for (const p of [r.n, r.s]) { const t = p.t.legs[0].dep.slice(11); assert.ok(t >= '05:00' && t < '22:00'); assert.equal(p.k, r.n.k); }
   assert.ok(r.n.hrs <= 46 && r.together >= 8 && r.y.t.legs[0].arr < r.n.k.arr);
   assert.ok(w.n.t.legs[0].dep < '2027-01-18' && w.pto <= 4 && w.cash < r.cash);
 });
-test('the straight trip has no night on the way for Seattle or New York', () => {
-  const s = E.suggest(plans, E.DEFAULTS.rate).picks, r = s.find(([k]) => k === 'thru')[1];
-  assert.equal(s[0][1].cash, 4990); assert.equal(r.cash, 5009); assert.ok(r.together >= 8 && r.pto <= 7 && r.n.hrs <= 48);
+test('the pick has no night on the way for Seattle or New York', () => {
+  const s = E.suggest(plans, E.DEFAULTS.rate).picks, r = s[0][1];
+  assert.equal(s[0][0], 'best'); assert.equal(r.cash, 5009); assert.deepEqual(r.all.map(p => p.t.id), ['S166', 'Nh22m', 'Yh01210203']); assert.ok(r.together >= 8 && r.pto <= 7 && r.n.hrs <= 48);
   for (const p of [r.n, r.s]) {
     const legs = p.t.legs, land = p.k ? p.k.arr : legs[legs.length - 2].arr, zone = p === r.n ? 13 : 16;
     assert.equal(p.stays[0][0], 'HRB'); assert.ok((Date.parse(land) - Date.parse(legs[0].dep)) / 36e5 - zone <= 30);
