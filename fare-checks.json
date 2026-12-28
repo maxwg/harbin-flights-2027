@@ -3,7 +3,7 @@
  "economy": {
   "S166": { "usd": 1165, "people": 1, "seller": "Air Canada and Cathay Pacific", "note": "Two separate tickets. Resellers ask $4,909 to sell them as one." },
   "Nh22m": { "usd": 1291, "people": 1, "seller": "Cathay Pacific" },
-  "Yh01210203": { "usd": 1537, "people": 2, "seller": "Hainan Airlines" },
+  "Yh01210203": { "usd": 1509, "people": 2, "seller": "BYOjet and Aunt Betty", "note": "Hainan Airlines asks $1,537." },
   "Sd22k": { "usd": 808, "people": 1, "seller": "Lowest on Google Flights" },
   "Nc22m": { "usd": 1164, "people": 1, "seller": "Cathay Pacific" },
   "Y97": { "usd": 1661, "people": 2, "seller": "Hainan Airlines" },
@@ -11,10 +11,10 @@
   "Nm16u": { "usd": 1159, "people": 1, "seller": "Lowest on Google Flights out, China Airlines home" },
   "Ym0127": { "usd": 1576, "people": 2, "seller": "Hainan Airlines" },
   "Sc0202g": { "usd": 798, "people": 1, "seller": "Cathay Pacific" },
-  "Nv0122B6918HU730y0201BR870BR32": { "usd": null, "people": 1, "note": "Google Flights says the flight out (B6918 and HU730) is no longer available. The flight home is still $591 from EVA Air." },
-  "Yh01230205": { "usd": 1417, "people": 2, "seller": "Hainan Airlines" },
+  "Yh01230205": { "usd": 1392, "people": 2, "seller": "BYOjet and Aunt Betty", "note": "Hainan Airlines asks $1,417." },
   "Sd22c": { "usd": 1017, "people": 1, "seller": "Lowest on Google Flights" },
   "Nc22e": { "usd": 1203, "people": 1, "seller": "Cathay Pacific" },
+  "Y102": { "usd": 1824, "people": 2, "seller": "BYOjet and Aunt Betty", "note": "China Southern asks $1,956." },
   "Y91": { "usd": 2301, "people": 2, "seller": "China Southern", "note": "Resellers BYOjet and Aunt Betty show $2,141." },
   "Nx0121UA648y0202BR870": { "usd": 1110, "people": 1, "seller": "Lowest on Google Flights out, EVA Air home" },
   "Y74": { "usd": 1715, "people": 2, "seller": "Lowest on Google Flights" },
@@ -22,10 +22,10 @@
   "Rn24h": { "usd": 1444, "people": 1, "seller": "AranGrant" },
   "Ry27p": { "usd": 1365, "people": 2, "seller": "Hainan Airlines" },
   "S162": { "usd": 1053, "people": 1, "seller": "Lowest on Google Flights" },
-  "Nv0122CA7360CA984CA1603y0201BR870BR32": { "usd": 1216, "people": 1, "seller": "Expedia out, EVA Air home", "note": "The first flight is now sold as UA2238 instead of CA7360, at the same time. $625 out with 6 seats left, $591 home." },
-  "Sk22g": { "usd": 864, "people": 1, "seller": "FlightHub" },
-  "Nk21g": { "usd": 1203, "people": 1, "seller": "AranGrant" },
-  "0127HO2376": { "usd": 732, "people": 4, "seller": "Trip.com" },
+  "Nv0122UA2238CA984CA1603y0201BR870BR32": { "usd": 1216, "people": 1, "seller": "Expedia out, EVA Air home", "note": "The first flight is now sold as UA2238 instead of CA7360, at the same time. $625 out with 6 seats left, $591 home." },
+  "Sk22g": { "usd": 864, "people": 1, "seller": "FlightHub", "note": "Sold by resellers only on Google Flights." },
+  "Nk21g": { "usd": 1203, "people": 1, "seller": "AranGrant", "note": "Sold by resellers only on Google Flights." },
+  "0127HO2376": { "usd": 732, "people": 4, "seller": "Trip.com", "note": "Kiwi.com asks $783 for four, Expedia $2,540." },
   "HKG0123MU510": { "usd": 188, "people": 1, "seller": "Justfly" },
   "PVG0124HO1263": { "usd": 540, "people": 2, "seller": "Kiwi.com" },
   "0119HO2376": { "usd": 700, "people": 4, "seller": "Kiwi.com" },
@@ -50,9 +50,10 @@
   "Sc0202g": { "usd": 6527, "seller": "Cathay Pacific" }
  },
  "options": [
-  { "key": "seattle_eva", "name": "Our pick with Seattle home on EVA", "trip": "S162~0127HO2376_Nh22m~HKG0123MU510~0127HO2376_Yh01210203~0127HO2376" },
-  { "key": "both_eva_one_ticket", "name": "Our pick with EVA home for both and New York on one ticket out", "trip": "S162~0127HO2376_Nv0122CA7360CA984CA1603y0201BR870BR32~0127HO2376_Yh01210203~0127HO2376" },
-  { "key": "seattle_korean", "name": "Our pick with Seattle on Korean Air", "trip": "Sk22g~0127HO2376_Nh22m~HKG0123MU510~0127HO2376_Yh01210203~0127HO2376" },
-  { "key": "both_korean", "name": "Our pick with Seattle and New York on Korean Air", "trip": "Sk22g~0127HO2376_Nk21g~0127HO2376_Yh01210203~0127HO2376" }
+  { "key": "sydney_later", "name": "Our pick with Sydney on Jan 23 to Feb 5", "trip": "Sk22g~0127HO2376_Nk21g~0127HO2376_Yh01230205~0127HO2376" },
+  { "key": "previous_pick", "name": "Previous pick, with daytime departures", "trip": "S166~0127HO2376_Nh22m~HKG0123MU510~0127HO2376_Yh01210203~0127HO2376" },
+  { "key": "seattle_eva", "name": "Previous pick with Seattle home on EVA", "trip": "S162~0127HO2376_Nh22m~HKG0123MU510~0127HO2376_Yh01210203~0127HO2376" },
+  { "key": "both_eva_one_ticket", "name": "Previous pick with EVA home for both and New York on one ticket out", "trip": "S162~0127HO2376_Nv0122UA2238CA984CA1603y0201BR870BR32~0127HO2376_Yh01210203~0127HO2376" },
+  { "key": "seattle_korean", "name": "Previous pick with Seattle on Korean Air", "trip": "Sk22g~0127HO2376_Nh22m~HKG0123MU510~0127HO2376_Yh01210203~0127HO2376" }
  ]
 }

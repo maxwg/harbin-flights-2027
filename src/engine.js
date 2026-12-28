@@ -135,14 +135,16 @@ function route(n, s, y) {
     start: Math.min(...all.map(p => p.start)), end: Math.max(...all.map(p => p.t.legs[p.t.legs.length - 1]).map(l => day(l.dep))),
   };
 }
-const score = (r, o) => r.cash + o.rate * (r.hours - (1 - o.syd) * r.y.hrs * r.y.pax);
+// The train from Beijing is comfortable, so the ranking counts it as o.ease hours shorter. The hours shown are always the real ones.
+const felt = (p, o) => p.hrs - (p.k && p.k.rail ? o.ease : 0);
+const score = (r, o) => r.cash + o.rate * (felt(r.n, o) + felt(r.s, o) + o.syd * felt(r.y, o) * r.y.pax);
 
 const stayed = p => p.stays.reduce((a, s) => a + s[2] - s[1], 0);
 
 function rank(plans, o) {
   const nights = (p, c) => bits(p.mask[c] || 0) + bits(p.mask[c + '+'] || 0);
   // Cost of one traveller's plan: cash, hours, US leave and a rough price for each night's room.
-  const w = p => (o.fees ? cost(p) : p.cash) * o.wCash + o.rate * (p.who === 'SYD' ? o.syd : 1) * p.hrs * p.pax + (p.who === 'SYD' ? 0 : o.wPto * p.pto) + (p.who === 'NYC' ? o.wSouth * Math.abs(p.south - 4) : 0) + o.wNight * stayed(p) * p.pax;
+  const w = p => (o.fees ? cost(p) : p.cash) * o.wCash + o.rate * (p.who === 'SYD' ? o.syd : 1) * felt(p, o) * p.pax + (p.who === 'SYD' ? 0 : o.wPto * p.pto) + (p.who === 'NYC' ? o.wSouth * Math.abs(p.south - 4) : 0) + o.wNight * stayed(p) * p.pax;
   const CITIES = ['HRB', 'SZX', 'PEK', 'PVG', 'ICN'].flatMap(c => [c, c + '+']); const num = new Map(), kinds = new Map(), code = k => { if (!num.has(k)) num.set(k, num.size); return num.get(k); };
   // Only the cheapest plan matters among those with the same nights, domestic flights and exit.
   // New York's exit only matters when filtering for that city.
@@ -317,7 +319,7 @@ function hopSwaps(r, hop, hops, byId, o) {
 
 // order: 'harbin' visits Harbin first, 'south' visits it last, 'any' allows both.
 // syd: an hour of Sydney's travel counts for less, since short trips matter most from the US.
-const DEFAULTS = { rate: 50, syd: .4, wCash: 1, fees: true, pto: 8, min: 2, together: 2, more: 3, wTog: 50, wPto: 100, wSouth: 150, wNight: 40, wSplit: 150, south: 3, southMax: 9, extra: 'any', order: 'any', from: '', to: '', leg: 26 };
+const DEFAULTS = { rate: 50, syd: .4, ease: 2, wCash: 1, fees: true, pto: 8, min: 2, together: 2, more: 3, wTog: 50, wPto: 100, wSouth: 150, wNight: 40, wSplit: 150, south: 3, southMax: 9, extra: 'any', order: 'any', from: '', to: '', leg: 26 };
 
 // The suggested trips, and the best trip for each day New York can leave. All are Harbin first, except the 'south' pick. The build runs this
 // once and stores the result, so the page only repeats it when the value of time changes.
@@ -328,16 +330,14 @@ function suggest(plans, rate) {
   const lean = { south: 4, southMax: 4, pto: 7, rate: rate / 2 }; // leans toward price: an hour counts half as much here
   // Shanghai stop: nobody leaves the US between 10 pm and 5 am, New York spends a night in Shanghai on the way and travels 46 hours at most in total.
   const easy = { ...plans, SEA: plans.SEA.filter(p => TESTS.leave(p, 'day')), NYC: plans.NYC.filter(p => TESTS.leave(p, 'day') && p.hrs <= 46 && p.stays[0][0] === 'PVG') };
-  // Lower cost: the cheapest trip where Seattle leaves by day, New York takes 6 PTO days at most, leaves outside work hours, not at night, and never sleeps in a city on the way to Harbin.
-  const through = { ...plans, SEA: plans.SEA.filter(p => TESTS.leave(p, 'day')), NYC: plans.NYC.filter(p => TESTS.leave(p, 'day') && TESTS.leave(p, 'off') && p.hrs <= 52 && p.stays[0][0] === 'HRB') };
-  // The pick goes straight there: Seattle and New York leave by day and reach Harbin within 30 hours, with no night in a city on the way.
+  // The pick goes straight there: Seattle and New York reach Harbin within 30 hours, with no night in a city on the way. Everyone has 4 nights there and 9 together.
   const there = p => { const inn = p.t.legs[p.t.legs.length - 2]; return inn.min / 60 + (p.k ? (mins(p.k.arr) - mins(inn.arr)) / 60 : 0); };
-  const direct = p => TESTS.leave(p, 'day') && p.stays[0][0] === 'HRB' && there(p) <= 30;
-  const straight = { ...plans, SEA: plans.SEA.filter(direct), NYC: plans.NYC.filter(p => direct(p) && p.hrs <= 48) };
-  const pick = top({ ...lean, wNight: 0, together: 8, more: 4 }, straight) || top({});
+  const direct = p => p.stays[0][0] === 'HRB' && there(p) <= 30;
+  const straight = { ...plans, SEA: plans.SEA.filter(direct), NYC: plans.NYC.filter(direct) };
+  const pick = top({ ...lean, wNight: 0, min: 4, together: 9 }, straight) || top({});
   if (pick) by.set(leaves(pick), pick);
   const low = Math.min(...[...by.values()].map(r => r.pto));
-  const picks = [['best', pick], ['stop', top({ ...lean, together: 8 }, easy)], ['short', top({ ...lean, min: 2, together: 7, leg: 23, to: '2027-01-17' })], ['cash', top({ rate: .01, fees: false, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01, together: 8, pto: 6, more: 4 }, through) || top({ rate: .01, fees: false, wPto: 0, wSouth: 0, wNight: 0, wSplit: 0, wTog: .01 })], ['fast', top({ rate: 250 })], ['pto', top({ pto: low, wPto: 400 })], ['together', top({ wTog: 1e4 })], ['south', top({ order: 'south', southMax: 4, pto: 7, together: 6, rate: rate / 2 })]];
+  const picks = [['best', pick], ['stop', top({ ...lean, together: 8 }, easy)], ['short', top({ ...lean, min: 2, together: 7, leg: 23, to: '2027-01-17' })], ['fast', top({ rate: 250 })], ['pto', top({ pto: low, wPto: 400 })], ['together', top({ wTog: 1e4 })], ['south', top({ order: 'south', southMax: 4, pto: 7, together: 6, rate: rate / 2 })]];
   return { days: [...by.values()], picks: picks.filter(([k, r], i) => r && picks.findIndex(q => q[1] && q[1].id === r.id) === i && !(k === 'pto' && picks.some(q => q[0] !== k && q[1] && q[1].pto <= r.pto))) }; // "fewest" must beat every other suggestion
 }
 

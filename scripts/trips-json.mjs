@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const SITE = 'https://maxwg.github.io/harbin-flights-2027/';
 const WHO = { SEA: 'Seattle', NYC: 'New York', SYD: 'Sydney' };
 const CITY = { HRB: 'Harbin', SZX: 'Shenzhen and Guangzhou', PEK: 'Beijing', PVG: 'Shanghai', HKG: 'Hong Kong', MFM: 'Macau', ICN: 'Seoul', CAN: 'Guangzhou' };
-const NAMES = { best: 'Our pick', stop: 'Shanghai stop', short: 'Shorter trip', cash: 'Lower cost', fast: 'Fastest', pto: 'Fewest PTO days', together: 'Most together', south: 'Harbin last' };
+const NAMES = { best: 'Our pick', stop: 'Shanghai stop', short: 'Shorter trip', fast: 'Fastest', pto: 'Fewest PTO days', together: 'Most together', south: 'Harbin last' };
 const SOLD = { two: 'two one-way tickets, booked separately', one: 'one ticket', mixed: 'flights out and home on different airlines, usually two separate tickets' };
 const cents = n => Math.round(n * 100) / 100;
 
@@ -53,7 +53,7 @@ export function writeTrips(db, plans, picks, checks, E) {
     site: SITE, all_fares_url: `${SITE}reconciled-data.json`, version: db.meta.version, currency: 'USD', fares_checked_on: checks.checked_on,
     group: { people: 4, from: { Seattle: 1, 'New York': 1, Sydney: 2 } },
     how_to_read: [
-      'The first trip is the current top pick. "suggested": false marks cheaper versions of it that are still being considered.',
+      'The first trip is the current top pick. "suggested": false marks other versions that are still being considered.',
       'Prices are totals for the people named beside them, not per person. Trip totals cover all four and leave out hotels, meals and visas.',
       'listed_total_usd is what the site shows. total_at_latest_check_usd swaps in the newest price found for each confirmed fare.',
       'latest_check.confirmed: false means the fare could not be confirmed, so check it before relying on that trip.',

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const E = new Function(read('src/engine.js') + ';return {buildPlans,trim,rank,swaps,covered,together,shown,ptoDays,southDays,wordBase,LAST_ICE,ticketUrl,legUrl,night,day,iso,bits,DEFAULTS,GOOD,suggest,way,flown,area,fareInfo,pairs,legSwaps,hopSwaps,narrow,SORTS}')();
+const E = new Function(read('src/engine.js') + ';return {buildPlans,trim,rank,swaps,covered,together,shown,ptoDays,southDays,wordBase,LAST_ICE,ticketUrl,legUrl,night,day,iso,bits,DEFAULTS,GOOD,suggest,way,flown,area,fareInfo,pairs,legSwaps,hopSwaps,narrow,SORTS,score}')();
 const db = JSON.parse(read('reconciled-data.json')), full = E.buildPlans(db);
 const plans = Object.fromEntries(Object.entries(full).map(([k, v]) => [k, E.trim(v)]));
 const routes = E.rank(plans, { ...E.DEFAULTS, pto: 9, limit: 1e6 });
@@ -224,24 +224,32 @@ test('extra pairs of one-ways add up, have their own ids and stay out of the ran
 });
 test('the Shanghai trip leaves the US at a sensible hour, keeps New York under 46 hours, and has everyone in Harbin together', () => {
   const s = E.suggest(plans, E.DEFAULTS.rate).picks, r = s.find(([k]) => k === 'stop')[1], w = s.find(([k]) => k === 'short')[1];
-  assert.equal(r.cash, 4990); assert.deepEqual(r.all.map(p => p.t.id), ['Sd22k', 'Nc22m', 'Y97']);
+  assert.equal(r.cash, 5019); assert.deepEqual(r.all.map(p => p.t.id), ['Sd22k', 'Nc22m', 'Y97']);
   for (const p of [r.n, r.s]) { const t = p.t.legs[0].dep.slice(11); assert.ok(t >= '05:00' && t < '22:00'); assert.equal(p.k, r.n.k); }
   assert.ok(r.n.hrs <= 46 && r.together >= 8 && r.y.t.legs[0].arr < r.n.k.arr);
   assert.ok(w.n.t.legs[0].dep < '2027-01-18' && w.pto <= 4 && w.cash < r.cash);
 });
 test('the pick has no night on the way for Seattle or New York', () => {
   const s = E.suggest(plans, E.DEFAULTS.rate).picks, r = s[0][1];
-  assert.equal(s[0][0], 'best'); assert.equal(r.cash, 5009); assert.deepEqual(r.all.map(p => p.t.id), ['S166', 'Nh22m', 'Yh01210203']); assert.ok(r.together >= 8 && r.pto <= 7 && r.n.hrs <= 48);
+  assert.equal(s[0][0], 'best'); assert.equal(r.cash, 4374); assert.deepEqual(r.all.map(p => p.t.id), ['Sk22g', 'Nk21g', 'Yh01210203']); assert.ok(r.together >= 9 && r.pto <= 7);
+  for (const p of r.all) { const h = p.stays.find(q => q[0] === 'HRB'); assert.ok(h[2] - h[1] >= 4); }
   for (const p of [r.n, r.s]) {
     const legs = p.t.legs, land = p.k ? p.k.arr : legs[legs.length - 2].arr, zone = p === r.n ? 13 : 16;
     assert.equal(p.stays[0][0], 'HRB'); assert.ok((Date.parse(land) - Date.parse(legs[0].dep)) / 36e5 - zone <= 30);
   }
 });
-test('the lower cost trip takes New York straight through to Harbin', () => {
-  const s = E.suggest(plans, E.DEFAULTS.rate).picks, r = s.find(([k]) => k === 'cash')[1], out = r.n.t.legs[0];
-  assert.equal(r.cash, 4480); assert.ok(r.n.stays.every(q => q[0] !== 'PEK') && r.n.stays[0][0] === 'HRB');
-  assert.equal(out.dep, '2027-01-22T18:30'); assert.ok(Date.parse(r.n.k.dep) - Date.parse(out.arr) >= 3 * 36e5 && Date.parse(r.n.k.dep) - Date.parse(out.arr) < 6 * 36e5);
-  assert.ok(r.together >= 8 && r.pto <= 6 && r.cash < s[0][1].cash);
+test('the pick is the cheapest suggestion, and no trip uses the flight out that is gone', () => {
+  const s = E.suggest(plans, E.DEFAULTS.rate).picks;
+  assert.ok(s.every(([k, r]) => k !== 'cash' && r.cash >= s[0][1].cash));
+  assert.ok(!db.tickets.some(t => t.legs[0].dep.startsWith('2027-01-22') && t.legs[0].segs.some(x => x[2] === 'HU730')));
+});
+test('the train counts as two hours shorter in the ranking, and the hours shown stay real', () => {
+  const r = E.suggest(plans, E.DEFAULTS.rate).picks.find(([k]) => k === 'together')[1], riders = r.all.filter(p => p.k?.rail);
+  assert.ok(riders.length > 0);
+  for (const p of riders) assert.ok(p.hrs + 1e-6 >= (p.t.legs.reduce((a, l) => a + l.min, 0) + p.k.min + p.m.min) / 60);
+  assert.equal(r.hours, r.all.reduce((a, p) => a + p.hrs * p.pax, 0));
+  const people = riders.reduce((a, p) => a + (p.who === 'SYD' ? E.DEFAULTS.syd * p.pax : 1), 0), gap = E.score(r, { ...E.DEFAULTS, ease: 0 }) - E.score(r, E.DEFAULTS);
+  assert.ok(Math.abs(gap - E.DEFAULTS.rate * 2 * people) < 1e-6);
 });
 test('the ticket list ranks and filters as it says', () => {
   const r = E.suggest(plans, E.DEFAULTS.rate).picks[0][1];

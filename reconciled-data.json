@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "v33",
+  "version": "v34",
   "quotedAt": "2026-12-27",
   "currency": "USD",
   "aud": 1.5336,
@@ -8,7 +8,7 @@
   "cny": "2027-02-06",
   "updated": "2026-12-27T12:00:00-08:00",
   "updatedLabel": "Dec 27, 2026",
-  "method": "Cost covers every ticket, the domestic flights or trains, and trains to the departure airport. Hotels are not included. Best overall is cost, plus $50 for each hour of each person’s travel (or the rate you choose), plus $100 for each PTO day for New York and Seattle, plus $40 a person for each night’s room, plus $150 when Seattle or Sydney flies south separately from New York, less $50 for each night all four are together. Sydney’s hours count at 40% of that, because short trips matter most for Seattle and New York. Our pick goes straight to Harbin and leans toward price and time together: it counts an hour at half that rate, leaves out hotel rooms, and needs at least 8 nights together, 3 nights in Harbin and about 4 days across Shenzhen and Guangzhou. Seattle and New York leave between 5 am and 10 pm and reach Harbin within 30 hours, without a night in another city, and New York travels 48 hours at most in total. Shanghai stop uses the same half rate, 8 nights together and daytime departures, but counts hotel rooms, and New York spends a night in Shanghai on the way and travels 46 hours at most in total. Lower cost is the cheapest trip where New York leaves after work on a Friday or on a weekend, goes on to Harbin without a night on the way, travels 52 hours at most in total and takes 6 PTO days at most, with 8 nights together and Seattle leaving by day. Seattle and New York journeys over 26 hours each way are left out unless you raise that limit, and so are Sydney journeys over 23. New York always shares its city, every night, with Seattle or Sydney, and its domestic flights too, unless a flight only connects to its long one the same day. That wait counts as travel time. Shenzhen and Guangzhou count as one stop. A day there is 12 daytime hours (9 am to 9 pm), after landing and before leaving for the airport, and best overall adds $150 for each day New York’s stay differs from four. Trains between the two cost about $11 a person each way. Flying home from Hong Kong adds about 1 hour and $24, and from Macau about 1.5 hours and $33 for the ferry; these are estimates. PTO counts US weekdays away, except Jan 1 and Feb 15. Seattle also has Jan 18 off. New York gets either Jan 18 or Jan 22 off, not both. Checked bag fees we know of, such as US$90 on Air Canada's cheapest fare, count in the ranking but not in the price shown. Harbin-last trips visit Shenzhen and Guangzhou first, then fly north, under the same rules, except that New York may take the short flight from Harbin to Beijing alone on the day it flies home. Domestic fares are the price per person when booking four seats from Harbin, or two seats to Harbin. They are the lowest price Google Flights lists, usually from Trip.com or Kiwi.com; on Dec 27 Expedia asked $2,540 for four Harbin to Shenzhen seats that cost $702 on Kiwi.com and $732 on Trip.com. Fares are Google Flights and Expedia prices in US dollars from Dec 25 to 27 and change often. Expedia fares are pairs of one-way tickets, booked separately, and are marked on each card. Australian dollars use US$1 = A$1.53, the rate on Dec 26."
+  "method": "Cost covers every ticket, the domestic flights or trains, and trains to the departure airport. Hotels are not included. Best overall is cost, plus $50 for each hour of each person’s travel (or the rate you choose), plus $100 for each PTO day for New York and Seattle, plus $40 a person for each night’s room, plus $150 when Seattle or Sydney flies south separately from New York, less $50 for each night all four are together. Sydney’s hours count at 40% of that, because short trips matter most for Seattle and New York. The train from Beijing to Harbin counts as 2 hours shorter than it is, because it is comfortable. The hours shown are the real ones. Our pick goes straight to Harbin and leans toward price and time together: it counts an hour at half that rate, leaves out hotel rooms, and needs at least 9 nights together, 4 nights in Harbin and about 4 days across Shenzhen and Guangzhou. Seattle and New York reach Harbin within 30 hours, without a night in another city. Shanghai stop uses the same half rate, 8 nights together and daytime departures, but counts hotel rooms, and New York spends a night in Shanghai on the way and travels 46 hours at most in total. Seattle and New York journeys over 26 hours each way are left out unless you raise that limit, and so are Sydney journeys over 23. New York always shares its city, every night, with Seattle or Sydney, and its domestic flights too, unless a flight only connects to its long one the same day. That wait counts as travel time. Shenzhen and Guangzhou count as one stop. A day there is 12 daytime hours (9 am to 9 pm), after landing and before leaving for the airport, and best overall adds $150 for each day New York’s stay differs from four. Trains between the two cost about $11 a person each way. Flying home from Hong Kong adds about 1 hour and $24, and from Macau about 1.5 hours and $33 for the ferry; these are estimates. PTO counts US weekdays away, except Jan 1 and Feb 15. Seattle also has Jan 18 off. New York gets either Jan 18 or Jan 22 off, not both. Checked bag fees we know of, such as US$90 on Air Canada's cheapest fare, count in the ranking but not in the price shown. Harbin-last trips visit Shenzhen and Guangzhou first, then fly north, under the same rules, except that New York may take the short flight from Harbin to Beijing alone on the day it flies home. Domestic fares are the price per person when booking four seats from Harbin, or two seats to Harbin. They are the lowest price Google Flights lists, usually from Trip.com or Kiwi.com; on Dec 27 Expedia asked $2,540 for four Harbin to Shenzhen seats that cost $732 on Trip.com and $783 on Kiwi.com. Fares are Google Flights and Expedia prices in US dollars from Dec 25 to 27 and change often. Expedia fares are pairs of one-way tickets, booked separately, and are marked on each card. Australian dollars use US$1 = A$1.53, the rate on Dec 26."
  },
  "exits": {
   "SZX": {
@@ -14216,7 +14216,7 @@
    "id": "S162",
    "who": "SEA",
    "pax": 1,
-   "price": 1055,
+   "price": 1053,
    "enter": "HRB",
    "exit": "HKG",
    "legs": [
@@ -24464,7 +24464,7 @@
    "id": "Y74",
    "who": "SYD",
    "pax": 2,
-   "price": 1725,
+   "price": 1715,
    "enter": "PEK",
    "exit": "HKG",
    "legs": [
@@ -25209,7 +25209,7 @@
    "id": "Y91",
    "who": "SYD",
    "pax": 2,
-   "price": 1956,
+   "price": 2301,
    "enter": "HRB",
    "exit": "CAN",
    "legs": [
@@ -25674,7 +25674,7 @@
    "id": "Y102",
    "who": "SYD",
    "pax": 2,
-   "price": 1913,
+   "price": 1824,
    "enter": "HRB",
    "exit": "CAN",
    "legs": [
@@ -25708,7 +25708,7 @@
      "min": 565
     }
    ],
-   "quoted": "2026-12-26"
+   "quoted": "2026-12-27"
   },
   {
    "id": "Y103",
@@ -31310,153 +31310,6 @@
    "quoted": "2026-12-26"
   },
   {
-   "id": "Nx0122B6918y0130CI910",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1239,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "BOS",
-       "B6918"
-      ],
-      [
-       "BOS",
-       "PEK",
-       "HU730"
-      ]
-     ],
-     "dep": "2027-01-22T18:30",
-     "arr": "2027-01-24T04:30",
-     "min": 1260
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "CI910"
-      ],
-      [
-       "TPE",
-       "JFK",
-       "CI12"
-      ]
-     ],
-     "dep": "2027-01-30T14:05",
-     "arr": "2027-01-30T19:20",
-     "min": 1095
-    }
-   ],
-   "split": [
-    636,
-    603
-   ],
-   "quoted": "2026-12-27"
-  },
-  {
-   "id": "Nx0122B6918y0131CI910",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1216,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "BOS",
-       "B6918"
-      ],
-      [
-       "BOS",
-       "PEK",
-       "HU730"
-      ]
-     ],
-     "dep": "2027-01-22T18:30",
-     "arr": "2027-01-24T04:30",
-     "min": 1260
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "CI910"
-      ],
-      [
-       "TPE",
-       "JFK",
-       "CI12"
-      ]
-     ],
-     "dep": "2027-01-31T14:05",
-     "arr": "2027-01-31T19:20",
-     "min": 1095
-    }
-   ],
-   "split": [
-    636,
-    580
-   ],
-   "quoted": "2026-12-27"
-  },
-  {
-   "id": "Nx0122B6918y0203BR870",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1239,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "BOS",
-       "B6918"
-      ],
-      [
-       "BOS",
-       "PEK",
-       "HU730"
-      ]
-     ],
-     "dep": "2027-01-22T18:30",
-     "arr": "2027-01-24T04:30",
-     "min": 1260
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "BR870"
-      ],
-      [
-       "TPE",
-       "JFK",
-       "BR32"
-      ]
-     ],
-     "dep": "2027-02-03T15:30",
-     "arr": "2027-02-03T21:05",
-     "min": 1115
-    }
-   ],
-   "split": [
-    636,
-    603
-   ],
-   "quoted": "2026-12-27"
-  },
-  {
    "id": "Nx0123KE82y0201BR870",
    "who": "NYC",
    "pax": 1,
@@ -32454,7 +32307,7 @@
    "id": "Yh01210203",
    "who": "SYD",
    "pax": 2,
-   "price": 1537,
+   "price": 1509,
    "enter": "HRB",
    "exit": "SZX",
    "legs": [
@@ -32544,7 +32397,7 @@
    "id": "Yh01230205",
    "who": "SYD",
    "pax": 2,
-   "price": 1417,
+   "price": 1392,
    "enter": "HRB",
    "exit": "SZX",
    "legs": [
@@ -33387,7 +33240,7 @@
    "id": "Rs24h",
    "who": "SEA",
    "pax": 1,
-   "price": 884,
+   "price": 864,
    "enter": "CAN",
    "exit": "HRB",
    "legs": [
@@ -33567,7 +33420,7 @@
    "id": "Rn24h",
    "who": "NYC",
    "pax": 1,
-   "price": 1495,
+   "price": 1444,
    "enter": "CAN",
    "exit": "HRB",
    "legs": [
@@ -33606,7 +33459,7 @@
      "min": 1080
     }
    ],
-   "quoted": "2026-12-26"
+   "quoted": "2026-12-27"
   },
   {
    "id": "Ry27p",
@@ -34045,7 +33898,7 @@
    "id": "Sk22g",
    "who": "SEA",
    "pax": 1,
-   "price": 884,
+   "price": 864,
    "enter": "HRB",
    "exit": "CAN",
    "legs": [
@@ -34265,7 +34118,7 @@
    "id": "Nk21g",
    "who": "NYC",
    "pax": 1,
-   "price": 1245,
+   "price": 1203,
    "enter": "HRB",
    "exit": "CAN",
    "legs": [
@@ -34485,378 +34338,6 @@
     }
    ],
    "quoted": "2026-12-26"
-  },
-  {
-   "id": "Nv0122B6918HU730y0131BR870BR32",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1227,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "BOS",
-       "B6918"
-      ],
-      [
-       "BOS",
-       "PEK",
-       "HU730"
-      ]
-     ],
-     "dep": "2027-01-22T18:30",
-     "arr": "2027-01-24T04:30",
-     "min": 1260
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "BR870"
-      ],
-      [
-       "TPE",
-       "JFK",
-       "BR32"
-      ]
-     ],
-     "dep": "2027-01-31T15:30",
-     "arr": "2027-01-31T21:05",
-     "min": 1115
-    }
-   ],
-   "split": [
-    636,
-    591
-   ],
-   "quoted": "2026-12-27"
-  },
-  {
-   "id": "Nv0122B6918HU730y0131AC8AC548",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1314,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "BOS",
-       "B6918"
-      ],
-      [
-       "BOS",
-       "PEK",
-       "HU730"
-      ]
-     ],
-     "dep": "2027-01-22T18:30",
-     "arr": "2027-01-24T04:30",
-     "min": 1260
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "YVR",
-       "AC8"
-      ],
-      [
-       "YVR",
-       "EWR",
-       "AC548"
-      ]
-     ],
-     "dep": "2027-01-31T10:45",
-     "arr": "2027-01-31T16:49",
-     "min": 1144
-    }
-   ],
-   "split": [
-    636,
-    678
-   ],
-   "quoted": "2026-12-27"
-  },
-  {
-   "id": "Nv0122B6918HU730y0131CX830",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1824,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "BOS",
-       "B6918"
-      ],
-      [
-       "BOS",
-       "PEK",
-       "HU730"
-      ]
-     ],
-     "dep": "2027-01-22T18:30",
-     "arr": "2027-01-24T04:30",
-     "min": 1260
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "JFK",
-       "CX830"
-      ]
-     ],
-     "dep": "2027-01-31T09:30",
-     "arr": "2027-01-31T12:00",
-     "min": 930
-    }
-   ],
-   "split": [
-    636,
-    1188
-   ],
-   "quoted": "2026-12-27"
-  },
-  {
-   "id": "Nv0122B6918HU730y0131CX840",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1824,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "BOS",
-       "B6918"
-      ],
-      [
-       "BOS",
-       "PEK",
-       "HU730"
-      ]
-     ],
-     "dep": "2027-01-22T18:30",
-     "arr": "2027-01-24T04:30",
-     "min": 1260
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "JFK",
-       "CX840"
-      ]
-     ],
-     "dep": "2027-01-31T16:35",
-     "arr": "2027-01-31T19:05",
-     "min": 930
-    }
-   ],
-   "split": [
-    636,
-    1188
-   ],
-   "quoted": "2026-12-27"
-  },
-  {
-   "id": "Nv0122B6918HU730y0201BR870BR32",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1227,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "BOS",
-       "B6918"
-      ],
-      [
-       "BOS",
-       "PEK",
-       "HU730"
-      ]
-     ],
-     "dep": "2027-01-22T18:30",
-     "arr": "2027-01-24T04:30",
-     "min": 1260
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "TPE",
-       "BR870"
-      ],
-      [
-       "TPE",
-       "JFK",
-       "BR32"
-      ]
-     ],
-     "dep": "2027-02-01T15:30",
-     "arr": "2027-02-01T21:05",
-     "min": 1115
-    }
-   ],
-   "split": [
-    636,
-    591
-   ],
-   "quoted": "2026-12-27"
-  },
-  {
-   "id": "Nv0122B6918HU730y0201AC8AC548",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1413,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "BOS",
-       "B6918"
-      ],
-      [
-       "BOS",
-       "PEK",
-       "HU730"
-      ]
-     ],
-     "dep": "2027-01-22T18:30",
-     "arr": "2027-01-24T04:30",
-     "min": 1260
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "YVR",
-       "AC8"
-      ],
-      [
-       "YVR",
-       "EWR",
-       "AC548"
-      ]
-     ],
-     "dep": "2027-02-01T10:45",
-     "arr": "2027-02-01T16:49",
-     "min": 1144
-    }
-   ],
-   "split": [
-    636,
-    777
-   ],
-   "quoted": "2026-12-27"
-  },
-  {
-   "id": "Nv0122B6918HU730y0201CX830",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1774,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "BOS",
-       "B6918"
-      ],
-      [
-       "BOS",
-       "PEK",
-       "HU730"
-      ]
-     ],
-     "dep": "2027-01-22T18:30",
-     "arr": "2027-01-24T04:30",
-     "min": 1260
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "JFK",
-       "CX830"
-      ]
-     ],
-     "dep": "2027-02-01T09:30",
-     "arr": "2027-02-01T12:00",
-     "min": 930
-    }
-   ],
-   "split": [
-    636,
-    1138
-   ],
-   "quoted": "2026-12-27"
-  },
-  {
-   "id": "Nv0122B6918HU730y0201CX840",
-   "who": "NYC",
-   "pax": 1,
-   "price": 1774,
-   "enter": "PEK",
-   "exit": "HKG",
-   "legs": [
-    {
-     "segs": [
-      [
-       "JFK",
-       "BOS",
-       "B6918"
-      ],
-      [
-       "BOS",
-       "PEK",
-       "HU730"
-      ]
-     ],
-     "dep": "2027-01-22T18:30",
-     "arr": "2027-01-24T04:30",
-     "min": 1260
-    },
-    {
-     "segs": [
-      [
-       "HKG",
-       "JFK",
-       "CX840"
-      ]
-     ],
-     "dep": "2027-02-01T16:35",
-     "arr": "2027-02-01T19:05",
-     "min": 930
-    }
-   ],
-   "split": [
-    636,
-    1138
-   ],
-   "quoted": "2026-12-27"
   },
   {
    "id": "Nv0122UA648UA888y0131CI910CI12",
@@ -36911,10 +36392,10 @@
    "quoted": "2026-12-27"
   },
   {
-   "id": "Nv0122CA7360CA984CA1603y0201BR870BR32",
+   "id": "Nv0122UA2238CA984CA1603y0201BR870BR32",
    "who": "NYC",
    "pax": 1,
-   "price": 1306,
+   "price": 1216,
    "enter": "HRB",
    "exit": "HKG",
    "legs": [
@@ -36923,7 +36404,7 @@
       [
        "EWR",
        "LAX",
-       "CA7360"
+       "UA2238"
       ],
       [
        "LAX",
@@ -36959,7 +36440,7 @@
     }
    ],
    "split": [
-    715,
+    625,
     591
    ],
    "quoted": "2026-12-27"
@@ -37019,10 +36500,10 @@
    "quoted": "2026-12-27"
   },
   {
-   "id": "Nv0122CA7360CA984CA1603y0202BR870BR32",
+   "id": "Nv0122UA2238CA984CA1603y0202BR870BR32",
    "who": "NYC",
    "pax": 1,
-   "price": 1306,
+   "price": 1216,
    "enter": "HRB",
    "exit": "HKG",
    "legs": [
@@ -37031,7 +36512,7 @@
       [
        "EWR",
        "LAX",
-       "CA7360"
+       "UA2238"
       ],
       [
        "LAX",
@@ -37067,7 +36548,7 @@
     }
    ],
    "split": [
-    715,
+    625,
     591
    ],
    "quoted": "2026-12-27"
@@ -37127,10 +36608,10 @@
    "quoted": "2026-12-27"
   },
   {
-   "id": "Nv0122CA7360CA984CA1603y0131BR870BR32",
+   "id": "Nv0122UA2238CA984CA1603y0131BR870BR32",
    "who": "NYC",
    "pax": 1,
-   "price": 1306,
+   "price": 1216,
    "enter": "HRB",
    "exit": "HKG",
    "legs": [
@@ -37139,7 +36620,7 @@
       [
        "EWR",
        "LAX",
-       "CA7360"
+       "UA2238"
       ],
       [
        "LAX",
@@ -37175,7 +36656,7 @@
     }
    ],
    "split": [
-    715,
+    625,
     591
    ],
    "quoted": "2026-12-27"
@@ -37235,10 +36716,10 @@
    "quoted": "2026-12-27"
   },
   {
-   "id": "Nv0122CA7360CA984CA1603y0131CI910CI12",
+   "id": "Nv0122UA2238CA984CA1603y0131CI910CI12",
    "who": "NYC",
    "pax": 1,
-   "price": 1295,
+   "price": 1205,
    "enter": "HRB",
    "exit": "HKG",
    "legs": [
@@ -37247,7 +36728,7 @@
       [
        "EWR",
        "LAX",
-       "CA7360"
+       "UA2238"
       ],
       [
        "LAX",
@@ -37283,7 +36764,7 @@
     }
    ],
    "split": [
-    715,
+    625,
     580
    ],
    "quoted": "2026-12-27"
@@ -37343,10 +36824,10 @@
    "quoted": "2026-12-27"
   },
   {
-   "id": "Nv0122CA7360CA984CA1603y0201CX830",
+   "id": "Nv0122UA2238CA984CA1603y0201CX830",
    "who": "NYC",
    "pax": 1,
-   "price": 1853,
+   "price": 1763,
    "enter": "HRB",
    "exit": "HKG",
    "legs": [
@@ -37355,7 +36836,7 @@
       [
        "EWR",
        "LAX",
-       "CA7360"
+       "UA2238"
       ],
       [
        "LAX",
@@ -37386,7 +36867,7 @@
     }
    ],
    "split": [
-    715,
+    625,
     1138
    ],
    "quoted": "2026-12-27"
@@ -37747,10 +37228,10 @@
    "quoted": "2026-12-27"
   },
   {
-   "id": "Nv0122CA7360CA984CA1603y0201PR319PR126",
+   "id": "Nv0122UA2238CA984CA1603y0201PR319PR126",
    "who": "NYC",
    "pax": 1,
-   "price": 1274,
+   "price": 1184,
    "enter": "HRB",
    "exit": "HKG",
    "legs": [
@@ -37759,7 +37240,7 @@
       [
        "EWR",
        "LAX",
-       "CA7360"
+       "UA2238"
       ],
       [
        "LAX",
@@ -37795,7 +37276,7 @@
     }
    ],
    "split": [
-    715,
+    625,
     559
    ],
    "quoted": "2026-12-27"
@@ -38686,7 +38167,7 @@
    "dep": "2027-01-24T07:55",
    "arr": "2027-01-24T09:50",
    "min": 115,
-   "quoted": "2026-12-26"
+   "quoted": "2026-12-27"
   },
   {
    "id": "PEK0124G",
@@ -39229,7 +38710,7 @@
    "to": "SZX",
    "price": 702,
    "pax": 4,
-   "pp": 175.5,
+   "pp": 183,
    "segs": [
     [
      "HRB",
@@ -39248,7 +38729,7 @@
    "to": "SZX",
    "price": 763,
    "pax": 4,
-   "pp": 190.75,
+   "pp": 199,
    "segs": [
     [
      "HRB",
@@ -39856,7 +39337,7 @@
    "to": "PEK",
    "price": 211,
    "pax": 2,
-   "pp": 105.5,
+   "pp": 97,
    "segs": [
     [
      "HRB",
@@ -40027,7 +39508,7 @@
    "to": "HRB",
    "price": 556,
    "pax": 2,
-   "pp": 278,
+   "pp": 290,
    "segs": [
     [
      "PVG",
@@ -40046,7 +39527,7 @@
    "to": "HRB",
    "price": 541,
    "pax": 2,
-   "pp": 270.5,
+   "pp": 270,
    "segs": [
     [
      "PVG",
@@ -40194,7 +39675,7 @@
    "dep": "2027-01-23T17:40",
    "arr": "2027-01-24T00:35",
    "min": 415,
-   "pp": 200,
+   "pp": 188,
    "quoted": "2026-12-27"
   },
   {
@@ -40308,7 +39789,6 @@
   "NYC:BR870+BR32@2027-02-02": 591,
   "NYC:UA353+UA771@2027-01-21": 519,
   "NYC:BR802+BR32@2027-02-02": 608,
-  "NYC:B6918+HU730@2027-01-22": 636,
   "NYC:BR870+BR32@2027-02-03": 603,
   "NYC:KE82+KE863@2027-01-23": 578,
   "NYC:BR870+BR32@2027-02-04": 603,
@@ -40371,7 +39851,7 @@
   "SYD:CZ602+CZ5301@2027-01-23": 706,
   "NYC:CX831+CX302@2027-01-22": 592,
   "NYC:CX844@2027-02-01": 1138,
-  "NYC:CA7360+CA984+CA1603@2027-01-22": 715,
+  "NYC:UA2238+CA984+CA1603@2027-01-22": 625,
   "NYC:UA2692+UA198+HO1139@2027-01-22": 845,
   "SYD:HO1670+HO1139@2027-01-21": 625,
   "SYD:TR101+TR40@2027-02-01": 1234,
