@@ -199,7 +199,7 @@ const opts = () => { const s = $('f-sort').value, rate = +$('f-rate').value, [fr
 
 const inHarbin = p => { const h = p.stays.find(q => q[0] === 'HRB'); return nn(h[2] - h[1]); };
 const usHours = r => r.n.hrs + r.s.hrs;
-const PICK = { best: ['Our pick', r => r.n.stays[0][0] === 'HRB' ? `Straight to Harbin, ${r.pto} PTO days` : `${nn(r.together)} together, ${r.pto} PTO days`], stop: ['Shanghai stop', r => `${nn(r.together)} together, ${r.pto} PTO days`], short: ['Shorter trip', r => `${nn(r.together)} together, ${r.pto} PTO days`], fast: ['Fastest', r => `New York ${hm(r.n.hrs)} in total`], pto: ['Fewest PTO days', r => `${nn(r.together)} together, ${r.pto} PTO days`], together: ['Most together', r => nn(r.together)], south: ['Harbin last', r => `${inHarbin(r.n)} there, ${r.pto} PTO days`] };
+const PICK = { best: ['Our pick', r => `${r.all.every(p => p.k?.rail) ? 'Train from Beijing' : nn(r.together) + ' together'}, ${r.pto} PTO days`], straight: ['Straight there', r => `${nn(r.together)} together, ${r.pto} PTO days`], stop: ['Shanghai stop', r => `${nn(r.together)} together, ${r.pto} PTO days`], short: ['Shorter trip', r => `${nn(r.together)} together, ${r.pto} PTO days`], fast: ['Fastest', r => `New York ${hm(r.n.hrs)} in total`], pto: ['Fewest PTO days', r => `${nn(r.together)} together, ${r.pto} PTO days`], together: ['Most together', r => nn(r.together)], south: ['Harbin last', r => `${inHarbin(r.n)} there, ${r.pto} PTO days`] };
 let days = [], metric = 'cash';
 function makePicks() {
   const rate = +$('f-rate').value, s = rate === DEFAULTS.rate ? { days: db.start.days.map(fromId), picks: db.start.picks.map(([k, id]) => [k, fromId(id)]) } : suggest(plans(), rate);

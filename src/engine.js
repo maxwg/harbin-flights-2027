@@ -330,14 +330,18 @@ function suggest(plans, rate) {
   const lean = { south: 4, southMax: 4, pto: 7, rate: rate / 2 }; // leans toward price: an hour counts half as much here
   // Shanghai stop: nobody leaves the US between 10 pm and 5 am, New York spends a night in Shanghai on the way and travels 46 hours at most in total.
   const easy = { ...plans, SEA: plans.SEA.filter(p => TESTS.leave(p, 'day')), NYC: plans.NYC.filter(p => TESTS.leave(p, 'day') && p.hrs <= 46 && p.stays[0][0] === 'PVG') };
-  // The pick goes straight there: Seattle and New York reach Harbin within 30 hours, with no night in a city on the way. Everyone has 4 nights there and 9 together.
+  // The pick: everyone takes the same train from Beijing, and Seattle and New York leave by day and land in Beijing on the same flight. Everyone has 4 nights in Harbin and 10 together.
+  const rail = p => p.k && p.k.rail, byDay = p => rail(p) && TESTS.leave(p, 'day');
+  const via = p => { const l = p.t.legs[0]; return l.segs[l.segs.length - 1][2] + l.arr; }, us = { SEA: plans.SEA.filter(byDay), NYC: plans.NYC.filter(byDay) }, SYD = plans.SYD.filter(rail);
+  const same = [...new Set(us.NYC.map(via))].filter(k => us.SEA.some(p => via(p) === k)).map(k => top({ ...lean, wNight: 0, min: 4, together: 10 }, { SEA: us.SEA.filter(p => via(p) === k), NYC: us.NYC.filter(p => via(p) === k), SYD }));
+  const pick = same.filter(Boolean).sort((a, b) => a.cash - b.cash)[0] || top({});
+  // Straight there: Seattle and New York reach Harbin within 30 hours, with no night in a city on the way. Everyone has 4 nights there and 9 together.
   const there = p => { const inn = p.t.legs[p.t.legs.length - 2]; return inn.min / 60 + (p.k ? (mins(p.k.arr) - mins(inn.arr)) / 60 : 0); };
   const direct = p => p.stays[0][0] === 'HRB' && there(p) <= 30;
   const straight = { ...plans, SEA: plans.SEA.filter(direct), NYC: plans.NYC.filter(direct) };
-  const pick = top({ ...lean, wNight: 0, min: 4, together: 9 }, straight) || top({});
   if (pick) by.set(leaves(pick), pick);
   const low = Math.min(...[...by.values()].map(r => r.pto));
-  const picks = [['best', pick], ['stop', top({ ...lean, together: 8 }, easy)], ['short', top({ ...lean, min: 2, together: 7, leg: 23, to: '2027-01-17' })], ['fast', top({ rate: 250 })], ['pto', top({ pto: low, wPto: 400 })], ['together', top({ wTog: 1e4 })], ['south', top({ order: 'south', southMax: 4, pto: 7, together: 6, rate: rate / 2 })]];
+  const picks = [['best', pick], ['straight', top({ ...lean, wNight: 0, min: 4, together: 9 }, straight)], ['stop', top({ ...lean, together: 8 }, easy)], ['short', top({ ...lean, min: 2, together: 7, leg: 23, to: '2027-01-17' })], ['fast', top({ rate: 250 })], ['pto', top({ pto: low, wPto: 400 })], ['together', top({ wTog: 1e4 })], ['south', top({ order: 'south', southMax: 4, pto: 7, together: 6, rate: rate / 2 })]];
   return { days: [...by.values()], picks: picks.filter(([k, r], i) => r && picks.findIndex(q => q[1] && q[1].id === r.id) === i && !(k === 'pto' && picks.some(q => q[0] !== k && q[1] && q[1].pto <= r.pto))) }; // "fewest" must beat every other suggestion
 }
 

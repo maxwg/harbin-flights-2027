@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "v34",
+  "version": "v35",
   "quotedAt": "2026-12-27",
   "currency": "USD",
   "aud": 1.5336,
@@ -8,7 +8,7 @@
   "cny": "2027-02-06",
   "updated": "2026-12-27T12:00:00-08:00",
   "updatedLabel": "Dec 27, 2026",
-  "method": "Cost covers every ticket, the domestic flights or trains, and trains to the departure airport. Hotels are not included. Best overall is cost, plus $50 for each hour of each person’s travel (or the rate you choose), plus $100 for each PTO day for New York and Seattle, plus $40 a person for each night’s room, plus $150 when Seattle or Sydney flies south separately from New York, less $50 for each night all four are together. Sydney’s hours count at 40% of that, because short trips matter most for Seattle and New York. The train from Beijing to Harbin counts as 2 hours shorter than it is, because it is comfortable. The hours shown are the real ones. Our pick goes straight to Harbin and leans toward price and time together: it counts an hour at half that rate, leaves out hotel rooms, and needs at least 9 nights together, 4 nights in Harbin and about 4 days across Shenzhen and Guangzhou. Seattle and New York reach Harbin within 30 hours, without a night in another city. Shanghai stop uses the same half rate, 8 nights together and daytime departures, but counts hotel rooms, and New York spends a night in Shanghai on the way and travels 46 hours at most in total. Seattle and New York journeys over 26 hours each way are left out unless you raise that limit, and so are Sydney journeys over 23. New York always shares its city, every night, with Seattle or Sydney, and its domestic flights too, unless a flight only connects to its long one the same day. That wait counts as travel time. Shenzhen and Guangzhou count as one stop. A day there is 12 daytime hours (9 am to 9 pm), after landing and before leaving for the airport, and best overall adds $150 for each day New York’s stay differs from four. Trains between the two cost about $11 a person each way. Flying home from Hong Kong adds about 1 hour and $24, and from Macau about 1.5 hours and $33 for the ferry; these are estimates. PTO counts US weekdays away, except Jan 1 and Feb 15. Seattle also has Jan 18 off. New York gets either Jan 18 or Jan 22 off, not both. Checked bag fees we know of, such as US$90 on Air Canada's cheapest fare, count in the ranking but not in the price shown. Harbin-last trips visit Shenzhen and Guangzhou first, then fly north, under the same rules, except that New York may take the short flight from Harbin to Beijing alone on the day it flies home. Domestic fares are the price per person when booking four seats from Harbin, or two seats to Harbin. They are the lowest price Google Flights lists, usually from Trip.com or Kiwi.com; on Dec 27 Expedia asked $2,540 for four Harbin to Shenzhen seats that cost $732 on Trip.com and $783 on Kiwi.com. Fares are Google Flights and Expedia prices in US dollars from Dec 25 to 27 and change often. Expedia fares are pairs of one-way tickets, booked separately, and are marked on each card. Australian dollars use US$1 = A$1.53, the rate on Dec 26."
+  "method": "Cost covers every ticket, the domestic flights or trains, and trains to the departure airport. Hotels are not included. Best overall is cost, plus $50 for each hour of each person’s travel (or the rate you choose), plus $100 for each PTO day for New York and Seattle, plus $40 a person for each night’s room, plus $150 when Seattle or Sydney flies south separately from New York, less $50 for each night all four are together. Sydney’s hours count at 40% of that, because short trips matter most for Seattle and New York. The train from Beijing to Harbin counts as 2 hours shorter than it is, because it is comfortable. The hours shown are the real ones. In our pick everyone meets in Beijing and takes the same train to Harbin. Seattle and New York leave between 5 am and 10 pm and land in Beijing on the same flight. It needs at least 10 nights together, 4 nights in Harbin and about 4 days across Shenzhen and Guangzhou, and is the cheapest such trip. Hotel rooms are left out. Straight there skips Beijing and leans toward price and time together: it counts an hour at half the usual rate, leaves out hotel rooms, and needs at least 9 nights together, 4 nights in Harbin and about 4 days across Shenzhen and Guangzhou. Seattle and New York reach Harbin within 30 hours, without a night in another city. Shanghai stop uses the same half rate, 8 nights together and daytime departures, but counts hotel rooms, and New York spends a night in Shanghai on the way and travels 46 hours at most in total. Seattle and New York journeys over 26 hours each way are left out unless you raise that limit, and so are Sydney journeys over 23. New York always shares its city, every night, with Seattle or Sydney, and its domestic flights too, unless a flight only connects to its long one the same day. That wait counts as travel time. Shenzhen and Guangzhou count as one stop. A day there is 12 daytime hours (9 am to 9 pm), after landing and before leaving for the airport, and best overall adds $150 for each day New York’s stay differs from four. Trains between the two cost about $11 a person each way. Flying home from Hong Kong adds about 1 hour and $24, and from Macau about 1.5 hours and $33 for the ferry; these are estimates. PTO counts US weekdays away, except Jan 1 and Feb 15. Seattle also has Jan 18 off. New York gets either Jan 18 or Jan 22 off, not both. Checked bag fees we know of, such as US$90 on Air Canada's cheapest fare, count in the ranking but not in the price shown. Harbin-last trips visit Shenzhen and Guangzhou first, then fly north, under the same rules, except that New York may take the short flight from Harbin to Beijing alone on the day it flies home. Domestic fares are the price per person when booking four seats from Harbin, or two seats to Harbin. They are the lowest price Google Flights lists, usually from Trip.com or Kiwi.com; on Dec 27 Expedia asked $2,540 for four Harbin to Shenzhen seats that cost $732 on Trip.com and $783 on Kiwi.com. Fares are Google Flights and Expedia prices in US dollars from Dec 25 to 27 and change often. Expedia fares are pairs of one-way tickets, booked separately, and are marked on each card. Australian dollars use US$1 = A$1.53, the rate on Dec 26."
  },
  "exits": {
   "SZX": {
@@ -32349,6 +32349,51 @@
    "quoted": "2026-12-27"
   },
   {
+   "id": "Yb01210203",
+   "who": "SYD",
+   "pax": 2,
+   "price": 1289,
+   "enter": "PEK",
+   "exit": "SZX",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SYD",
+       "HAK",
+       "HU776"
+      ],
+      [
+       "HAK",
+       "PEK",
+       "HU7181"
+      ]
+     ],
+     "dep": "2027-01-21T21:00",
+     "arr": "2027-01-22T11:25",
+     "min": 1045
+    },
+    {
+     "segs": [
+      [
+       "SZX",
+       "HAK",
+       "HU7028"
+      ],
+      [
+       "HAK",
+       "SYD",
+       "HU775"
+      ]
+     ],
+     "dep": "2027-02-03T23:30",
+     "arr": "2027-02-04T15:30",
+     "min": 780
+    }
+   ],
+   "quoted": "2026-12-27"
+  },
+  {
    "id": "Yh01230203",
    "who": "SYD",
    "pax": 2,
@@ -33940,6 +33985,51 @@
    "quoted": "2026-12-27"
   },
   {
+   "id": "Sk21b",
+   "who": "SEA",
+   "pax": 1,
+   "price": 814,
+   "enter": "PEK",
+   "exit": "CAN",
+   "legs": [
+    {
+     "segs": [
+      [
+       "SEA",
+       "ICN",
+       "KE42"
+      ],
+      [
+       "ICN",
+       "PEK",
+       "KE863"
+      ]
+     ],
+     "dep": "2027-01-21T11:00",
+     "arr": "2027-01-22T22:15",
+     "min": 1155
+    },
+    {
+     "segs": [
+      [
+       "CAN",
+       "ICN",
+       "KE868"
+      ],
+      [
+       "ICN",
+       "SEA",
+       "KE47"
+      ]
+     ],
+     "dep": "2027-02-01T13:20",
+     "arr": "2027-02-01T14:10",
+     "min": 1010
+    }
+   ],
+   "quoted": "2026-12-27"
+  },
+  {
    "id": "Sk22s",
    "who": "SEA",
    "pax": 1,
@@ -34138,6 +34228,51 @@
      "dep": "2027-01-21T23:00",
      "arr": "2027-01-23T13:35",
      "min": 1535
+    },
+    {
+     "segs": [
+      [
+       "CAN",
+       "ICN",
+       "KE868"
+      ],
+      [
+       "ICN",
+       "JFK",
+       "KE87"
+      ]
+     ],
+     "dep": "2027-02-01T13:20",
+     "arr": "2027-02-01T21:00",
+     "min": 1240
+    }
+   ],
+   "quoted": "2026-12-27"
+  },
+  {
+   "id": "Nk21b",
+   "who": "NYC",
+   "pax": 1,
+   "price": 954,
+   "enter": "PEK",
+   "exit": "CAN",
+   "legs": [
+    {
+     "segs": [
+      [
+       "JFK",
+       "ICN",
+       "KE84"
+      ],
+      [
+       "ICN",
+       "PEK",
+       "KE863"
+      ]
+     ],
+     "dep": "2027-01-21T10:30",
+     "arr": "2027-01-22T22:15",
+     "min": 1365
     },
     {
      "segs": [
@@ -39728,6 +39863,12 @@
   }
  ],
  "notes": [
+  {
+   "title": "The train from Beijing to Harbin",
+   "text": "Fast trains take about 4.5 to 5 hours, mostly from Beijing Chaoyang to Harbin West, from early morning until about 5:47 pm. Second class costs about CNY 584 to 641, or $88 to $97. Tickets usually go on sale about 15 days ahead, so around Jan 8 for Jan 23. Buy that day, because seats go quickly near Lunar New Year. The train here is an estimate: check the station and time on your ticket, and allow time to cross Beijing from your hotel.",
+   "url": "https://www.travelchinaguide.com/china-trains/high-speed/beijing-harbin.htm",
+   "link": "Train times and prices"
+  },
   {
    "title": "Why everyone leaves Harbin by Feb 11",
    "text": "Harbin Ice and Snow World closes when the weather warms, not when the New Year holiday ends. It closed during the holiday in 2024 (Feb 15) and 2026 (shut from Feb 20). In the ten winters with a known date (2015 to 2019 and 2022 to 2026), it closed between Feb 15 and Mar 10. A 95% lower bound on those dates is about Feb 10 to 12, so no trip here has a Harbin evening after Feb 10. That is an estimate from a small sample, and the 2027 date is not announced. It does not cover sudden closures, such as January 2020 in the pandemic.",

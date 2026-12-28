@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const SITE = 'https://maxwg.github.io/harbin-flights-2027/';
 const WHO = { SEA: 'Seattle', NYC: 'New York', SYD: 'Sydney' };
 const CITY = { HRB: 'Harbin', SZX: 'Shenzhen and Guangzhou', PEK: 'Beijing', PVG: 'Shanghai', HKG: 'Hong Kong', MFM: 'Macau', ICN: 'Seoul', CAN: 'Guangzhou' };
-const NAMES = { best: 'Our pick', stop: 'Shanghai stop', short: 'Shorter trip', fast: 'Fastest', pto: 'Fewest PTO days', together: 'Most together', south: 'Harbin last' };
+const NAMES = { best: 'Our pick', straight: 'Straight there', stop: 'Shanghai stop', short: 'Shorter trip', fast: 'Fastest', pto: 'Fewest PTO days', together: 'Most together', south: 'Harbin last' };
 const SOLD = { two: 'two one-way tickets, booked separately', one: 'one ticket', mixed: 'flights out and home on different airlines, usually two separate tickets' };
 const cents = n => Math.round(n * 100) / 100;
 

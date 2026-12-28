@@ -2,7 +2,7 @@
  "title": "Harbin, Shenzhen and Guangzhou trip options, January and February 2027",
  "site": "https://maxwg.github.io/harbin-flights-2027/",
  "all_fares_url": "https://maxwg.github.io/harbin-flights-2027/reconciled-data.json",
- "version": "v34",
+ "version": "v35",
  "currency": "USD",
  "fares_checked_on": "2026-12-27",
  "group": {
@@ -31,6 +31,340 @@
   {
    "key": "best",
    "name": "Our pick",
+   "suggested": true,
+   "url": "https://maxwg.github.io/harbin-flights-2027/#Sk21b~PEK0123G~0127HO2376_Nk21b~PEK0123G~0127HO2376_Yb01210203~PEK0123G~0127HO2376",
+   "listed_total_usd": 4223,
+   "total_at_latest_check_usd": 4223,
+   "every_fare_confirmed": true,
+   "business_class_total_usd": null,
+   "nights_all_four_together": 10,
+   "travellers": [
+    {
+     "from": "Seattle",
+     "people": 1,
+     "leaves": "2027-01-21",
+     "flies_home": "2027-02-01",
+     "travel_hours_total": 45.55,
+     "pto_days": 8,
+     "stays": [
+      {
+       "city": "Beijing",
+       "first_night": "2027-01-22",
+       "leaves": "2027-01-23",
+       "nights": 1
+      },
+      {
+       "city": "Harbin",
+       "first_night": "2027-01-23",
+       "leaves": "2027-01-27",
+       "nights": 4
+      },
+      {
+       "city": "Shenzhen and Guangzhou",
+       "first_night": "2027-01-27",
+       "leaves": "2027-02-01",
+       "nights": 5
+      }
+     ],
+     "ticket": {
+      "id": "Sk21b",
+      "sold_as": "one ticket",
+      "legs": [
+       {
+        "from": "SEA",
+        "to": "PEK",
+        "depart_local": "2027-01-21T11:00",
+        "arrive_local": "2027-01-22T22:15",
+        "duration_minutes": 1155,
+        "flights": [
+         {
+          "number": "KE42",
+          "from": "SEA",
+          "to": "ICN"
+         },
+         {
+          "number": "KE863",
+          "from": "ICN",
+          "to": "PEK"
+         }
+        ]
+       },
+       {
+        "from": "CAN",
+        "to": "SEA",
+        "depart_local": "2027-02-01T13:20",
+        "arrive_local": "2027-02-01T14:10",
+        "duration_minutes": 1010,
+        "flights": [
+         {
+          "number": "KE868",
+          "from": "CAN",
+          "to": "ICN"
+         },
+         {
+          "number": "KE47",
+          "from": "ICN",
+          "to": "SEA"
+         }
+        ]
+       }
+      ],
+      "listed_usd": 814,
+      "listed_fare_seen_on": "2026-12-27",
+      "latest_check": {
+       "confirmed": true,
+       "usd": 814,
+       "change_usd": 0,
+       "seller": "FlightHub and Justfly",
+       "checked_on": "2026-12-27",
+       "note": "Sold by resellers only on Google Flights."
+      },
+      "business_class": null,
+      "search_urls": [
+       "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTIxagcIARIDU0VBcgcIARIDUEVLGh4SCjIwMjctMDItMDFqBwgBEgNDQU5yBwgBEgNTRUFAAUgBcAGYAQM&curr=USD&gl=US&hl=en"
+      ]
+     }
+    },
+    {
+     "from": "New York",
+     "people": 1,
+     "leaves": "2027-01-21",
+     "flies_home": "2027-02-01",
+     "travel_hours_total": 52.88,
+     "pto_days": 7,
+     "stays": [
+      {
+       "city": "Beijing",
+       "first_night": "2027-01-22",
+       "leaves": "2027-01-23",
+       "nights": 1
+      },
+      {
+       "city": "Harbin",
+       "first_night": "2027-01-23",
+       "leaves": "2027-01-27",
+       "nights": 4
+      },
+      {
+       "city": "Shenzhen and Guangzhou",
+       "first_night": "2027-01-27",
+       "leaves": "2027-02-01",
+       "nights": 5
+      }
+     ],
+     "ticket": {
+      "id": "Nk21b",
+      "sold_as": "one ticket",
+      "legs": [
+       {
+        "from": "JFK",
+        "to": "PEK",
+        "depart_local": "2027-01-21T10:30",
+        "arrive_local": "2027-01-22T22:15",
+        "duration_minutes": 1365,
+        "flights": [
+         {
+          "number": "KE84",
+          "from": "JFK",
+          "to": "ICN"
+         },
+         {
+          "number": "KE863",
+          "from": "ICN",
+          "to": "PEK"
+         }
+        ]
+       },
+       {
+        "from": "CAN",
+        "to": "JFK",
+        "depart_local": "2027-02-01T13:20",
+        "arrive_local": "2027-02-01T21:00",
+        "duration_minutes": 1240,
+        "flights": [
+         {
+          "number": "KE868",
+          "from": "CAN",
+          "to": "ICN"
+         },
+         {
+          "number": "KE87",
+          "from": "ICN",
+          "to": "JFK"
+         }
+        ]
+       }
+      ],
+      "listed_usd": 954,
+      "listed_fare_seen_on": "2026-12-27",
+      "latest_check": {
+       "confirmed": true,
+       "usd": 954,
+       "change_usd": 0,
+       "seller": "FlightHub and Justfly",
+       "checked_on": "2026-12-27",
+       "note": "Sold by resellers only on Google Flights."
+      },
+      "business_class": null,
+      "search_urls": [
+       "https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTAxLTIxagcIARIDSkZLagcIARIDRVdScgcIARIDUEVLGicSCjIwMjctMDItMDFqBwgBEgNDQU5yBwgBEgNKRktyBwgBEgNFV1JAAUgBcAGYAQM&curr=USD&gl=US&hl=en"
+      ]
+     }
+    },
+    {
+     "from": "Sydney",
+     "people": 2,
+     "leaves": "2027-01-21",
+     "flies_home": "2027-02-03",
+     "travel_hours_total": 40.63,
+     "pto_days": null,
+     "stays": [
+      {
+       "city": "Beijing",
+       "first_night": "2027-01-22",
+       "leaves": "2027-01-23",
+       "nights": 1
+      },
+      {
+       "city": "Harbin",
+       "first_night": "2027-01-23",
+       "leaves": "2027-01-27",
+       "nights": 4
+      },
+      {
+       "city": "Shenzhen and Guangzhou",
+       "first_night": "2027-01-27",
+       "leaves": "2027-02-03",
+       "nights": 7
+      }
+     ],
+     "ticket": {
+      "id": "Yb01210203",
+      "sold_as": "one ticket",
+      "legs": [
+       {
+        "from": "SYD",
+        "to": "PEK",
+        "depart_local": "2027-01-21T21:00",
+        "arrive_local": "2027-01-22T11:25",
+        "duration_minutes": 1045,
+        "flights": [
+         {
+          "number": "HU776",
+          "from": "SYD",
+          "to": "HAK"
+         },
+         {
+          "number": "HU7181",
+          "from": "HAK",
+          "to": "PEK"
+         }
+        ]
+       },
+       {
+        "from": "SZX",
+        "to": "SYD",
+        "depart_local": "2027-02-03T23:30",
+        "arrive_local": "2027-02-04T15:30",
+        "duration_minutes": 780,
+        "flights": [
+         {
+          "number": "HU7028",
+          "from": "SZX",
+          "to": "HAK"
+         },
+         {
+          "number": "HU775",
+          "from": "HAK",
+          "to": "SYD"
+         }
+        ]
+       }
+      ],
+      "listed_usd": 1289,
+      "listed_fare_seen_on": "2026-12-27",
+      "latest_check": {
+       "confirmed": true,
+       "usd": 1289,
+       "change_usd": 0,
+       "seller": "BYOjet and Aunt Betty",
+       "checked_on": "2026-12-27",
+       "note": "Hainan Airlines asks $1,313."
+      },
+      "business_class": null,
+      "search_urls": [
+       "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTIxagcIARIDU1lEcgcIARIDUEVLGh4SCjIwMjctMDItMDNqBwgBEgNTWlhyBwgBEgNTWURAAUABSAFwAZgBAw&curr=USD&gl=US&hl=en"
+      ]
+     }
+    }
+   ],
+   "flights_inside_china": [
+    {
+     "who": [
+      "Seattle",
+      "New York",
+      "Sydney"
+     ],
+     "people": 4,
+     "by": "train",
+     "from": "PEK",
+     "to": "HRB",
+     "depart_local": "2027-01-23T09:00",
+     "arrive_local": "2027-01-23T13:33",
+     "duration_minutes": 273,
+     "flights": [
+      {
+       "number": "G train",
+       "from": "PEK",
+       "to": "HRB"
+      }
+     ],
+     "listed_usd": 368,
+     "listed_fare_seen_on": null,
+     "latest_check": {
+      "confirmed": false,
+      "note": "An estimate from published second class fares. Tickets for this date are not on sale yet."
+     },
+     "search_url": null
+    },
+    {
+     "who": [
+      "Seattle",
+      "New York",
+      "Sydney"
+     ],
+     "people": 4,
+     "by": "plane",
+     "from": "HRB",
+     "to": "SZX",
+     "depart_local": "2027-01-27T18:50",
+     "arrive_local": "2027-01-27T23:45",
+     "duration_minutes": 295,
+     "flights": [
+      {
+       "number": "HO2376",
+       "from": "HRB",
+       "to": "SZX"
+      }
+     ],
+     "listed_usd": 732,
+     "listed_fare_seen_on": "2026-12-27",
+     "latest_check": {
+      "confirmed": true,
+      "usd": 732,
+      "change_usd": 0,
+      "seller": "Trip.com",
+      "checked_on": "2026-12-27",
+      "note": "Kiwi.com asks $783 for four, Expedia $2,540."
+     },
+     "search_url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTI3agcIARIDSFJCcgcIARIDU1pYQAFAAUABQAFIAXABmAEC&curr=USD&gl=US&hl=en"
+    }
+   ],
+   "airport_transfers_and_city_trains_usd": 66
+  },
+  {
+   "key": "straight",
+   "name": "Straight there",
    "suggested": true,
    "url": "https://maxwg.github.io/harbin-flights-2027/#Sk22g~0127HO2376_Nk21g~0127HO2376_Yh01210203~0127HO2376",
    "listed_total_usd": 4374,
@@ -1299,9 +1633,9 @@
    "key": "together",
    "name": "Most together",
    "suggested": true,
-   "url": "https://maxwg.github.io/harbin-flights-2027/#Sc0202g~PEK0123G~0128HO2376_Nx0121UA648y0202BR870~PEK0123G~0128HO2376_Y74~PEK0123G~0128HO2376",
-   "listed_total_usd": 4903,
-   "total_at_latest_check_usd": 4903,
+   "url": "https://maxwg.github.io/harbin-flights-2027/#Sc0202g~PEK0123G~0128HO2376_Nx0121UA648y0202BR870~PEK0123G~0128HO2376_Yb01210203~PEK0123G~0128HO2376",
+   "listed_total_usd": 4451,
+   "total_at_latest_check_usd": 4451,
    "every_fare_confirmed": true,
    "business_class_total_usd": null,
    "nights_all_four_together": 11,
@@ -1489,8 +1823,8 @@
      "from": "Sydney",
      "people": 2,
      "leaves": "2027-01-21",
-     "flies_home": "2027-02-02",
-     "travel_hours_total": 45.72,
+     "flies_home": "2027-02-03",
+     "travel_hours_total": 40.63,
      "pto_days": null,
      "stays": [
       {
@@ -1508,13 +1842,13 @@
       {
        "city": "Shenzhen and Guangzhou",
        "first_night": "2027-01-28",
-       "leaves": "2027-02-02",
-       "nights": 5
+       "leaves": "2027-02-03",
+       "nights": 6
       }
      ],
      "ticket": {
-      "id": "Y74",
-      "sold_as": "flights out and home on different airlines, usually two separate tickets",
+      "id": "Yb01210203",
+      "sold_as": "one ticket",
       "legs": [
        {
         "from": "SYD",
@@ -1536,37 +1870,38 @@
         ]
        },
        {
-        "from": "HKG",
+        "from": "SZX",
         "to": "SYD",
-        "depart_local": "2027-02-02T22:00",
-        "arrive_local": "2027-02-03T18:50",
-        "duration_minutes": 1070,
+        "depart_local": "2027-02-03T23:30",
+        "arrive_local": "2027-02-04T15:30",
+        "duration_minutes": 780,
         "flights": [
          {
-          "number": "TR983",
-          "from": "HKG",
-          "to": "SIN"
+          "number": "HU7028",
+          "from": "SZX",
+          "to": "HAK"
          },
          {
-          "number": "TR42",
-          "from": "SIN",
+          "number": "HU775",
+          "from": "HAK",
           "to": "SYD"
          }
         ]
        }
       ],
-      "listed_usd": 1715,
+      "listed_usd": 1289,
       "listed_fare_seen_on": "2026-12-27",
       "latest_check": {
        "confirmed": true,
-       "usd": 1715,
+       "usd": 1289,
        "change_usd": 0,
-       "seller": "Lowest on Google Flights",
-       "checked_on": "2026-12-27"
+       "seller": "BYOjet and Aunt Betty",
+       "checked_on": "2026-12-27",
+       "note": "Hainan Airlines asks $1,313."
       },
       "business_class": null,
       "search_urls": [
-       "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTIxagcIARIDU1lEcgcIARIDUEVLGh4SCjIwMjctMDItMDJqBwgBEgNIS0dyBwgBEgNTWURAAUABSAFwAZgBAw&curr=USD&gl=US&hl=en"
+       "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTIxagcIARIDU1lEcgcIARIDUEVLGh4SCjIwMjctMDItMDNqBwgBEgNTWlhyBwgBEgNTWURAAUABSAFwAZgBAw&curr=USD&gl=US&hl=en"
       ]
      }
     }
@@ -1596,7 +1931,7 @@
      "listed_fare_seen_on": null,
      "latest_check": {
       "confirmed": false,
-      "note": "Not rechecked."
+      "note": "An estimate from published second class fares. Tickets for this date are not on sale yet."
      },
      "search_url": null
     },
@@ -1632,7 +1967,7 @@
      "search_url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTI4agcIARIDSFJCcgcIARIDU1pYQAFAAUABQAFIAXABmAEC&curr=USD&gl=US&hl=en"
     }
    ],
-   "airport_transfers_and_city_trains_usd": 116
+   "airport_transfers_and_city_trains_usd": 90
   },
   {
    "key": "south",
@@ -1955,7 +2290,7 @@
   },
   {
    "key": "sydney_later",
-   "name": "Our pick with Sydney on Jan 23 to Feb 5",
+   "name": "Straight there with Sydney on Jan 23 to Feb 5",
    "suggested": false,
    "url": "https://maxwg.github.io/harbin-flights-2027/#Sk22g~0127HO2376_Nk21g~0127HO2376_Yh01230205~0127HO2376",
    "listed_total_usd": 4257,
@@ -2243,7 +2578,7 @@
   },
   {
    "key": "previous_pick",
-   "name": "Previous pick, with daytime departures",
+   "name": "Earlier pick, straight there with daytime departures",
    "suggested": false,
    "url": "https://maxwg.github.io/harbin-flights-2027/#S166~0127HO2376_Nh22m~HKG0123MU510~0127HO2376_Yh01210203~0127HO2376",
    "listed_total_usd": 4999,
@@ -2566,7 +2901,7 @@
   },
   {
    "key": "seattle_eva",
-   "name": "Previous pick with Seattle home on EVA",
+   "name": "Earlier pick with Seattle home on EVA",
    "suggested": false,
    "url": "https://maxwg.github.io/harbin-flights-2027/#S162~0127HO2376_Nh22m~HKG0123MU510~0127HO2376_Yh01210203~0127HO2376",
    "listed_total_usd": 4887,
@@ -2889,7 +3224,7 @@
   },
   {
    "key": "both_eva_one_ticket",
-   "name": "Previous pick with EVA home for both and New York on one ticket out",
+   "name": "Earlier pick with EVA home for both and New York on one ticket out",
    "suggested": false,
    "url": "https://maxwg.github.io/harbin-flights-2027/#S162~0127HO2376_Nv0122UA2238CA984CA1603y0201BR870BR32~0127HO2376_Yh01210203~0127HO2376",
    "listed_total_usd": 4624,
@@ -3195,7 +3530,7 @@
   },
   {
    "key": "seattle_korean",
-   "name": "Previous pick with Seattle on Korean Air",
+   "name": "Earlier pick with Seattle on Korean Air",
    "suggested": false,
    "url": "https://maxwg.github.io/harbin-flights-2027/#Sk22g~0127HO2376_Nh22m~HKG0123MU510~0127HO2376_Yh01210203~0127HO2376",
    "listed_total_usd": 4674,

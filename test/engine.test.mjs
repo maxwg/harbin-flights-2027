@@ -229,9 +229,15 @@ test('the Shanghai trip leaves the US at a sensible hour, keeps New York under 4
   assert.ok(r.n.hrs <= 46 && r.together >= 8 && r.y.t.legs[0].arr < r.n.k.arr);
   assert.ok(w.n.t.legs[0].dep < '2027-01-18' && w.pto <= 4 && w.cash < r.cash);
 });
-test('the pick has no night on the way for Seattle or New York', () => {
+test('in the pick all four take one train from Beijing, and Seattle and New York leave by day', () => {
   const s = E.suggest(plans, E.DEFAULTS.rate).picks, r = s[0][1];
-  assert.equal(s[0][0], 'best'); assert.equal(r.cash, 4374); assert.deepEqual(r.all.map(p => p.t.id), ['Sk22g', 'Nk21g', 'Yh01210203']); assert.ok(r.together >= 9 && r.pto <= 7);
+  assert.equal(s[0][0], 'best'); assert.equal(r.cash, 4223); assert.deepEqual(r.all.map(p => p.t.id), ['Sk21b', 'Nk21b', 'Yb01210203']); assert.ok(r.together >= 10 && r.pto <= 7);
+  for (const p of r.all) { assert.ok(p.k.rail && p.k === r.n.k); assert.deepEqual(p.stays.map(q => [q[0], q[2] - q[1]]).slice(0, 2), [['PEK', 1], ['HRB', 4]]); }
+  for (const p of [r.n, r.s]) { const at = p.t.legs[0].dep.slice(11); assert.ok(at >= '05:00' && at < '22:00'); assert.equal(p.t.legs[0].segs.at(-1)[2], 'KE863'); }
+});
+test('the straight there trip has no night on the way for Seattle or New York', () => {
+  const s = E.suggest(plans, E.DEFAULTS.rate).picks, r = s[1][1];
+  assert.equal(s[1][0], 'straight'); assert.equal(r.cash, 4374); assert.deepEqual(r.all.map(p => p.t.id), ['Sk22g', 'Nk21g', 'Yh01210203']); assert.ok(r.together >= 9 && r.pto <= 7);
   for (const p of r.all) { const h = p.stays.find(q => q[0] === 'HRB'); assert.ok(h[2] - h[1] >= 4); }
   for (const p of [r.n, r.s]) {
     const legs = p.t.legs, land = p.k ? p.k.arr : legs[legs.length - 2].arr, zone = p === r.n ? 13 : 16;
